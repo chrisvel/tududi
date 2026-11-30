@@ -22,6 +22,7 @@ import {
     SortHeader,
     useSortedRows,
 } from './SortableTable';
+import AdminSubscriptionsTable from './AdminSubscriptionsTable';
 
 const AdminBillingPage: React.FC = () => {
     const { t } = useTranslation();
@@ -197,6 +198,12 @@ const AdminBillingPage: React.FC = () => {
                     </div>
                 ))}
             </div>
+
+            <AdminSubscriptionsTable />
+
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
+                {t('admin.billing.allAccounts', 'All accounts')}
+            </h2>
 
             <form
                 className="flex items-center gap-2 mb-4"
