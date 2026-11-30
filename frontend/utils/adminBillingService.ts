@@ -108,3 +108,45 @@ export const syncAccountFromProvider = async (
     );
     return response.json();
 };
+
+export interface AdminSubscription {
+    provider: string;
+    subscription_id: string;
+    customer_id: string | null;
+    email: string | null;
+    name: string | null;
+    status: string;
+    plan: string | null;
+    interval: 'month' | 'year' | string | null;
+    // Price per billing period in the currency's smallest unit (cents).
+    amount: number;
+    currency: string | null;
+    started_at: string | null;
+    next_billed_at: string | null;
+    ends_at: string | null;
+    cancel_at_period_end: boolean;
+    paying: boolean;
+    user_id: number | null;
+    user_email: string | null;
+    user_name: string | null;
+}
+
+export interface AdminSubscriptionList {
+    subscriptions: AdminSubscription[];
+    paying_count: number;
+    // Monthly recurring revenue per currency, in cents (yearly / 12).
+    monthly_totals: { currency: string; amount: number }[];
+}
+
+export const fetchAdminSubscriptions =
+    async (): Promise<AdminSubscriptionList> => {
+        const response = await fetch(
+            getApiPath('admin/billing/subscriptions'),
+            {
+                credentials: 'include',
+                headers: { Accept: 'application/json' },
+            }
+        );
+        await handleAuthResponse(response, 'Failed to load subscriptions.');
+        return response.json();
+    };

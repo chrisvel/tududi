@@ -83,6 +83,7 @@ const SUPERADMIN_ROUTES = [
     ['delete', '/api/admin/feedback/1'],
     ['get', '/api/admin/ai-usage'],
     ['get', '/api/admin/billing'],
+    ['get', '/api/admin/billing/subscriptions'],
     ['get', '/api/admin/billing/1'],
     ['put', '/api/admin/billing/1/override'],
     ['delete', '/api/admin/billing/1/override'],

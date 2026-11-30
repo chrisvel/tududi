@@ -17,6 +17,8 @@ const {
 } = require('../../shared/errors');
 
 const ACTIVE_STATUSES = new Set(['active', 'trialing', 'past_due']);
+// Subscriptions that bring in money (a trial has not paid yet).
+const PAYING_STATUSES = new Set(['active', 'past_due']);
 
 function billingTabUrl(extra = '') {
     return `${getConfig().frontendUrl}/profile?section=billing${extra}`;
@@ -431,6 +433,61 @@ class BillingService {
                 ai_requests_this_month: aiRequests[a.user_id] || 0,
                 ai_tokens_this_month: aiTokens[a.user_id] || 0,
             })),
+        };
+    }
+
+    // Live subscriptions straight from each provider that can list them,
+    // matched to the tududi user, with a monthly total per currency.
+    async adminListSubscriptions(requesterId) {
+        await this.assertAdmin(requesterId);
+        const listers = ['paddle']
+            .map((name) => providers.getProvider(name))
+            .filter((p) => p.listSubscriptions && p.isConfigured());
+        const subscriptions = [];
+        for (const provider of listers) {
+            const rows = await provider.listSubscriptions();
+            subscriptions.push(
+                ...rows.map((row) => ({ ...row, provider: provider.name }))
+            );
+        }
+        const accounts = await repository.findAccountsBySubscriptionIds(
+            subscriptions.map((s) => s.subscription_id)
+        );
+        const bySub = new Map(
+            accounts.map((a) => [a.provider_subscription_id, a])
+        );
+        const monthly = {};
+        const rows = subscriptions
+            .map((s) => {
+                const account = bySub.get(s.subscription_id);
+                const paying = PAYING_STATUSES.has(s.status);
+                if (paying && s.currency) {
+                    const perMonth =
+                        s.interval === 'year' ? s.amount / 12 : s.amount;
+                    monthly[s.currency] = (monthly[s.currency] || 0) + perMonth;
+                }
+                return {
+                    ...s,
+                    paying,
+                    user_id: account?.user_id || null,
+                    user_email: account?.User?.email || null,
+                    user_name: account?.User?.name || null,
+                };
+            })
+            .sort(
+                (a, b) =>
+                    Number(b.paying) - Number(a.paying) ||
+                    new Date(b.started_at || 0) - new Date(a.started_at || 0)
+            );
+        return {
+            subscriptions: rows,
+            paying_count: rows.filter((r) => r.paying).length,
+            monthly_totals: Object.entries(monthly).map(
+                ([currency, amount]) => ({
+                    currency,
+                    amount: Math.round(amount),
+                })
+            ),
         };
     }
 

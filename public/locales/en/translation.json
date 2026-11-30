@@ -2183,7 +2183,25 @@
       "trialDaysLeft_one": "{{count}} day left",
       "trialDaysLeft_other": "{{count}} days left",
       "trialEnded": "Trial ended",
-      "readOnlyUntil": "Read-only, deleted on {{date}}"
+      "readOnlyUntil": "Read-only, deleted on {{date}}",
+      "allAccounts": "All accounts",
+      "subscriptions": {
+        "title": "Paying customers",
+        "summary": "{{count}} paying",
+        "perMonth": "{{amount}} a month",
+        "perYear": "{{amount}} a year",
+        "showEnded": "Show cancelled ({{count}})",
+        "refresh": "Refresh",
+        "customer": "Customer",
+        "billing": "Billing",
+        "price": "Price",
+        "since": "Since",
+        "nextBill": "Next bill",
+        "monthly": "Monthly",
+        "yearly": "Yearly",
+        "endsOn": "Ends {{date}}",
+        "empty": "No paying customers yet"
+      }
     },
     "manageUsers": "Manage users",
     "userManagement": "User Management",
