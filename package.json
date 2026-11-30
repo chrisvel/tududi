@@ -45,6 +45,7 @@
     "emails:preview": "cd backend && node scripts/preview-emails.js",
     "db:reset-and-seed": "cd backend && NODE_ENV=development node scripts/reset-and-seed.js",
     "user:create": "cd backend && node scripts/user-create.js",
+    "secrets:rotate": "cd backend && node scripts/secrets-rotate.js",
     "migration:create": "cd backend && node scripts/migration-create.js",
     "migration:run": "cd backend && npx sequelize-cli db:migrate",
     "migration:undo": "cd backend && npx sequelize-cli db:migrate:undo",

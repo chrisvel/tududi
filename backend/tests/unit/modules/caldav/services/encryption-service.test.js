@@ -2,9 +2,27 @@ const {
     encrypt,
     decrypt,
     isEncrypted,
+    isLegacyEncrypted,
 } = require('../../../../../modules/caldav/services/encryption-service');
 
+const KEY_VARS = [
+    'TUDUDI_ENCRYPTION_KEY',
+    'TUDUDI_OIDC_SECRET_ENCRYPTION_KEY',
+    'TUDUDI_SESSION_SECRET',
+];
+
+function withKeys(keys) {
+    const env = { ...process.env };
+    KEY_VARS.forEach((name) => delete env[name]);
+    jest.replaceProperty(process, 'env', { ...env, ...keys });
+}
+
 describe('CalDAV Encryption Service', () => {
+    // Without TUDUDI_ENCRYPTION_KEY / TUDUDI_SESSION_SECRET the older JSON
+    // format is still written, under ENCRYPTION_KEY or SECRET_KEY.
+    beforeEach(() => withKeys({}));
+    afterEach(() => jest.restoreAllMocks());
+
     describe('encrypt', () => {
         it('should encrypt text and return JSON string', () => {
             const plaintext = 'my-secret-password';
@@ -101,6 +119,26 @@ describe('CalDAV Encryption Service', () => {
 
         it('should return false for JSON without required fields', () => {
             expect(isEncrypted('{"iv":"abc"}')).toBe(false);
+        });
+    });
+
+    describe('with the shared key', () => {
+        beforeEach(() => withKeys({ TUDUDI_ENCRYPTION_KEY: 'shared-key' }));
+
+        it('writes the shared secretCipher format', () => {
+            const encrypted = encrypt('my-secret-password');
+            expect(encrypted).toMatch(/^enc:v1:/);
+            expect(isEncrypted(encrypted)).toBe(true);
+            expect(decrypt(encrypted)).toBe('my-secret-password');
+        });
+
+        it('still reads passwords saved in the older format', () => {
+            withKeys({});
+            const legacy = encrypt('old-password');
+            withKeys({ TUDUDI_ENCRYPTION_KEY: 'shared-key' });
+
+            expect(isLegacyEncrypted(legacy)).toBe(true);
+            expect(decrypt(legacy)).toBe('old-password');
         });
     });
 });
