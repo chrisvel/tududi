@@ -65,10 +65,15 @@ function planForPrice(priceId) {
     return lookupPrice(configuredPlans(), priceId).plan;
 }
 
-async function api(method, path, body) {
+async function request(method, path, body) {
     const s = settings();
+    const base = s.apiBase || API_BASES[environment()];
+    // Pagination hands back absolute urls; never send the key elsewhere.
+    if (path.startsWith('http') && !path.startsWith(`${base}/`)) {
+        throw new Error(`Paddle: refusing to call ${path}`);
+    }
     const response = await fetch(
-        `${s.apiBase || API_BASES[environment()]}${path}`,
+        path.startsWith('http') ? path : `${base}${path}`,
         {
             method,
             headers: {
@@ -90,7 +95,70 @@ async function api(method, path, body) {
         );
     }
     if (response.status === 204) return null;
-    return (await response.json()).data;
+    return response.json();
+}
+
+async function api(method, path, body) {
+    const json = await request(method, path, body);
+    return json ? json.data : null;
+}
+
+// Every page of a Paddle list endpoint.
+async function listAll(path) {
+    const out = [];
+    let next = path;
+    for (let page = 0; next && page < 50; page++) {
+        const json = await request('GET', next);
+        out.push(...(json?.data || []));
+        const pagination = json?.meta?.pagination;
+        next = pagination?.has_more ? pagination.next : null;
+    }
+    return out;
+}
+
+const CUSTOMER_BATCH = 50;
+
+// Every subscription with what the admin table shows: who, plan, monthly
+// or yearly, the price per billing period, when it started and what
+// comes next. Read-only.
+async function listSubscriptions() {
+    const subs = await listAll('/subscriptions?per_page=200');
+    const ids = [...new Set(subs.map((s) => s.customer_id).filter(Boolean))];
+    const customers = new Map();
+    for (let i = 0; i < ids.length; i += CUSTOMER_BATCH) {
+        const batch = ids.slice(i, i + CUSTOMER_BATCH).join(',');
+        for (const c of await listAll(`/customers?id=${batch}`)) {
+            customers.set(c.id, c);
+        }
+    }
+    return subs.map((sub) => {
+        const item = sub.items?.[0] || {};
+        const price = item.price || {};
+        const cycle = price.billing_cycle || sub.billing_cycle || {};
+        const customer = customers.get(sub.customer_id) || {};
+        const cancelling = sub.scheduled_change?.action === 'cancel';
+        return {
+            subscription_id: String(sub.id),
+            customer_id: sub.customer_id ? String(sub.customer_id) : null,
+            email: customer.email || null,
+            name: customer.name || null,
+            status: STATUS_MAP[sub.status] || sub.status,
+            plan:
+                lookupPrice(configuredPlans(), price.id).plan ||
+                price.custom_data?.tududi_plan ||
+                null,
+            interval: cycle.interval || null,
+            amount:
+                Number(price.unit_price?.amount || 0) * (item.quantity || 1),
+            currency: sub.currency_code || price.unit_price?.currency_code,
+            started_at: toDate(sub.started_at || sub.created_at),
+            next_billed_at: toDate(sub.next_billed_at),
+            ends_at: toDate(
+                cancelling ? sub.scheduled_change.effective_at : sub.canceled_at
+            ),
+            cancel_at_period_end: cancelling && sub.status !== 'canceled',
+        };
+    });
 }
 
 const toDate = (iso) => (iso ? new Date(iso) : null);
@@ -437,6 +505,7 @@ module.exports = {
     createPortal,
     sync,
     changePlan,
+    listSubscriptions,
     parseWebhook,
     cancelForDeletedUser,
     validateConfig,

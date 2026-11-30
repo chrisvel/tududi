@@ -20,6 +20,20 @@ class BillingRepository {
         });
     }
 
+    findAccountsBySubscriptionIds(ids) {
+        if (!ids.length) return Promise.resolve([]);
+        return BillingAccount.findAll({
+            where: { provider_subscription_id: ids },
+            include: [
+                {
+                    model: User,
+                    as: 'User',
+                    attributes: ['id', 'email', 'name'],
+                },
+            ],
+        });
+    }
+
     findAccountBySubscriptionId(subscriptionId) {
         return BillingAccount.findOne({
             where: { provider_subscription_id: subscriptionId },

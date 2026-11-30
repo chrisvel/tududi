@@ -23,6 +23,7 @@ router.post('/billing/portal', controller.portal);
 router.post('/billing/sync', controller.sync);
 
 router.get('/admin/billing', controller.adminList);
+router.get('/admin/billing/subscriptions', controller.adminSubscriptions);
 router.get('/admin/billing/:userId', controller.adminGet);
 router.put('/admin/billing/:userId/override', controller.adminSetOverride);
 router.delete('/admin/billing/:userId/override', controller.adminClearOverride);
