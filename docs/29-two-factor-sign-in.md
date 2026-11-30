@@ -38,7 +38,7 @@ With `TUDUDI_HOSTED_MODE=true`, the superadmin (`is_admin`) gets `403 mfa_setup_
 
 ## Server setup
 
-The authenticator secret is encrypted at rest with `shared/crypto/secretCipher.js`, so `TUDUDI_SESSION_SECRET` (or `TUDUDI_OIDC_SECRET_ENCRYPTION_KEY`) must be set. Without it the card says so and setup is refused.
+The authenticator secret is encrypted at rest with `shared/crypto/secretCipher.js`, so `TUDUDI_ENCRYPTION_KEY` (or `TUDUDI_SESSION_SECRET`) must be set. Without it the card says so and setup is refused.
 
 ## Security emails and audit
 

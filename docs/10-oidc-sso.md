@@ -234,7 +234,7 @@ Everything above can also be configured from **Profile Settings → OIDC/SSO**, 
 
 Opening the panel for the first time shows whatever is currently loaded from `.env` as a starting point; nothing is written to the database until you click **Save changes**. Once saved, that configuration **fully replaces** the `OIDC_*` / `OIDC_PROVIDER_N_*` environment variables — it is an override, not a merge, so editing `.env` afterwards has no effect until you either update the same panel or delete the saved configuration. Changes made in the panel take effect within about 30 seconds, with no restart required.
 
-A provider's client secret is never shown back in full — only whether one is set and its last four characters. Leaving the secret field blank when editing a provider keeps the secret that's already stored; type a new value only to replace it. Client secrets saved this way are encrypted at rest, using `TUDUDI_SESSION_SECRET` (or a dedicated `TUDUDI_OIDC_SECRET_ENCRYPTION_KEY`, see `.env.example`) as key material — at least one of those must be set before a secret can be saved from the panel.
+A provider's client secret is never shown back in full — only whether one is set and its last four characters. Leaving the secret field blank when editing a provider keeps the secret that's already stored; type a new value only to replace it. Client secrets saved this way are encrypted at rest, using `TUDUDI_ENCRYPTION_KEY` (or, without it, `TUDUDI_SESSION_SECRET`; see `.env.example`) as key material — at least one of those must be set before a secret can be saved from the panel.
 
 `PASSWORD_AUTH_ENABLED` is not part of this panel and remains `.env`-only.
 

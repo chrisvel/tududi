@@ -76,7 +76,7 @@ function validateColor(color) {
 function encryptUrl(url) {
     if (!secretCipher.hasKeyMaterial()) {
         throw new ValidationError(
-            'Cannot save a calendar address: set TUDUDI_SESSION_SECRET (or TUDUDI_OIDC_SECRET_ENCRYPTION_KEY) on the server first'
+            'Cannot save a calendar address: set TUDUDI_ENCRYPTION_KEY (or TUDUDI_SESSION_SECRET) on the server first'
         );
     }
     return secretCipher.encrypt(url);
