@@ -26,7 +26,7 @@ Each user can configure their own provider from **Profile → AI Assistant → A
 
 The API key is never sent back to the browser in full — the UI shows only that a key is set, plus its last 4 characters, and a "Clear" action to remove it.
 
-A per-user base URL must resolve to a public address (the same guard `modules/url/service.js` uses for link previews — see `modules/url/ssrfGuard.js`); it can't point at localhost, a private/internal IP range, or the cloud metadata endpoint, since the server itself makes the outbound request. This restriction doesn't apply to an operator's own `LLM_BASE_URL` in `.env` below, which is how a self-hosted local Ollama setup is meant to work.
+A per-user base URL must resolve to a public address (the same guard `modules/url/service.js` uses for link previews — see `modules/url/ssrfGuard.js`); it can't point at localhost, a private/internal IP range, or the cloud metadata endpoint, since the server itself makes the outbound request. This restriction doesn't apply to an operator's own `LLM_BASE_URL` in `.env` below, which is how a self-hosted local Ollama setup is meant to work. To let users point at an LLM server on your own network (Ollama or vLLM on the LAN, a hostname that resolves to a private address), set `CALDAV_ALLOW_PRIVATE_HOSTS=true`, the same switch CalDAV, calendar feeds, Apprise and webhooks use: private addresses, plain `http` and any port are then allowed, and link-local and cloud metadata addresses stay refused.
 
 `PUT /api/profile/ai-settings` (and its `GET` counterpart) return `403` in hosted mode — see the next section.
 

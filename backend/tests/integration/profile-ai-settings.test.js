@@ -135,6 +135,48 @@ describe('Profile AI settings', () => {
         expect(response.status).toBe(400);
     });
 
+    describe('with CALDAV_ALLOW_PRIVATE_HOSTS (#2133)', () => {
+        let config;
+        beforeEach(() => {
+            config = getConfig();
+            config.caldav.allowPrivateHosts = true;
+        });
+        afterEach(() => {
+            config.caldav.allowPrivateHosts = false;
+        });
+
+        it('accepts a hostname that resolves to a LAN address', async () => {
+            dns.promises.lookup.mockResolvedValue([
+                { address: '192.168.1.20', family: 4 },
+            ]);
+
+            const response = await agent
+                .put('/api/profile/ai-settings')
+                .send({ ai_base_url: 'https://llm.home.example.com/v1' });
+
+            expect(response.status).toBe(200);
+            expect(response.body.ai_base_url).toBe(
+                'https://llm.home.example.com/v1'
+            );
+        });
+
+        it('accepts a LAN server on a non-default port', async () => {
+            const response = await agent
+                .put('/api/profile/ai-settings')
+                .send({ ai_base_url: 'http://192.168.1.20:11434/v1' });
+
+            expect(response.status).toBe(200);
+        });
+
+        it('still rejects the cloud metadata address', async () => {
+            const response = await agent.put('/api/profile/ai-settings').send({
+                ai_base_url: 'http://169.254.169.254/latest/meta-data/',
+            });
+
+            expect(response.status).toBe(400);
+        });
+    });
+
     it('requires authentication', async () => {
         const response = await request(app).get('/api/profile/ai-settings');
         expect(response.status).toBe(401);
