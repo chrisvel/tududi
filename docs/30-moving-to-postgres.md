@@ -44,7 +44,7 @@ TUDUDI_USER_PASSWORD=your-secure-password
 
 Using the same admin email matters: the import maps the exporting admin's own data and contact card onto the account that imports it.
 
-Keep the same `TUDUDI_SESSION_SECRET` (and `TUDUDI_OIDC_SECRET_ENCRYPTION_KEY` if you set one). Calendar feed addresses and webhook secrets stay encrypted in the backup, and only an instance with the same key can read them. With a different key those two are skipped and you add them again.
+Keep the same `TUDUDI_SESSION_SECRET` (and `TUDUDI_ENCRYPTION_KEY` or `TUDUDI_OIDC_SECRET_ENCRYPTION_KEY` if you set one). Calendar feed addresses and webhook secrets stay encrypted in the backup, and only an instance with the same key can read them. With a different key those two are skipped and you add them again.
 
 **5. Deal with the old SQLite volume.** Either remove the `./tududi_db:/app/db` line from the compose file, or leave it mounted and set:
 

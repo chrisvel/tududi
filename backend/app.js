@@ -622,11 +622,40 @@ app.get('*', (req, res) => {
 // Error handling middleware (handles AppError and Sequelize errors)
 app.use(errorHandler);
 
+async function checkEncryptionKeyOnStart() {
+    const { Setting } = require('./models');
+    const {
+        checkEncryptionKey,
+        EncryptionKeyMismatchError,
+    } = require('./shared/crypto/keyCanary');
+
+    let result;
+    try {
+        result = await checkEncryptionKey(Setting);
+    } catch (error) {
+        if (error instanceof EncryptionKeyMismatchError) {
+            console.error(error.message);
+            process.exit(1);
+        }
+        throw error;
+    }
+
+    if (result.status === 'old-key') {
+        console.log(
+            `Encryption: stored secrets were written with the key from ${result.source}; keep it set next to the new key.`
+        );
+    }
+}
+
 // Initialize database and start server
 async function startServer() {
     try {
         // Create session store table
         await sessionStore.sync();
+
+        // Stop here if the encryption key can't read the secrets stored
+        // under the previous one (see shared/crypto/keyCanary.js).
+        await checkEncryptionKeyOnStart();
 
         // Initialize email service
         initializeEmailService();
