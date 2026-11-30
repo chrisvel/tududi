@@ -7,6 +7,7 @@ const OpenAI = require('openai');
 const { createTestUser } = require('../../../helpers/testUtils');
 const aiAssistantService = require('../../../../modules/ai-assistant/service');
 const secretCipher = require('../../../../shared/crypto/secretCipher');
+const { getConfig } = require('../../../../config/config');
 
 // A user-configured ai_base_url drives a server-side outbound request
 // (getOpenAIClient in modules/ai-assistant/service.js), so it must be
@@ -82,6 +83,40 @@ describe('AI Assistant - SSRF guard on user-configured base URL', () => {
 
         expect(mockCreate).not.toHaveBeenCalled();
         expect(lookupSpy).not.toHaveBeenCalled();
+    });
+
+    it('allows a user-configured LAN base URL when CALDAV_ALLOW_PRIVATE_HOSTS is on (#2133)', async () => {
+        const config = getConfig();
+        config.caldav.allowPrivateHosts = true;
+        jest.spyOn(dns.promises, 'lookup').mockResolvedValue([
+            { address: '192.168.1.20', family: 4 },
+        ]);
+        mockCreate.mockResolvedValue({
+            choices: [{ message: { content: '{"insight":"ok"}' } }],
+            model: 'test-model',
+            usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 },
+        });
+        const user = await createTestUser({
+            email: 'ssrf-client-lan@example.com',
+            ai_api_key: secretCipher.encrypt('user-key'),
+            ai_base_url: 'https://llm.home.example.com/v1',
+        });
+
+        try {
+            await aiAssistantService.generateProjectInsights(
+                { projectName: 'Website redesign' },
+                user.id
+            );
+        } finally {
+            config.caldav.allowPrivateHosts = false;
+        }
+
+        expect(mockCreate).toHaveBeenCalledTimes(1);
+        expect(OpenAI).toHaveBeenCalledWith(
+            expect.objectContaining({
+                baseURL: 'https://llm.home.example.com/v1',
+            })
+        );
     });
 
     it('still allows an operator-configured .env base URL pointing at localhost', async () => {

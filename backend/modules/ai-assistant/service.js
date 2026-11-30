@@ -8,7 +8,7 @@ const { computeTaskMetrics } = require('../tasks/queries/metrics-computation');
 const { AppError } = require('../../shared/errors');
 const { logError } = require('../../services/logService');
 const secretCipher = require('../../shared/crypto/secretCipher');
-const { assertSafeUrl } = require('../url/ssrfGuard');
+const { assertSafeAiBaseUrl } = require('./baseUrlGuard');
 
 const PRIORITY_LABELS = { 0: 'low', 1: 'medium', 2: 'high' };
 const STATUS_LABELS = {
@@ -84,7 +84,7 @@ async function isAIConfigured(userId) {
 // legitimate reason to issue one.
 function createSsrfSafeFetch() {
     return async (url, init) => {
-        await assertSafeUrl(url);
+        await assertSafeAiBaseUrl(url);
         const response = await fetch(url, { ...init, redirect: 'manual' });
         if (response.status >= 300 && response.status < 400) {
             throw new AppError(
@@ -111,10 +111,10 @@ async function getOpenAIClient(userId) {
         options.baseURL = baseURL;
         if (baseUrlSource === 'user') {
             try {
-                await assertSafeUrl(baseURL);
+                await assertSafeAiBaseUrl(baseURL);
             } catch {
                 throw new AppError(
-                    'Your configured AI base URL is not allowed. Use a public http(s) endpoint in Profile → AI Assistant.',
+                    'Your configured AI base URL is not allowed. Use a public http(s) endpoint in Profile → AI Assistant, or ask your administrator to set CALDAV_ALLOW_PRIVATE_HOSTS=true for a server on your own network.',
                     400,
                     'AI_BASE_URL_UNSAFE'
                 );
