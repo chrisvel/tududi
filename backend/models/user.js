@@ -1,6 +1,7 @@
 const { DataTypes } = require('sequelize');
 const bcrypt = require('bcrypt');
 const { uid } = require('../utils/uid');
+const secretCipher = require('../shared/crypto/secretCipher');
 
 module.exports = (sequelize) => {
     const User = sequelize.define(
@@ -91,9 +92,31 @@ module.exports = (sequelize) => {
                 type: DataTypes.STRING,
                 allowNull: true,
             },
+            // Stored encrypted when the server has key material (see
+            // shared/crypto/secretCipher). Reads always give the plain token,
+            // so callers never see the stored form; rows written before
+            // encryption are plain and read as they are.
             telegram_bot_token: {
                 type: DataTypes.STRING,
                 allowNull: true,
+                get() {
+                    const stored = this.getDataValue('telegram_bot_token');
+                    try {
+                        return secretCipher.decrypt(stored);
+                    } catch {
+                        return null;
+                    }
+                },
+                set(value) {
+                    this.setDataValue(
+                        'telegram_bot_token',
+                        value &&
+                            !secretCipher.isEncrypted(value) &&
+                            secretCipher.hasKeyMaterial()
+                            ? secretCipher.encrypt(value)
+                            : value
+                    );
+                },
             },
             telegram_chat_id: {
                 type: DataTypes.STRING,

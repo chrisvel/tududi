@@ -363,6 +363,11 @@ See [docs/architecture.md](docs/architecture.md) for full diagrams; the essentia
     - Project and area summary bars from earliest task start to latest task finish
     - `GET /api/roadmap` and which tasks, projects and goals count
 
+41. **[Encryption Keys](docs/32-encryption-keys.md)**
+    - Which secrets are encrypted at rest, and with which variable (`TUDUDI_ENCRYPTION_KEY`, older names, session-secret fallback)
+    - The startup key check (`secret_cipher_canary`) and how to recover from it
+    - Rotating keys with `npm run secrets:rotate`
+
 ---
 
 ## Project Overview

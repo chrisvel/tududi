@@ -75,4 +75,5 @@ module.exports = {
     checkEncryptionKey,
     EncryptionKeyMismatchError,
     CANARY_SETTING,
+    CANARY_PLAINTEXT,
 };
