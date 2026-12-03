@@ -749,6 +749,36 @@ describe('RecurringTaskService - UTC Consistency', () => {
             }
         });
 
+        it('should keep daily and weekly due dates on local days across DST', () => {
+            const tz = 'Europe/Berlin'; // DST starts 2027-03-28
+            const local = (date) =>
+                moment.tz(date, tz).format('YYYY-MM-DD HH:mm');
+            const endOfDay = (day) => moment.tz(day, tz).endOf('day').toDate();
+
+            const daily = { recurrence_type: 'daily', recurrence_interval: 1 };
+            const monday = {
+                recurrence_type: 'weekly',
+                recurrence_interval: 1,
+                recurrence_weekday: 1,
+            };
+
+            expect(
+                local(calculateNextDueDate(daily, endOfDay('2027-03-27'), tz))
+            ).toBe('2027-03-28 23:59');
+            expect(
+                local(calculateNextDueDate(monday, endOfDay('2027-03-22'), tz))
+            ).toBe('2027-03-29 23:59');
+            expect(
+                local(
+                    calculateNextDueDate(
+                        daily,
+                        moment.tz('2027-03-27 09:00', tz).toDate(),
+                        tz
+                    )
+                )
+            ).toBe('2027-03-28 09:00');
+        });
+
         it('should handle null or invalid input gracefully', () => {
             expect(calculateNextDueDate(null, new Date())).toBeNull();
             expect(calculateNextDueDate({}, new Date())).toBeNull();
