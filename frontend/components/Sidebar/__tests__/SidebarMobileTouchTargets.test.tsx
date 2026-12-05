@@ -35,7 +35,7 @@ describe('Sidebar nav on phones', () => {
         });
     });
 
-    it('gives every row a 44px minimum height and larger text below md', () => {
+    it('gives every row a 44px minimum height and larger text below sm', () => {
         render(
             <SidebarNav
                 handleNavClick={jest.fn()}
@@ -48,9 +48,9 @@ describe('Sidebar nav on phones', () => {
         const rows = screen.getAllByTestId(/^sidebar-nav-/);
         expect(rows.length).toBeGreaterThan(0);
         rows.forEach((row) => {
-            expect(row).toHaveClass('max-md:min-h-[44px]');
+            expect(row).toHaveClass('max-sm:min-h-[44px]');
             expect(row.querySelector('span.flex-1')).toHaveClass(
-                'max-md:text-[16px]'
+                'max-sm:text-[16px]'
             );
         });
     });

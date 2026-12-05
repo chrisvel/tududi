@@ -294,7 +294,7 @@ const Navbar: React.FC<NavbarProps> = ({
                             >
                                 {currentUser?.email && (
                                     <div className="px-4 py-2 max-md:min-h-12 max-md:text-[17px] max-md:break-words text-sm text-gray-600 dark:text-gray-400 border-b border-gray-200 dark:border-gray-600 flex items-center">
-                                        <EnvelopeIcon className="h-4 w-4 mr-2" />
+                                        <EnvelopeIcon className="h-4 w-4 max-md:h-5 max-md:w-5 mr-2" />
                                         {currentUser.email}
                                     </div>
                                 )}
@@ -307,7 +307,7 @@ const Navbar: React.FC<NavbarProps> = ({
                                         data-testid="navbar-admin-link"
                                     >
                                         <span className="flex items-center">
-                                            <ShieldCheckIcon className="h-4 w-4 mr-2 shrink-0" />
+                                            <ShieldCheckIcon className="h-4 w-4 max-md:h-5 max-md:w-5 mr-2 shrink-0" />
                                             {t('navigation.admin', 'Admin')}
                                         </span>
                                         <span className="ml-3 px-1.5 py-0.5 rounded text-[10px] font-semibold tracking-wide uppercase bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200">
@@ -328,7 +328,7 @@ const Navbar: React.FC<NavbarProps> = ({
                                     className="flex items-center px-4 py-2 max-md:min-h-12 max-md:text-[17px] text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
                                     onClick={() => setIsDropdownOpen(false)}
                                 >
-                                    <Cog6ToothIcon className="h-4 w-4 mr-2 shrink-0" />
+                                    <Cog6ToothIcon className="h-4 w-4 max-md:h-5 max-md:w-5 mr-2 shrink-0" />
                                     {t(
                                         'navigation.profileSettings',
                                         'Profile Settings'
@@ -339,7 +339,7 @@ const Navbar: React.FC<NavbarProps> = ({
                                     className="flex items-center px-4 py-2 max-md:min-h-12 max-md:text-[17px] text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
                                     onClick={() => setIsDropdownOpen(false)}
                                 >
-                                    <CircleStackIcon className="h-4 w-4 mr-2 shrink-0" />
+                                    <CircleStackIcon className="h-4 w-4 max-md:h-5 max-md:w-5 mr-2 shrink-0" />
                                     {t(
                                         'navigation.backupRestore',
                                         'Backup & Restore'
@@ -351,7 +351,7 @@ const Navbar: React.FC<NavbarProps> = ({
                                         className="flex items-center px-4 py-2 max-md:min-h-12 max-md:text-[17px] text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
                                         onClick={() => setIsDropdownOpen(false)}
                                     >
-                                        <InformationCircleIcon className="h-4 w-4 mr-2 shrink-0" />
+                                        <InformationCircleIcon className="h-4 w-4 max-md:h-5 max-md:w-5 mr-2 shrink-0" />
                                         {t('navigation.about', 'About')}
                                     </Link>
                                 )}
@@ -363,7 +363,7 @@ const Navbar: React.FC<NavbarProps> = ({
                                     }}
                                     className="w-full flex items-center px-4 py-2 max-md:min-h-12 max-md:text-[17px] text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
                                 >
-                                    <ArrowRightStartOnRectangleIcon className="h-4 w-4 mr-2 shrink-0" />
+                                    <ArrowRightStartOnRectangleIcon className="h-4 w-4 max-md:h-5 max-md:w-5 mr-2 shrink-0" />
                                     {t('navigation.logout', 'Logout')}
                                 </button>
                             </div>
