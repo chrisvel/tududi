@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Task, HabitPeriod } from '../../entities/Task';
-import { weekdayLabel } from '../../utils/habitUtils';
+import { habitAccentStyle, weekdayLabel } from '../../utils/habitUtils';
 import { ACCENT } from '../../constants/colorPalette';
 import ColorPicker from '../Shared/ColorPicker';
 import { FORM } from '../../constants/formClasses';
@@ -179,7 +179,12 @@ const HabitSettings: React.FC<HabitSettingsProps> = ({
     };
 
     return (
-        <div className="space-y-5">
+        <div
+            className="space-y-5"
+            style={habitAccentStyle({
+                habit_color: values.habit_color,
+            } as Task)}
+        >
             <Row
                 label={t('habits.settings.type', 'Type')}
                 hint={
