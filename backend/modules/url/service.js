@@ -1,12 +1,18 @@
 'use strict';
 
-const https = require('https');
-const http = require('http');
 const { URL } = require('url');
+const { parseHTML, preview } = require('linkpeek');
+const { createPinnedFetch } = require('linkpeek/node');
 const { logError } = require('../../services/logService');
-const { assertSafeUrl, publicOnlyLookup } = require('./ssrfGuard');
+const {
+    assertSafeUrl,
+    publicOnlyLookup,
+    UnsafeUrlError,
+} = require('./ssrfGuard');
 
 const MAX_REDIRECTS = 5;
+const USER_AGENT =
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36';
 
 const getFetchImplementation = () =>
     typeof fetch === 'function' ? fetch : null;
@@ -31,100 +37,18 @@ const fetchWithTimeout = async (url, options = {}, timeoutMs = 7000) => {
     }
 };
 
-// Fast regex-based metadata extraction (much faster than cheerio for head content)
-function extractMetadataFromHtml(html) {
-    try {
-        // Extract title with priority: og:title > twitter:title > title tag
-        let title = null;
-
-        // Try og:title first
-        const ogTitleMatch = html.match(
-            /<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i
-        );
-        if (ogTitleMatch) {
-            title = ogTitleMatch[1];
-        } else {
-            // Try twitter:title
-            const twitterTitleMatch = html.match(
-                /<meta[^>]+name=["']twitter:title["'][^>]+content=["']([^"']+)["']/i
-            );
-            if (twitterTitleMatch) {
-                title = twitterTitleMatch[1];
-            } else {
-                // Fallback to title tag
-                const titleMatch = html.match(/<title[^>]*>([^<]+)<\/title>/i);
-                if (titleMatch) {
-                    title = titleMatch[1].trim();
-                }
-            }
-        }
-
-        if (title) {
-            title = title.trim();
-            title = title
-                .replace(/&lt;/g, '<')
-                .replace(/&gt;/g, '>')
-                .replace(/&quot;/g, '"')
-                .replace(/&#39;/g, "'")
-                .replace(/&amp;/g, '&');
-
-            if (title.length > 100) {
-                title = title.substring(0, 100) + '...';
-            }
-        }
-
-        // Extract image with priority: og:image > twitter:image
-        let image = null;
-        const ogImageMatch = html.match(
-            /<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i
-        );
-        if (ogImageMatch) {
-            image = ogImageMatch[1];
-        } else {
-            const twitterImageMatch = html.match(
-                /<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i
-            );
-            if (twitterImageMatch) {
-                image = twitterImageMatch[1];
-            }
-        }
-
-        // Extract description
-        let description = null;
-        const ogDescMatch = html.match(
-            /<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']+)["']/i
-        );
-        if (ogDescMatch) {
-            description = ogDescMatch[1];
-        } else {
-            const twitterDescMatch = html.match(
-                /<meta[^>]+name=["']twitter:description["'][^>]+content=["']([^"']+)["']/i
-            );
-            if (twitterDescMatch) {
-                description = twitterDescMatch[1];
-            } else {
-                const metaDescMatch = html.match(
-                    /<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i
-                );
-                if (metaDescMatch) {
-                    description = metaDescMatch[1];
-                }
-            }
-        }
-
-        if (description && description.length > 150) {
-            description = description.substring(0, 150) + '...';
-        }
-
-        return {
-            title,
-            image,
-            description,
-        };
-    } catch (error) {
-        logError('Error parsing HTML:', error);
-        return { title: null, image: null, description: null };
+// Maps linkpeek's result onto the preview card: title, image, description.
+// linkpeek parses the page with a real HTML parser, so entities are decoded
+// once, attribute order and quoting don't matter, and the charset comes from
+// the Content-Type header or <meta charset>.
+function toPreviewMetadata({ title, image, description }) {
+    if (title && title.length > 100) {
+        title = title.substring(0, 100) + '...';
     }
+    if (description && description.length > 150) {
+        description = description.substring(0, 150) + '...';
+    }
+    return { title, image, description };
 }
 
 // Helper function to resolve relative URLs to absolute URLs
@@ -182,152 +106,58 @@ const finalizeMetadata = (metadata, sourceUrl) => {
     return enriched;
 };
 
-// The metadata fetch uses Node's http/https clients rather than fetch() so
-// the connection can be pinned: publicOnlyLookup re-resolves the host when
-// the socket opens and refuses a private address, which closes the gap
-// between assertSafeUrl's DNS check and the request (DNS rebinding).
-function fetchMetadataViaHttp(normalizedUrl, maxRedirects = MAX_REDIRECTS) {
-    return new Promise((resolve) => {
-        let finished = false;
-        const fallbackResolve = (metadata, sourceUrl = normalizedUrl) => {
-            if (finished) {
-                return;
-            }
-            finished = true;
-            clearTimeout(globalTimeout);
-            resolve(finalizeMetadata(metadata, sourceUrl));
-        };
+// Pages are fetched with linkpeek/node's pinned fetch: each hop resolves the
+// host once through publicOnlyLookup, which refuses a private address, and
+// the socket connects to that exact address. That closes the gap between
+// assertSafeUrl's DNS check and the request (DNS rebinding).
+const pinnedFetch = createPinnedFetch({
+    lookup: (hostname) =>
+        new Promise((resolve, reject) => {
+            publicOnlyLookup(hostname, { all: true }, (error, addresses) =>
+                error ? reject(error) : resolve(addresses)
+            );
+        }),
+});
 
-        const globalTimeout = setTimeout(() => {
-            fallbackResolve(null);
-        }, 6000);
+async function fetchMetadataViaHttp(normalizedUrl) {
+    let contentType = '';
+    // assertSafeUrl still vets every hop, redirects included.
+    const guardedFetch = async (url, init) => {
+        await assertSafeUrl(url);
+        const response = await pinnedFetch(url, init);
+        contentType = response.headers.get('content-type') || '';
+        return response;
+    };
 
-        function makeRequest(currentUrl, redirectCount = 0) {
-            if (redirectCount > maxRedirects) {
-                clearTimeout(globalTimeout);
-                fallbackResolve(null);
-                return;
-            }
+    try {
+        const result = await preview(normalizedUrl, {
+            fetch: guardedFetch,
+            timeout: 6000,
+            maxBytes: 40000,
+            maxRedirects: MAX_REDIRECTS,
+            userAgent: USER_AGENT,
+            headers: {
+                Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+            },
+        });
 
-            assertSafeUrl(currentUrl)
-                .then(() => performRequest(currentUrl, redirectCount))
-                .catch((error) => {
-                    logError('Blocked unsafe URL for metadata fetch:', error);
-                    clearTimeout(globalTimeout);
-                    fallbackResolve(null);
-                });
+        if (
+            result.statusCode >= 400 ||
+            (contentType && !contentType.includes('text/html'))
+        ) {
+            return null;
         }
 
-        function performRequest(currentUrl, redirectCount) {
-            try {
-                const urlObj = new URL(currentUrl);
-                const isHttps = urlObj.protocol === 'https:';
-                const client = isHttps ? https : http;
-
-                const options = {
-                    hostname: urlObj.hostname,
-                    port: urlObj.port || (isHttps ? 443 : 80),
-                    path: urlObj.pathname + urlObj.search || '/',
-                    method: 'GET',
-                    timeout: 4000,
-                    lookup: publicOnlyLookup,
-                    headers: {
-                        'User-Agent':
-                            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
-                        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-                    },
-                };
-
-                const req = client.request(options, (res) => {
-                    let resolvedForRequest = false;
-                    const conclude = (metadata) => {
-                        if (resolvedForRequest) {
-                            return;
-                        }
-                        resolvedForRequest = true;
-                        fallbackResolve(metadata, currentUrl);
-                    };
-
-                    if (
-                        [301, 302, 303, 307, 308].includes(res.statusCode) &&
-                        res.headers.location
-                    ) {
-                        const redirectUrl = new URL(
-                            res.headers.location,
-                            currentUrl
-                        ).href;
-                        res.resume();
-                        makeRequest(redirectUrl, redirectCount + 1);
-                        return;
-                    }
-
-                    if (res.statusCode < 200 || res.statusCode >= 400) {
-                        conclude(null);
-                        return;
-                    }
-
-                    const contentType = res.headers['content-type'];
-                    if (contentType && !contentType.includes('text/html')) {
-                        res.resume();
-                        conclude(null);
-                        return;
-                    }
-
-                    let data = '';
-                    let totalBytes = 0;
-                    const maxBytes = 40000;
-                    let foundMeta = false;
-
-                    res.on('data', (chunk) => {
-                        totalBytes += chunk.length;
-                        if (totalBytes > maxBytes) {
-                            res.destroy();
-                            conclude(extractMetadataFromHtml(data));
-                            return;
-                        }
-                        data += chunk;
-
-                        if (
-                            !foundMeta &&
-                            (data.includes('og:title') ||
-                                data.includes('twitter:title') ||
-                                data.includes('</title>'))
-                        ) {
-                            foundMeta = true;
-                        }
-
-                        if (foundMeta && data.includes('</head>')) {
-                            res.destroy();
-                            conclude(extractMetadataFromHtml(data));
-                        }
-                    });
-
-                    res.on('end', () => {
-                        conclude(extractMetadataFromHtml(data));
-                    });
-                    res.on('error', () => {
-                        conclude(null);
-                    });
-                });
-
-                req.on('error', () => {
-                    fallbackResolve(null);
-                });
-
-                req.on('timeout', () => {
-                    req.destroy();
-                    fallbackResolve(null);
-                });
-
-                req.end();
-            } catch (error) {
-                clearTimeout(globalTimeout);
-                fallbackResolve(null);
-            }
+        return finalizeMetadata(toPreviewMetadata(result), result.url);
+    } catch (error) {
+        if (
+            error.code === 'PRIVATE_NETWORK_BLOCKED' ||
+            error.cause instanceof UnsafeUrlError
+        ) {
+            logError('Blocked unsafe URL for metadata fetch:', error);
         }
-
-        makeRequest(normalizedUrl);
-    });
+        return null;
+    }
 }
 
 async function fetchMetadataViaProxy(normalizedUrl) {
@@ -343,8 +173,7 @@ async function fetchMetadataViaProxy(normalizedUrl) {
         {
             method: 'GET',
             headers: {
-                'User-Agent':
-                    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+                'User-Agent': USER_AGENT,
                 Accept: 'text/html,application/xhtml+xml',
             },
         },
@@ -360,7 +189,10 @@ async function fetchMetadataViaProxy(normalizedUrl) {
         return null;
     }
 
-    return finalizeMetadata(extractMetadataFromHtml(html), normalizedUrl);
+    return finalizeMetadata(
+        toPreviewMetadata(parseHTML(html, normalizedUrl)),
+        normalizedUrl
+    );
 }
 
 // Helper function to fetch URL metadata with proper redirect/timeout handling

@@ -1,60 +1,33 @@
 const dns = require('dns');
-const http = require('http');
-const https = require('https');
-const EventEmitter = require('events');
 const request = require('supertest');
 const { createTestUser } = require('../helpers/testUtils');
+
+// Page fetches go through linkpeek's DNS-pinned fetch, so the tests answer
+// those instead of touching the network.
+const mockPinnedFetch = jest.fn();
+jest.mock('linkpeek/node', () => ({
+    ...jest.requireActual('linkpeek/node'),
+    createPinnedFetch: () => mockPinnedFetch,
+}));
 
 // Only the third-party proxy fallback uses fetch; keep it offline.
 global.fetch = jest.fn();
 
 const app = require('../../app');
 
-// Page fetches go through http/https (pinned to public addresses at connect
-// time), so the tests answer those instead of touching the network.
-
-// supertest itself talks to the app over http.request, so only calls that
-// carry the URL fetcher's pinned lookup are answered here.
-const realRequest = { http: http.request, https: https.request };
-const outbound = () =>
-    [...http.request.mock.calls, ...https.request.mock.calls].filter(
-        ([options]) => options && options.lookup
-    );
-
-function answerRequests(respond) {
-    for (const [name, mod] of Object.entries({ http, https })) {
-        jest.spyOn(mod, 'request').mockImplementation((...args) => {
-            const [options, callback] = args;
-            if (!options || !options.lookup) {
-                return realRequest[name].apply(mod, args);
-            }
-            const req = new EventEmitter();
-            req.end = () => respond(req, callback);
-            req.destroy = jest.fn();
-            return req;
-        });
-    }
-}
+const outbound = () => mockPinnedFetch.mock.calls;
 
 function serveHtml(html) {
-    answerRequests((req, callback) => {
-        const res = new EventEmitter();
-        res.statusCode = 200;
-        res.headers = { 'content-type': 'text/html; charset=utf-8' };
-        res.resume = jest.fn();
-        res.destroy = jest.fn();
-        callback(res);
-        process.nextTick(() => {
-            res.emit('data', Buffer.from(html));
-            res.emit('end');
-        });
-    });
+    mockPinnedFetch.mockImplementation(
+        async () =>
+            new Response(html, {
+                headers: { 'content-type': 'text/html; charset=utf-8' },
+            })
+    );
 }
 
 function failRequests(message) {
-    answerRequests((req) =>
-        process.nextTick(() => req.emit('error', new Error(message)))
-    );
+    mockPinnedFetch.mockRejectedValue(new Error(message));
 }
 
 describe('URL Routes', () => {
