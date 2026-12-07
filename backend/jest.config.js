@@ -4,23 +4,6 @@ module.exports = {
     setupFilesAfterEnv: ['<rootDir>/tests/helpers/setup.js'],
     testMatch: ['<rootDir>/tests/**/*.test.js', '<rootDir>/tests/**/*.spec.js'],
     testPathIgnorePatterns: ['/node_modules/'],
-    // linkpeek's HTML parser (htmlparser2 and its helpers) ships only ES
-    // modules, which Node 22 can require but Jest cannot: compile those to
-    // CommonJS. Everything else keeps Jest's default transform.
-    transform: {
-        '/node_modules/.+\\.js$': [
-            'babel-jest',
-            {
-                presets: [
-                    ['@babel/preset-env', { targets: { node: 'current' } }],
-                ],
-            },
-        ],
-        '\\.[jt]sx?$': 'babel-jest',
-    },
-    transformIgnorePatterns: [
-        '/node_modules/(?!(linkpeek|htmlparser2|entities|domhandler|domutils|dom-serializer|domelementtype)/)',
-    ],
     collectCoverageFrom: [
         'routes/**/*.js',
         'models/**/*.js',
