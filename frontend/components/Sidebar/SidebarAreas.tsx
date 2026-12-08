@@ -129,7 +129,7 @@ const SidebarAreas: React.FC<SidebarAreasProps> = ({
 
             {isExpanded && (
                 <li className="p-0 list-none">
-                    <div className="max-h-[168px] max-sm:max-h-[336px] overflow-y-auto overscroll-y-contain flex flex-col gap-0.5 mb-1.5">
+                    <div className="max-h-[168px] max-sm:max-h-[336px] overflow-y-auto flex flex-col gap-0.5 mb-1.5">
                         {areas.map((area) => (
                             <div
                                 key={area.uid}
