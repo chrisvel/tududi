@@ -159,7 +159,7 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
             </div>
 
             {isExpanded && (
-                <div className="max-h-[168px] max-sm:max-h-[336px] overflow-y-auto overscroll-y-contain flex flex-col gap-0.5 mb-1.5">
+                <div className="max-h-[168px] max-sm:max-h-[336px] overflow-y-auto flex flex-col gap-0.5 mb-1.5">
                     {pinnedProjects.map((project) => (
                         <div
                             key={project.uid}
