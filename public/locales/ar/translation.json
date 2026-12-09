@@ -3013,6 +3013,7 @@
     "saveError": "تعذر الحفظ. نصك لا يزال هنا.",
     "hintTouchSave": "مفتاح الإدخال يحفظ.",
     "hintTouchNewline": "مفتاح الإدخال يبدأ سطرًا جديدًا.",
+    "hintSlash": "اكتب / لإضافة مشروع أو مجال أو تاريخ أو وسوم.",
     "hintSave": "Enter يحفظ. Shift+Enter يبدأ سطرًا جديدًا.",
     "hintNewline": "Enter يبدأ سطرًا جديدًا. Ctrl+Enter يحفظ.",
     "nounInbox": "عنصر في البريد الوارد",

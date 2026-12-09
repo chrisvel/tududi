@@ -2990,6 +2990,7 @@
     "saveError": "保存できませんでした。入力した文字はそのまま残っています。",
     "hintTouchSave": "改行キーで保存します。",
     "hintTouchNewline": "改行キーで改行します。",
+    "hintSlash": "/ を入力すると、プロジェクト、エリア、日付、タグを追加できます。",
     "hintSave": "Enter で保存、Shift+Enter で改行します。",
     "hintNewline": "Enter で改行、Ctrl+Enter で保存します。",
     "nounInbox": "受信箱の項目",

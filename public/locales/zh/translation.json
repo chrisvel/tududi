@@ -2990,6 +2990,7 @@
     "saveError": "无法保存。你的文字仍在这里。",
     "hintTouchSave": "按回车键保存。",
     "hintTouchNewline": "按回车键换行。",
+    "hintSlash": "输入 / 可添加项目、领域、日期或标签。",
     "hintSave": "按 Enter 保存，按 Shift+Enter 换行。",
     "hintNewline": "按 Enter 换行，按 Ctrl+Enter 保存。",
     "nounInbox": "收件箱项目",

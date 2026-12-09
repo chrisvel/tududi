@@ -2993,6 +2993,7 @@
     "saveError": "Opslaan mislukt. Je tekst staat er nog.",
     "hintTouchSave": "Return slaat op.",
     "hintTouchNewline": "Return begint een nieuwe regel.",
+    "hintSlash": "Typ / om een project, gebied, datum of tags toe te voegen.",
     "hintSave": "Enter slaat op. Shift+Enter begint een nieuwe regel.",
     "hintNewline": "Enter begint een nieuwe regel. Ctrl+Enter slaat op.",
     "nounInbox": "Inbox-item",

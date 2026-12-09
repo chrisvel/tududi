@@ -2996,6 +2996,7 @@
     "saveError": "Échec de l'enregistrement. Votre texte est toujours là.",
     "hintTouchSave": "Retour enregistre.",
     "hintTouchNewline": "Retour commence une nouvelle ligne.",
+    "hintSlash": "Tapez / pour ajouter un projet, un domaine, une date ou des tags.",
     "hintSave": "Entrée enregistre. Maj+Entrée commence une nouvelle ligne.",
     "hintNewline": "Entrée commence une nouvelle ligne. Ctrl+Entrée enregistre.",
     "nounInbox": "élément de la boîte de réception",
