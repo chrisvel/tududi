@@ -137,6 +137,43 @@ function isCancelled(event) {
     return typeof status === 'string' && status.toUpperCase() === 'CANCELLED';
 }
 
+const WEB_LINK = /https?:\/\/[^\s<>"]+/i;
+// Meeting services first, so a Meet or Zoom link wins over the first link in
+// a long invitation text.
+const MEETING_LINK =
+    /https?:\/\/(?:[\w-]+\.)*(?:meet\.google\.com|zoom\.us|teams\.microsoft\.com|teams\.live\.com|webex\.com|whereby\.com|meet\.jit\.si)\/[^\s<>"]*/i;
+
+function webLink(value) {
+    if (typeof value !== 'string') return null;
+    const found = value.match(WEB_LINK);
+    if (!found) return null;
+    // Trailing punctuation from the surrounding sentence is not part of it
+    return found[0].replace(/[).,;:!?'\]]+$/, '');
+}
+
+// The link the event opens: its URL, the Google Meet link Google adds, or the
+// first meeting link (or else any web link) in the location or description.
+function eventLink(event) {
+    const component = event.component;
+    const direct =
+        webLink(component.getFirstPropertyValue('url')) ||
+        webLink(component.getFirstPropertyValue('x-google-conference'));
+    if (direct) return direct;
+    const texts = [
+        component.getFirstPropertyValue('location'),
+        component.getFirstPropertyValue('description'),
+    ].filter((text) => typeof text === 'string');
+    for (const text of texts) {
+        const meeting = text.match(MEETING_LINK);
+        if (meeting) return webLink(meeting[0]);
+    }
+    for (const text of texts) {
+        const link = webLink(text);
+        if (link) return link;
+    }
+    return null;
+}
+
 function isBusy(event) {
     const transp = event.component.getFirstPropertyValue('transp');
     return !(
@@ -173,6 +210,7 @@ function dayBoundsBetween(startDate, endDate, userTimezone) {
 function occurrencesByDay(event, start, end, dayBounds, userTimezone, tzid) {
     if (isCancelled(event)) return [];
     const results = [];
+    const link = eventLink(event);
 
     if (start.isDate) {
         const first = dateOnly(start);
@@ -184,6 +222,7 @@ function occurrencesByDay(event, start, end, dayBounds, userTimezone, tzid) {
             results.push({
                 uid: event.uid,
                 title: event.summary || '',
+                link,
                 all_day: true,
                 busy: false,
                 start: first,
@@ -216,6 +255,7 @@ function occurrencesByDay(event, start, end, dayBounds, userTimezone, tzid) {
         results.push({
             uid: event.uid,
             title: event.summary || '',
+            link,
             all_day: false,
             busy: isBusy(event),
             start: startAt.toISOString(),

@@ -146,6 +146,62 @@ describe('eventsForDate', () => {
     });
 });
 
+describe('event links', () => {
+    const linkFeed = (...props) =>
+        parseCalendar(
+            [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//test//EN',
+                'BEGIN:VEVENT',
+                'UID:linked',
+                'DTSTART:20260924T090000Z',
+                'DTEND:20260924T093000Z',
+                'SUMMARY:Standup',
+                ...props,
+                'END:VEVENT',
+                'END:VCALENDAR',
+            ].join('\r\n')
+        );
+    const linkOf = (...props) =>
+        eventsForDate(linkFeed(...props), '2026-09-24', 'UTC')[0].link;
+
+    it('uses the URL property first', () => {
+        expect(
+            linkOf(
+                'URL:https://example.com/event/1',
+                'X-GOOGLE-CONFERENCE:https://meet.google.com/abc-defg-hij'
+            )
+        ).toBe('https://example.com/event/1');
+    });
+
+    it('uses the Google Meet link Google adds', () => {
+        expect(
+            linkOf('X-GOOGLE-CONFERENCE:https://meet.google.com/abc-defg-hij')
+        ).toBe('https://meet.google.com/abc-defg-hij');
+    });
+
+    it('prefers a meeting link over other links in the description', () => {
+        expect(
+            linkOf(
+                'DESCRIPTION:Agenda at https://docs.example.com/a.\\nJoin: https://us02web.zoom.us/j/123?pwd=x (passcode 1)'
+            )
+        ).toBe('https://us02web.zoom.us/j/123?pwd=x');
+    });
+
+    it('falls back to a web link in the location', () => {
+        expect(linkOf('LOCATION:Online (https://example.com/room).')).toBe(
+            'https://example.com/room'
+        );
+    });
+
+    it('has no link when the event names none', () => {
+        expect(linkOf('LOCATION:Office 3', 'URL:javascript:alert(1)')).toBe(
+            null
+        );
+    });
+});
+
 describe('eventsForRange', () => {
     const events = parseCalendar(ICS);
     const range = eventsForRange(

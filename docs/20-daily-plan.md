@@ -86,6 +86,7 @@ Profile → **Calendars**, or the **Calendars** button on the Calendar page, con
 - The address is a secret: it is stored encrypted (needs `TUDUDI_ENCRYPTION_KEY` or `TUDUDI_SESSION_SECRET`) and the API only returns its host.
 - The server fetches the feed through the SSRF guard (public hosts only, every redirect checked; `CALDAV_ALLOW_PRIVATE_HOSTS=true` also allows LAN hosts, never link-local or metadata addresses), with a 10 second timeout and a 50 MB limit. One-off events that ended more than 400 days ago are dropped before parsing (series and their `RANGE=THISANDFUTURE` changes are kept), so a busy work calendar stays small in memory. It caches the result for 15 minutes per process, along with the date ranges already expanded from that copy.
 - Recurring events (RRULE, RDATE, EXDATE, moved instances), time zones, all-day events and events crossing midnight are expanded in the user's timezone. Cancelled events are dropped.
+- Each event carries a `link`: its `URL`, the Google Meet link Google adds (`X-GOOGLE-CONFERENCE`), or else the first meeting link (Meet, Zoom, Teams, Webex, Whereby, Jitsi) or web link in its location or description. On Today, Plan my day and the timeline the event title opens that link in a new tab.
 - If a feed stops working, Today keeps the last good copy when one is cached, and the error shows on the Calendars tab.
 
 ---
