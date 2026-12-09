@@ -1,6 +1,6 @@
 'use strict';
 
-const { Task, Project } = require('../../models');
+const { Task, Project, Tag } = require('../../models');
 const { getConfig } = require('../../config/config');
 const { logError } = require('../../services/logService');
 const dispatcher = require('./dispatcher');
@@ -39,6 +39,23 @@ async function uidOf(model, id) {
     return row?.uid || null;
 }
 
+async function tagNamesOf(taskId) {
+    if (!taskId) return [];
+    const tags = await Tag.findAll({
+        attributes: ['name'],
+        include: [
+            {
+                model: Task,
+                attributes: [],
+                where: { id: taskId },
+                through: { attributes: [] },
+            },
+        ],
+        order: [['name', 'ASC']],
+    });
+    return tags.map((tag) => tag.name);
+}
+
 async function taskPayload(task) {
     return {
         uid: task.uid,
@@ -54,6 +71,7 @@ async function taskPayload(task) {
         completed_at: iso(task.completed_at),
         project_uid: await uidOf(Project, task.project_id),
         parent_task_uid: await uidOf(Task, task.parent_task_id),
+        tags: await tagNamesOf(task.id),
         url: `${getConfig().frontendUrl.replace(/\/+$/, '')}/task/${task.uid}`,
     };
 }
@@ -110,6 +128,8 @@ function onUpdate(task, options) {
     const changed = (task.changed() || []).filter((field) =>
         WATCHED_FIELDS.includes(field)
     );
+    // Tags live in a join table, so the task row shows no change of its own.
+    if (options?.tagsChanged) changed.push('tags');
     if (changed.length === 0) return undefined;
 
     const completed =

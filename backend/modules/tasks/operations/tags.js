@@ -15,7 +15,8 @@ async function setTagsAndTouch(task, tags) {
 
     if (before.join(',') !== after.join(',')) {
         task.changed('updated_at', true);
-        await task.save();
+        // tagsChanged lets the webhook hook send task.updated (#2145).
+        await task.save({ tagsChanged: true });
     }
 }
 
