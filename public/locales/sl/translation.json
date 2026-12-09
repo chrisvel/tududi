@@ -3003,6 +3003,7 @@
     "saveError": "Shranjevanje ni uspelo. Vaše besedilo je še vedno tukaj.",
     "hintTouchSave": "Enter shrani.",
     "hintTouchNewline": "Enter začne novo vrstico.",
+    "hintSlash": "Vnesite / za dodajanje projekta, področja, datuma ali oznak.",
     "hintSave": "Enter shrani. Shift+Enter začne novo vrstico.",
     "hintNewline": "Enter začne novo vrstico. Ctrl+Enter shrani.",
     "nounInbox": "element v Prejeto",

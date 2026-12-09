@@ -3003,6 +3003,7 @@
     "saveError": "Nie udało się zapisać. Twój tekst nadal tu jest.",
     "hintTouchSave": "Enter zapisuje.",
     "hintTouchNewline": "Enter zaczyna nowy wiersz.",
+    "hintSlash": "Wpisz /, aby dodać projekt, obszar, datę lub tagi.",
     "hintSave": "Enter zapisuje. Shift+Enter zaczyna nowy wiersz.",
     "hintNewline": "Enter zaczyna nowy wiersz. Ctrl+Enter zapisuje.",
     "nounInbox": "element skrzynki odbiorczej",

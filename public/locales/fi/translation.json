@@ -2993,6 +2993,7 @@
     "saveError": "Tallennus ei onnistunut. Tekstisi on yhä tallessa.",
     "hintTouchSave": "Rivinvaihto tallentaa.",
     "hintTouchNewline": "Rivinvaihto aloittaa uuden rivin.",
+    "hintSlash": "Kirjoita / lisätäksesi projektin, alueen, päivämäärän tai tunnisteita.",
     "hintSave": "Enter tallentaa. Vaihto+Enter aloittaa uuden rivin.",
     "hintNewline": "Enter aloittaa uuden rivin. Ctrl+Enter tallentaa.",
     "nounInbox": "saapuneiden kohde",

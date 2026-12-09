@@ -2983,6 +2983,7 @@
     "saveError": "No se pudo guardar. Tu texto sigue aquí.",
     "hintTouchSave": "Intro guarda.",
     "hintTouchNewline": "Intro empieza una línea nueva.",
+    "hintSlash": "Escribe / para añadir un proyecto, un área, una fecha o etiquetas.",
     "hintSave": "Intro guarda. Mayús+Intro empieza una línea nueva.",
     "hintNewline": "Intro empieza una línea nueva. Ctrl+Intro guarda.",
     "nounInbox": "elemento de la bandeja de entrada",

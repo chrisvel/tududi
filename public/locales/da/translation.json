@@ -2993,6 +2993,7 @@
     "saveError": "Kunne ikke gemme. Din tekst er her stadig.",
     "hintTouchSave": "Retur gemmer.",
     "hintTouchNewline": "Retur starter en ny linje.",
+    "hintSlash": "Skriv / for at tilføje et projekt, et område, en dato eller tags.",
     "hintSave": "Enter gemmer. Shift+Enter starter en ny linje.",
     "hintNewline": "Enter starter en ny linje. Ctrl+Enter gemmer.",
     "nounInbox": "indbakkeelement",

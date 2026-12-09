@@ -3370,6 +3370,7 @@
     "hintNewline": "Enter starts a new line. Ctrl+Enter saves.",
     "hintTouchSave": "Return saves.",
     "hintTouchNewline": "Return starts a new line.",
+    "hintSlash": "Type / to add a project, area, date or tags.",
     "lineBreak": "Line break",
     "undo": "Undo",
     "close": "Close",

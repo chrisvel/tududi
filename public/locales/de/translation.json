@@ -3002,6 +3002,7 @@
     "saveError": "Speichern fehlgeschlagen. Dein Text ist noch da.",
     "hintTouchSave": "Eingabe speichert.",
     "hintTouchNewline": "Eingabe beginnt eine neue Zeile.",
+    "hintSlash": "Tippe /, um ein Projekt, einen Bereich, ein Datum oder Tags hinzuzufügen.",
     "hintSave": "Enter speichert. Umschalt+Enter beginnt eine neue Zeile.",
     "hintNewline": "Enter beginnt eine neue Zeile. Strg+Enter speichert.",
     "nounInbox": "Eingangseintrag",
