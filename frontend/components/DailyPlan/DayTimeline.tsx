@@ -11,6 +11,7 @@ import {
     freeGaps,
 } from './planUtils';
 import CalendarBadge from './CalendarBadge';
+import CalendarEventTitle from './CalendarEventTitle';
 import { openTaskPanel } from '../../store/taskPanelStore';
 
 export const PX_PER_HOUR = 64;
@@ -258,9 +259,10 @@ const DayTimeline: React.FC<DayTimelineProps> = ({
                                 <span className="shrink-0 text-gray-400 dark:text-gray-500">
                                     {formatMinute(event.start_minute as number)}
                                 </span>
-                                <span className="min-w-0 flex-1 truncate">
-                                    {event.title}
-                                </span>
+                                <CalendarEventTitle
+                                    event={event}
+                                    className="min-w-0 flex-1 truncate"
+                                />
                                 <CalendarBadge
                                     name={event.feed_name}
                                     color={event.color}

@@ -27,6 +27,7 @@ import {
     pickCurrentItem,
 } from './planUtils';
 import CalendarBadge from './CalendarBadge';
+import CalendarEventTitle from './CalendarEventTitle';
 import SortableItem from '../Shared/SortableItem';
 import {
     resetSortableCursor,
@@ -127,9 +128,10 @@ const AgendaList: React.FC<AgendaListProps> = ({
                                         'Calendar event'
                                     )}
                                 />
-                                <span className="min-w-0 flex-1 truncate text-sm text-gray-700 dark:text-gray-300">
-                                    {event.title}
-                                </span>
+                                <CalendarEventTitle
+                                    event={event}
+                                    className="min-w-0 flex-1 truncate text-sm text-gray-700 dark:text-gray-300"
+                                />
                                 <CalendarBadge
                                     name={event.feed_name}
                                     color={event.color}

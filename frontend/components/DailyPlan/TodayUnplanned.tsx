@@ -6,6 +6,7 @@ import { CalendarEvent } from '../../utils/calendarFeedsService';
 import { PlanCandidates } from '../../utils/dailyPlanService';
 import { formatDuration, formatMinute } from './planUtils';
 import CalendarBadge from './CalendarBadge';
+import CalendarEventTitle from './CalendarEventTitle';
 
 interface TodayUnplannedProps {
     candidates: PlanCandidates | null;
@@ -112,7 +113,8 @@ const TodayUnplanned: React.FC<TodayUnplannedProps> = ({
                             key={`${event.feed_uid}-${event.uid}-${event.start}`}
                             className="text-sm text-gray-700 dark:text-gray-300"
                         >
-                            {t('dailyPlan.allDay', 'All day')} · {event.title}
+                            {t('dailyPlan.allDay', 'All day')} ·{' '}
+                            <CalendarEventTitle event={event} />
                         </div>
                     ))}
                     {timedEvents.length === 0 && allDay.length === 0 && (
@@ -129,9 +131,10 @@ const TodayUnplanned: React.FC<TodayUnplannedProps> = ({
                                 {formatMinute(event.start_minute ?? 0)}–
                                 {formatMinute(event.end_minute ?? 0)}
                             </span>
-                            <span className="min-w-0 truncate text-gray-800 dark:text-gray-200">
-                                {event.title}
-                            </span>
+                            <CalendarEventTitle
+                                event={event}
+                                className="min-w-0 truncate text-gray-800 dark:text-gray-200"
+                            />
                             <CalendarBadge
                                 name={event.feed_name}
                                 color={event.color}
