@@ -225,6 +225,36 @@ describe('Webhooks', () => {
             expect(body.data.task.name).toBe('B');
         });
 
+        it('sends task.updated when tags are added or removed', async () => {
+            await createWebhook({ events: ['task.updated'] });
+            const create = await agent.post('/api/task').send({ name: 'A' });
+
+            await agent
+                .patch(`/api/task/${create.body.uid}`)
+                .send({ tags: [{ name: 'work' }, { name: 'home' }] });
+            await agent
+                .patch(`/api/task/${create.body.uid}`)
+                .send({ tags: [{ name: 'work' }] });
+
+            const bodies = (await pending()).map((d) => JSON.parse(d.payload));
+            expect(bodies).toHaveLength(2);
+            expect(bodies[0].data.changed).toEqual(['tags']);
+            expect(bodies[0].data.task.tags).toEqual(['home', 'work']);
+            expect(bodies[1].data.changed).toEqual(['tags']);
+            expect(bodies[1].data.task.tags).toEqual(['work']);
+        });
+
+        it('sends nothing when the tags stay the same', async () => {
+            const create = await agent
+                .post('/api/task')
+                .send({ name: 'A', tags: [{ name: 'work' }] });
+            await createWebhook({ events: ['task.updated'] });
+            await agent
+                .patch(`/api/task/${create.body.uid}`)
+                .send({ tags: [{ name: 'work' }] });
+            expect(await pending()).toHaveLength(0);
+        });
+
         it('sends task.deleted', async () => {
             await createWebhook({ events: ['task.deleted'] });
             const create = await agent.post('/api/task').send({ name: 'Gone' });
