@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { EyeIcon, PencilIcon } from '@heroicons/react/24/outline';
 import { Task, PriorityType, RecurrenceType } from '../../entities/Task';
@@ -28,6 +29,8 @@ import {
     isStartAfterDue,
 } from '../../utils/dueDateTime';
 import EntitySidePanel from '../SidePanel/EntitySidePanel';
+import ConfirmDialog from '../Shared/ConfirmDialog';
+import CopyTaskLinkButton from './CopyTaskLinkButton';
 import MarkdownRenderer from '../Shared/MarkdownRenderer';
 import {
     SidePanelField,
@@ -47,6 +50,8 @@ import {
     openTaskPanel,
     TASK_PANEL_SAVED_EVENT,
     TaskPanelSavedDetail,
+    TASK_PANEL_DELETED_EVENT,
+    TaskPanelDeletedDetail,
 } from '../../store/taskPanelStore';
 
 interface TaskModalProps {
@@ -171,6 +176,7 @@ const TaskModal: React.FC<TaskModalProps> = ({
     const [error, setError] = useState<string | null>(null);
     const [people, setPeople] = useState<Person[]>([]);
     const [subtasks, setSubtasks] = useState<Task[]>([]);
+    const [confirmDelete, setConfirmDelete] = useState(false);
 
     useEffect(() => {
         if (!isOpen || !task.uid) return;
@@ -189,6 +195,7 @@ const TaskModal: React.FC<TaskModalProps> = ({
         setNameSeed(task.name ?? '');
         setNoteTab(task.note ? 'preview' : 'edit');
         setError(null);
+        setConfirmDelete(false);
     }, [isOpen, task]);
 
     const selectedProjectUid =
@@ -427,6 +434,28 @@ const TaskModal: React.FC<TaskModalProps> = ({
         }
     };
 
+    const handleDeleteConfirm = async () => {
+        const uid = task.uid;
+        if (!uid) return;
+        try {
+            await deleteTask(uid);
+            setConfirmDelete(false);
+            showSuccessToast(
+                t('task.deleteSuccess', 'Task deleted successfully')
+            );
+            window.dispatchEvent(
+                new CustomEvent<TaskPanelDeletedDetail>(
+                    TASK_PANEL_DELETED_EVENT,
+                    { detail: { uid } }
+                )
+            );
+            onClose();
+        } catch {
+            setConfirmDelete(false);
+            showErrorToast(t('task.deleteError', 'Failed to delete task'));
+        }
+    };
+
     const isRecurringInstance = !!task.recurring_parent_id;
 
     return (
@@ -441,6 +470,17 @@ const TaskModal: React.FC<TaskModalProps> = ({
             isDirty={isDirty}
             error={error}
             onSubmit={handleSubmit}
+            onDelete={task.uid ? () => setConfirmDelete(true) : undefined}
+            closeLocked={confirmDelete}
+            headerActions={
+                task.uid ? (
+                    <CopyTaskLinkButton
+                        path={`/${task.habit_mode ? 'habit' : 'task'}/${encodeURIComponent(task.uid)}`}
+                        className="p-1.5 text-gray-500 dark:text-gray-400"
+                        iconClassName="h-5 w-5"
+                    />
+                ) : undefined
+            }
             testId="task-panel"
         >
             <SidePanelField
@@ -734,6 +774,22 @@ const TaskModal: React.FC<TaskModalProps> = ({
                     </SidePanelSection>
                 </>
             )}
+            {confirmDelete &&
+                createPortal(
+                    // Above the panel, which sits at z-[60]
+                    <div className="relative z-[70]">
+                        <ConfirmDialog
+                            title={t('task.deleteConfirmTitle', 'Delete Task')}
+                            message={t(
+                                'task.deleteConfirmMessage',
+                                'Are you sure you want to delete this task? This action cannot be undone.'
+                            )}
+                            onConfirm={handleDeleteConfirm}
+                            onCancel={() => setConfirmDelete(false)}
+                        />
+                    </div>,
+                    document.body
+                )}
         </EntitySidePanel>
     );
 };
