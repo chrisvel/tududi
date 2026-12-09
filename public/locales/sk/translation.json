@@ -3014,6 +3014,7 @@
         "hintNewline": "Enter začne nový riadok. Ctrl+Enter uloží.",
         "hintTouchSave": "Return uloží.",
         "hintTouchNewline": "Return začne nový riadok.",
+        "hintSlash": "Napíšte / a pridajte projekt, oblasť, dátum alebo štítky.",
         "lineBreak": "Zalomenie riadka",
         "undo": "Späť",
         "close": "Zavrieť",

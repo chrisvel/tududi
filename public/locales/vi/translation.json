@@ -2990,6 +2990,7 @@
     "saveError": "Không thể lưu. Văn bản của bạn vẫn còn ở đây.",
     "hintTouchSave": "Return để lưu.",
     "hintTouchNewline": "Return để xuống dòng.",
+    "hintSlash": "Gõ / để thêm dự án, lĩnh vực, ngày hoặc thẻ.",
     "hintSave": "Enter để lưu. Shift+Enter để xuống dòng.",
     "hintNewline": "Enter để xuống dòng. Ctrl+Enter để lưu.",
     "nounInbox": "mục Hộp thư đến",

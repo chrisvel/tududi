@@ -3000,6 +3000,7 @@
     "saveError": "Salvarea nu a reușit. Textul tău este încă aici.",
     "hintTouchSave": "Retur salvează.",
     "hintTouchNewline": "Retur începe un rând nou.",
+    "hintSlash": "Tastează / pentru a adăuga un proiect, o zonă, o dată sau etichete.",
     "hintSave": "Enter salvează. Shift+Enter începe un rând nou.",
     "hintNewline": "Enter începe un rând nou. Ctrl+Enter salvează.",
     "nounInbox": "element Inbox",

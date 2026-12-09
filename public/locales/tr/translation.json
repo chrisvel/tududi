@@ -2993,6 +2993,7 @@
     "saveError": "Kaydedilemedi. Metniniz hâlâ burada.",
     "hintTouchSave": "Enter kaydeder.",
     "hintTouchNewline": "Enter yeni satır başlatır.",
+    "hintSlash": "Proje, alan, tarih veya etiket eklemek için / yazın.",
     "hintSave": "Enter kaydeder. Shift+Enter yeni satır başlatır.",
     "hintNewline": "Enter yeni satır başlatır. Ctrl+Enter kaydeder.",
     "nounInbox": "Gelen Kutusu öğesi",

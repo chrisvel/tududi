@@ -63,7 +63,7 @@ When an Inbox item with files becomes a task, project or note, its files move th
 
 **Enter.** On a computer keyboard Enter adds and Shift+Enter starts a new line. On a touch device Return starts a new line and the Add button adds, with a Line break button available if Return is set to add. Ctrl or Cmd + Enter always adds. Both defaults can be changed under Profile > Keyboard Shortcuts > Adding items, along with One item per line. These settings are kept on the device.
 
-**Confirmation and Undo.** There is no toast. One quiet line under the box says what was saved ("Saved "Call Sam" to Inbox.") with an Undo link, and it stays until you type again. Undo deletes what was just created. Closing the popover or sheet keeps any half-typed text, and focus returns to where it was.
+**Confirmation and Undo.** There is no toast. One quiet line under the box says what was saved ("Saved "Call Sam" to Inbox.") with an Undo link, and it stays until you type again. Undo deletes what was just created. After a single task, an Open link next to Undo opens it in the task side panel to set its due date, project and the rest. While the box is empty, the same line points to the `/` menu for project, area, date and tags. Closing the popover or sheet keeps any half-typed text, and focus returns to where it was.
 
 ### Quick Capture Input
 

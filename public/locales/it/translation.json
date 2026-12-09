@@ -2996,6 +2996,7 @@
     "saveError": "Salvataggio non riuscito. Il tuo testo è ancora qui.",
     "hintTouchSave": "Invio salva.",
     "hintTouchNewline": "Invio va a capo.",
+    "hintSlash": "Digita / per aggiungere un progetto, un'area, una data o dei tag.",
     "hintSave": "Invio salva. Maiusc+Invio va a capo.",
     "hintNewline": "Invio va a capo. Ctrl+Invio salva.",
     "nounInbox": "elemento dell'Inbox",

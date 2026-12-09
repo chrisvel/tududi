@@ -2996,6 +2996,7 @@
     "saveError": "Não foi possível salvar. Seu texto continua aqui.",
     "hintTouchSave": "Retorno salva.",
     "hintTouchNewline": "Retorno começa uma nova linha.",
+    "hintSlash": "Digite / para adicionar um projeto, uma área, uma data ou tags.",
     "hintSave": "Enter salva. Shift+Enter começa uma nova linha.",
     "hintNewline": "Enter começa uma nova linha. Ctrl+Enter salva.",
     "nounInbox": "item da Caixa de Entrada",

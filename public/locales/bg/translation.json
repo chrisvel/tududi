@@ -2993,6 +2993,7 @@
     "saveError": "Неуспешно запазване. Текстът ви все още е тук.",
     "hintTouchSave": "Enter запазва.",
     "hintTouchNewline": "Enter започва нов ред.",
+    "hintSlash": "Въведете /, за да добавите проект, област, дата или етикети.",
     "hintSave": "Enter запазва. Shift+Enter започва нов ред.",
     "hintNewline": "Enter започва нов ред. Ctrl+Enter запазва.",
     "nounInbox": "елемент във Входящи",

@@ -3003,6 +3003,7 @@
     "saveError": "Не вдалося зберегти. Ваш текст на місці.",
     "hintTouchSave": "Enter зберігає.",
     "hintTouchNewline": "Enter починає новий рядок.",
+    "hintSlash": "Введіть /, щоб додати проєкт, область, дату або теги.",
     "hintSave": "Enter зберігає. Shift+Enter починає новий рядок.",
     "hintNewline": "Enter починає новий рядок. Ctrl+Enter зберігає.",
     "nounInbox": "елемент Вхідних",

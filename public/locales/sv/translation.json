@@ -2993,6 +2993,7 @@
     "saveError": "Det gick inte att spara. Din text finns kvar.",
     "hintTouchSave": "Retur sparar.",
     "hintTouchNewline": "Retur börjar en ny rad.",
+    "hintSlash": "Skriv / för att lägga till ett projekt, ett område, ett datum eller taggar.",
     "hintSave": "Enter sparar. Skift+Enter börjar en ny rad.",
     "hintNewline": "Enter börjar en ny rad. Ctrl+Enter sparar.",
     "nounInbox": "inkorgsobjekt",

@@ -2990,6 +2990,7 @@
     "saveError": "저장하지 못했습니다. 입력한 내용은 그대로 있습니다.",
     "hintTouchSave": "Return 키로 저장합니다.",
     "hintTouchNewline": "Return 키로 줄을 바꿉니다.",
+    "hintSlash": "/를 입력해 프로젝트, 영역, 날짜, 태그를 추가하세요.",
     "hintSave": "Enter로 저장, Shift+Enter로 줄을 바꿉니다.",
     "hintNewline": "Enter로 줄을 바꾸고 Ctrl+Enter로 저장합니다.",
     "nounInbox": "받은 편지함 항목",

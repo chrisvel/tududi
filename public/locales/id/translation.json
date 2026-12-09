@@ -2990,6 +2990,7 @@
     "saveError": "Tidak dapat menyimpan. Teks Anda masih di sini.",
     "hintTouchSave": "Return menyimpan.",
     "hintTouchNewline": "Return memulai baris baru.",
+    "hintSlash": "Ketik / untuk menambahkan proyek, area, tanggal, atau tag.",
     "hintSave": "Enter menyimpan. Shift+Enter memulai baris baru.",
     "hintNewline": "Enter memulai baris baru. Ctrl+Enter menyimpan.",
     "nounInbox": "item Kotak Masuk",

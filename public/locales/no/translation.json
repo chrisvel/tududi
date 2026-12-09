@@ -2998,6 +2998,7 @@
     "saveError": "Kunne ikke lagre. Teksten din er fortsatt her.",
     "hintTouchSave": "Retur lagrer.",
     "hintTouchNewline": "Retur starter en ny linje.",
+    "hintSlash": "Skriv / for å legge til et prosjekt, et område, en dato eller tagger.",
     "hintSave": "Enter lagrer. Shift+Enter starter en ny linje.",
     "hintNewline": "Enter starter en ny linje. Ctrl+Enter lagrer.",
     "nounInbox": "innboks-element",

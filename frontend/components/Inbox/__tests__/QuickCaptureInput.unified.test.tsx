@@ -2,6 +2,7 @@ import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import QuickCaptureInput from '../QuickCaptureInput';
+import { useTaskPanel } from '../../../store/taskPanelStore';
 import {
     resetCaptureSettingsCache,
     updateCaptureSettings,
@@ -228,6 +229,24 @@ describe('QuickCaptureInput unified capture', () => {
         expect(screen.getByTestId('capture-status')).toHaveTextContent(
             'Created task "Call Sam".'
         );
+    });
+
+    it('opens the task just made in the side panel', async () => {
+        renderBox();
+        chooseTarget('task');
+        type('Call Sam');
+        await clickAdd();
+
+        fireEvent.click(screen.getByTestId('capture-open'));
+        expect(useTaskPanel.getState().uid).toBe('task-1');
+    });
+
+    it('points to the / menu while the box is idle', () => {
+        renderBox();
+        expect(screen.getByTestId('capture-status')).toHaveTextContent(
+            'Type / to add a project, area, date or tags.'
+        );
+        expect(screen.queryByTestId('capture-open')).not.toBeInTheDocument();
     });
 
     it('makes the first line the title and the other lines the notes', async () => {
