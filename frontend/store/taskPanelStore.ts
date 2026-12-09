@@ -24,3 +24,10 @@ export const TASK_PANEL_SAVED_EVENT = 'taskPanelSaved';
 export interface TaskPanelSavedDetail {
     task: Task;
 }
+
+// Fired after the panel deletes a task, so rows on any page can drop it.
+export const TASK_PANEL_DELETED_EVENT = 'taskPanelDeleted';
+
+export interface TaskPanelDeletedDetail {
+    uid: string;
+}

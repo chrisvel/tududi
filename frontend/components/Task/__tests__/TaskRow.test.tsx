@@ -15,6 +15,7 @@ import * as inboxService from '../../../utils/inboxService';
 import {
     useTaskPanel,
     TASK_PANEL_SAVED_EVENT,
+    TASK_PANEL_DELETED_EVENT,
 } from '../../../store/taskPanelStore';
 
 import { useStore } from '../../../store/useStore';
@@ -519,6 +520,26 @@ describe('TaskRow', () => {
             );
         });
         expect(screen.getByText('Buy train tickets')).toBeInTheDocument();
+    });
+
+    it('hides the row when the side panel deletes its task', () => {
+        renderRow(baseTask());
+        act(() => {
+            window.dispatchEvent(
+                new CustomEvent(TASK_PANEL_DELETED_EVENT, {
+                    detail: { uid: 'other' },
+                })
+            );
+        });
+        expect(screen.getByText('Buy tickets')).toBeInTheDocument();
+        act(() => {
+            window.dispatchEvent(
+                new CustomEvent(TASK_PANEL_DELETED_EVENT, {
+                    detail: { uid: 'task-1' },
+                })
+            );
+        });
+        expect(screen.queryByText('Buy tickets')).not.toBeInTheDocument();
     });
 
     it('routes habit tasks to the habit page', () => {

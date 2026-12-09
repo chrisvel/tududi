@@ -19,6 +19,8 @@ export interface EntitySidePanelProps {
     onSubmit: () => void;
     onDelete?: () => void;
     deleteLabel?: string;
+    // Small icon buttons shown next to the close button
+    headerActions?: React.ReactNode;
     testId?: string;
     // Set while a confirmation dialog is open, so Escape and the scrim leave it alone
     closeLocked?: boolean;
@@ -41,6 +43,7 @@ const EntitySidePanel: React.FC<EntitySidePanelProps> = ({
     onSubmit,
     onDelete,
     deleteLabel,
+    headerActions,
     testId,
     closeLocked = false,
     children,
@@ -162,14 +165,17 @@ const EntitySidePanel: React.FC<EntitySidePanelProps> = ({
                             {title}
                         </h2>
                     </div>
-                    <button
-                        type="button"
-                        onClick={requestClose}
-                        aria-label={t('common.close', 'Close')}
-                        className="flex-shrink-0 rounded-md p-1.5 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-200"
-                    >
-                        <XMarkIcon className="h-5 w-5" />
-                    </button>
+                    <div className="flex flex-shrink-0 items-center gap-1">
+                        {headerActions}
+                        <button
+                            type="button"
+                            onClick={requestClose}
+                            aria-label={t('common.close', 'Close')}
+                            className="flex-shrink-0 rounded-md p-1.5 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-200"
+                        >
+                            <XMarkIcon className="h-5 w-5" />
+                        </button>
+                    </div>
                 </header>
 
                 <form

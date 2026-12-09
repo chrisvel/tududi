@@ -2,7 +2,12 @@ import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import TaskModal from '../TaskModal';
-import { updateTask, fetchTaskByUid } from '../../../utils/tasksService';
+import {
+    updateTask,
+    fetchTaskByUid,
+    deleteTask,
+} from '../../../utils/tasksService';
+import { TASK_PANEL_DELETED_EVENT } from '../../../store/taskPanelStore';
 import { analyzeInboxText } from '../../../utils/inboxService';
 
 jest.mock('react-i18next', () => ({
@@ -282,5 +287,36 @@ describe('TaskModal', () => {
         await waitFor(() =>
             expect(updateTask).toHaveBeenCalledWith('t-1', { project_id: 7 })
         );
+    });
+    it('copies a link to the task from the header', async () => {
+        const writeText = jest.fn().mockResolvedValue(undefined);
+        Object.assign(navigator, { clipboard: { writeText } });
+        renderPanel();
+
+        fireEvent.click(screen.getByTestId('task-copy-link'));
+
+        await waitFor(() =>
+            expect(writeText).toHaveBeenCalledWith(
+                `${window.location.origin}/task/t-1`
+            )
+        );
+    });
+
+    it('deletes the task after confirming and tells the page', async () => {
+        (deleteTask as jest.Mock).mockResolvedValue(undefined);
+        const deleted = jest.fn();
+        window.addEventListener(TASK_PANEL_DELETED_EVENT, deleted);
+        const { onClose } = renderPanel();
+
+        fireEvent.click(screen.getByText('Delete'));
+        expect(deleteTask).not.toHaveBeenCalled();
+        fireEvent.click(screen.getByTestId('confirm-dialog-confirm'));
+
+        await waitFor(() => expect(deleteTask).toHaveBeenCalledWith('t-1'));
+        await waitFor(() => expect(onClose).toHaveBeenCalled());
+        expect((deleted.mock.calls[0][0] as CustomEvent).detail).toEqual({
+            uid: 't-1',
+        });
+        window.removeEventListener(TASK_PANEL_DELETED_EVENT, deleted);
     });
 });
