@@ -2107,6 +2107,37 @@ describe('MCP Tools Integration', () => {
                 expect(content.subtask.name).toBe('Child Subtask');
             });
 
+            it('should put the subtask in the parent area and goal (#2152)', async () => {
+                const area = await Area.create({
+                    name: 'Home',
+                    user_id: user.id,
+                });
+                const goal = await Goal.create({
+                    title: 'Fit',
+                    user_id: user.id,
+                    area_id: area.id,
+                });
+                const parent = await Task.create({
+                    user_id: user.id,
+                    name: 'Parent Task',
+                    status: 0,
+                    area_id: area.id,
+                    goal_id: goal.id,
+                });
+
+                const response = await callMcpTool(
+                    apiTokenValue,
+                    'add_subtask',
+                    { parent_id: parent.id, name: 'Child' }
+                );
+
+                expect(response.status).toBe(200);
+                const { content } = getToolContent(response);
+                const subtask = await Task.findByPk(content.subtask.id);
+                expect(subtask.area_id).toBe(area.id);
+                expect(subtask.goal_id).toBe(goal.id);
+            });
+
             it('should store a date-only due_date at end of day in the user timezone, not shift a day earlier (issue #1382)', async () => {
                 await user.update({ timezone: 'America/Bogota' });
 
