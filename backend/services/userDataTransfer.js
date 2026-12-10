@@ -1142,7 +1142,12 @@ async function importOwnData(
                     reminder_at: task.reminder_at,
                     estimated_minutes: task.estimated_minutes ?? null,
                     priority: toPriority(task.priority),
-                    status: task.status,
+                    // Before 1.10 a check-in marked a habit done, which hides
+                    // it from every task list; habits are never done (#2088).
+                    status:
+                        task.habit_mode && task.status === Task.STATUS.DONE
+                            ? Task.STATUS.NOT_STARTED
+                            : task.status,
                     note: task.note,
                     recurrence_type: task.recurrence_type,
                     recurrence_interval: task.recurrence_interval,
