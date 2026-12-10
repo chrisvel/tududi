@@ -57,7 +57,7 @@ export const formatShortcutDisplay = (shortcut: KeyboardShortcut): string => {
         parts.push('Ctrl');
     }
     if (shortcut.modifiers.alt) {
-        parts.push('Alt');
+        parts.push(isMac() ? 'Option' : 'Alt');
     }
     if (shortcut.modifiers.shift) {
         parts.push('Shift');
