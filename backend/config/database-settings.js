@@ -35,6 +35,14 @@ function parseDatabaseUrl(rawUrl) {
     };
 }
 
+function positiveInt(raw, fallback) {
+    if (raw === undefined || raw === null || String(raw).trim() === '') {
+        return fallback;
+    }
+    const value = Number(String(raw).trim());
+    return Number.isInteger(value) && value > 0 ? value : fallback;
+}
+
 function resolveDatabaseSettings(env) {
     const rawDialect = (env.DB_DIALECT || '').trim().toLowerCase();
     if (
@@ -73,7 +81,15 @@ function resolveDatabaseSettings(env) {
     // Keep sslrootcert/sslcert/sslkey from the URL
     const urlSsl = env.DATABASE_URL ? parse(env.DATABASE_URL).ssl : null;
 
-    const poolMax = env.DB_POOL_MAX ? parseInt(env.DB_POOL_MAX, 10) : 10;
+    const parsedPoolMax = env.DB_POOL_MAX ? parseInt(env.DB_POOL_MAX, 10) : 10;
+    const poolMax =
+        Number.isInteger(parsedPoolMax) && parsedPoolMax > 0
+            ? parsedPoolMax
+            : 10;
+    // How long a query waits for a free connection, and how long an unused
+    // one stays open. Slow disks may need a longer acquire timeout.
+    const poolAcquireMs = positiveInt(env.DB_POOL_ACQUIRE_MS, 60000);
+    const poolIdleMs = positiveInt(env.DB_POOL_IDLE_MS, 10000);
 
     return {
         dialect: 'postgres',
@@ -85,7 +101,9 @@ function resolveDatabaseSettings(env) {
         username: env.DB_USER || (fromUrl && fromUrl.username) || 'tududi',
         password: env.DB_PASSWORD || (fromUrl && fromUrl.password) || '',
         ssl: sslEnabled ? { ...urlSsl, rejectUnauthorized } : false,
-        poolMax: Number.isInteger(poolMax) && poolMax > 0 ? poolMax : 10,
+        poolMax,
+        poolAcquireMs,
+        poolIdleMs,
     };
 }
 

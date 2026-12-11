@@ -124,6 +124,36 @@ describe('database-settings', () => {
             ).toBe(10);
         });
 
+        it('defaults the pool timeouts', () => {
+            expect(resolveDatabaseSettings({ DB_HOST: 'pg' })).toMatchObject({
+                poolAcquireMs: 60000,
+                poolIdleMs: 10000,
+            });
+        });
+
+        it('reads the pool timeouts', () => {
+            expect(
+                resolveDatabaseSettings({
+                    DB_HOST: 'pg',
+                    DB_POOL_ACQUIRE_MS: '180000',
+                    DB_POOL_IDLE_MS: '30000',
+                })
+            ).toMatchObject({ poolAcquireMs: 180000, poolIdleMs: 30000 });
+        });
+
+        it.each(['soon', '0', '-5', '1.5', '60s'])(
+            'falls back to the default pool timeouts on %p',
+            (value) => {
+                expect(
+                    resolveDatabaseSettings({
+                        DB_HOST: 'pg',
+                        DB_POOL_ACQUIRE_MS: value,
+                        DB_POOL_IDLE_MS: value,
+                    })
+                ).toMatchObject({ poolAcquireMs: 60000, poolIdleMs: 10000 });
+            }
+        );
+
         it('rejects other dialects', () => {
             expect(() =>
                 resolveDatabaseSettings({ DB_DIALECT: 'mysql', DB_HOST: 'h' })
