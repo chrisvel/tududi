@@ -49,18 +49,19 @@ const calculateNextDueDate = (task, fromDate, timezone = 'UTC') => {
 
     switch (task.recurrence_type) {
         case 'daily':
-            return calculateDailyRecurrence(
-                startDate,
-                task.recurrence_interval || 1
+            return inLocalTime(startDate, timezone, (date) =>
+                calculateDailyRecurrence(date, task.recurrence_interval || 1)
             );
 
         case 'weekly':
-            return calculateWeeklyRecurrence(
-                startDate,
-                task.recurrence_interval || 1,
-                task.recurrence_weekday,
-                task.recurrence_weekdays,
-                timezone
+            return inLocalTime(startDate, timezone, (date) =>
+                calculateWeeklyRecurrence(
+                    date,
+                    task.recurrence_interval || 1,
+                    task.recurrence_weekday,
+                    task.recurrence_weekdays,
+                    'UTC'
+                )
             );
 
         case 'monthly':
