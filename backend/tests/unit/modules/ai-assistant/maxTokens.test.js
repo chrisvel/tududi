@@ -14,6 +14,7 @@ describe('AI Assistant - configurable max_tokens', () => {
         'LLM_MAX_TOKENS_TASK_INSIGHTS',
         'LLM_MAX_TOKENS_PROJECT_INSIGHTS',
         'LLM_DISABLE_THINKING',
+        'LLM_EXTRA_BODY',
     ];
 
     beforeEach(() => {
@@ -148,6 +149,32 @@ describe('AI Assistant - configurable max_tokens', () => {
                 chat_template_kwargs: { enable_thinking: false },
             })
         );
+    });
+
+    it('merges LLM_EXTRA_BODY into the request body', async () => {
+        process.env.LLM_EXTRA_BODY = '{"thinking":{"type":"disabled"}}';
+
+        await aiAssistantService.generateProjectInsights(
+            { projectName: 'Website redesign' },
+            null
+        );
+
+        expect(mockCreate).toHaveBeenCalledWith(
+            expect.objectContaining({ thinking: { type: 'disabled' } })
+        );
+    });
+
+    it('ignores LLM_EXTRA_BODY when it is not a JSON object', async () => {
+        process.env.LLM_EXTRA_BODY = '["not", "an", "object"]';
+
+        await aiAssistantService.generateProjectInsights(
+            { projectName: 'Website redesign' },
+            null
+        );
+
+        const params = mockCreate.mock.calls[0][0];
+        expect(params.thinking).toBeUndefined();
+        expect(params.max_tokens).toBe(600);
     });
 
     it('falls back to message.reasoning when content is null', async () => {

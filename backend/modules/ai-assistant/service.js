@@ -142,11 +142,29 @@ function getMaxTokens(envVar, defaultValue) {
 // answer. vLLM's chat template accepts chat_template_kwargs.enable_thinking
 // to skip that phase. Opt-in only: providers that reject unrecognized body
 // fields (e.g. strict OpenAI-compatible servers) would otherwise error.
-function getExtraBodyParams() {
-    if (process.env.LLM_DISABLE_THINKING === 'true') {
-        return { chat_template_kwargs: { enable_thinking: false } };
+// LLM_EXTRA_BODY is a JSON object merged into every request body, for providers
+// that switch thinking off with a different field (e.g. Anthropic's
+// {"thinking":{"type":"disabled"}}). It wins over LLM_DISABLE_THINKING.
+function parseExtraBody(raw) {
+    if (!raw) return {};
+    try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            return parsed;
+        }
+    } catch {
+        // fall through to the shared error below
     }
+    logError('LLM_EXTRA_BODY must be a JSON object; ignoring it');
     return {};
+}
+
+function getExtraBodyParams() {
+    const params = {};
+    if (process.env.LLM_DISABLE_THINKING === 'true') {
+        params.chat_template_kwargs = { enable_thinking: false };
+    }
+    return { ...params, ...parseExtraBody(process.env.LLM_EXTRA_BODY) };
 }
 
 function extractJSON(raw) {
