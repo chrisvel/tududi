@@ -4,6 +4,12 @@ import '@testing-library/jest-dom';
 import AppLauncherModal from '../AppLauncherModal';
 import { useStore } from '../../../store/useStore';
 
+let aiAllowed = true;
+
+jest.mock('../../../hooks/useTrialStatus', () => ({
+    useAiAllowed: () => aiAllowed,
+}));
+
 jest.mock('react-i18next', () => ({
     useTranslation: () => ({
         t: (key: string, fallback?: any) =>
@@ -36,7 +42,9 @@ const renderModal = (
 
 describe('AppLauncherModal', () => {
     beforeEach(() => {
+        aiAllowed = true;
         setSettings({
+            aiAssistantEnabled: true,
             calendarEnabled: true,
             habitsEnabled: true,
             eisenhowerEnabled: true,
@@ -260,6 +268,24 @@ describe('AppLauncherModal', () => {
         expect(productivity).toBeGreaterThanOrEqual(0);
         expect(reports).toBe(productivity + 1);
         expect(dailyBrief).toBe(reports + 1);
+    });
+
+    it('leaves out the Daily Brief tile when the AI assistant is turned off', () => {
+        setSettings({ aiAssistantEnabled: false });
+
+        renderModal();
+
+        expect(screen.getByTestId('app-launcher-reports')).toBeInTheDocument();
+        expect(screen.queryByTestId('app-launcher-daily-brief')).toBeNull();
+    });
+
+    it('leaves out the Daily Brief tile when AI is locked for the account', () => {
+        aiAllowed = false;
+
+        renderModal();
+
+        expect(screen.getByTestId('app-launcher-reports')).toBeInTheDocument();
+        expect(screen.queryByTestId('app-launcher-daily-brief')).toBeNull();
     });
 
     it('closes on Escape, the close button and a backdrop click', () => {
