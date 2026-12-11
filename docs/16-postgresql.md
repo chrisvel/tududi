@@ -22,6 +22,8 @@ Requirements: PostgreSQL 14 or newer, an existing database (empty is fine) and a
 | `DB_SSL_REJECT_UNAUTHORIZED` | Default `true` (the server certificate is verified). Set `false` only for self-signed certificates on a private network. |
 | `sslrootcert`, `sslcert`, `sslkey` | `DATABASE_URL` parameters with file paths to the CA, client certificate and key, for client certificate (mTLS) auth: `?sslmode=verify-full&sslrootcert=/certs/ca.crt&sslcert=/certs/tls.crt&sslkey=/certs/tls.key`. |
 | `DB_POOL_MAX` | Connections kept per app process. Default 10. |
+| `DB_POOL_ACQUIRE_MS` | How long a query waits for a free connection before failing with `ConnectionAcquireTimeoutError`. Default 60000 (60 seconds). Raise it on slow disks. |
+| `DB_POOL_IDLE_MS` | How long an unused connection stays open before it is closed. Default 10000. |
 
 tududi refuses to start when neither `DATABASE_URL` nor `DB_HOST` is set. The settings are resolved once at startup in `backend/config/database-settings.js`, and every consumer (the app, sequelize-cli, the `db:*` scripts, the MCP stdio server) reads the same settings. The MCP server started with `npm run mcp:start` therefore needs the same variables in its environment.
 
