@@ -15,6 +15,7 @@ const {
     MIN_LENGTH_POLICY_MESSAGE,
 } = require('../modules/users/userService');
 const { Role } = require('../models');
+const { maskEmail } = require('../utils/mask-email');
 
 async function createUser() {
     const args = process.argv.slice(2);
@@ -51,7 +52,7 @@ async function createUser() {
             process.exit(1);
         }
 
-        console.log(`Creating user with email: ${email}`);
+        console.log(`Creating user with email: ${maskEmail(email)}`);
 
         const { user, created, passwordUpdated } = await createOrUpdateUser(
             email,
@@ -85,7 +86,7 @@ async function createUser() {
             );
         }
 
-        console.log(`Email: ${user.email}`);
+        console.log(`Email: ${maskEmail(user.email)}`);
         console.log(`User ID: ${user.id}`);
         console.log(`Created: ${user.created_at}`);
         if (isAdminArg !== undefined) {
