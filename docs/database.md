@@ -598,6 +598,8 @@ tududi runs on **PostgreSQL** 14 or newer, the only supported engine since 2.0. 
 | `DB_SSL` | `true` to connect over TLS (`?sslmode=require` in the URL also enables it) |
 | `DB_SSL_REJECT_UNAUTHORIZED` | `false` to accept self-signed server certificates (default `true`, verified) |
 | `DB_POOL_MAX` | Connections per app process (default 10) |
+| `DB_POOL_ACQUIRE_MS` | How long a query waits for a free connection, in ms (default 60000) |
+| `DB_POOL_IDLE_MS` | How long an unused connection stays open, in ms (default 10000) |
 
 The root `docker-compose.yml` ships a `db` service; deployment, backup and tuning notes are in [16-postgresql.md](16-postgresql.md).
 

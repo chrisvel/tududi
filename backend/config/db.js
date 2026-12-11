@@ -42,8 +42,8 @@ function buildSequelizeOptions({ logging } = {}) {
         pool: {
             max: db.poolMax,
             min: 0,
-            idle: 10000,
-            acquire: 60000,
+            idle: db.poolIdleMs,
+            acquire: db.poolAcquireMs,
         },
         define: DEFINE_OPTIONS,
     };
