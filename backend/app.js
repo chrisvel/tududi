@@ -221,7 +221,9 @@ app.use((req, res, next) => {
 const drainRequestBody = require('./middleware/drainRequestBody');
 app.use(drainRequestBody({ maxBytes: config.fileUploadLimitMB * 1024 * 1024 }));
 
-// RFC 9728 - Protected Resource Metadata (no auth required)
+// OAuth for MCP clients: tududi's own authorization server (/oauth/*) and the
+// RFC 9728 / RFC 8414 metadata documents. No session needed: the consent
+// page itself is in the web app.
 const oauthRoutes = require('./modules/oauth/routes');
 app.use(oauthRoutes);
 
@@ -439,6 +441,7 @@ const urlModule = require('./modules/url');
 const usersModule = require('./modules/users');
 const viewsModule = require('./modules/views');
 const mcpModule = require('./modules/mcp');
+const oauthApiRoutes = require('./modules/oauth/apiRoutes');
 const oidcModule = require('./modules/oidc');
 const aiAssistantModule = require('./modules/ai-assistant');
 const adminAiUsageModule = require('./modules/admin-ai-usage');
@@ -574,6 +577,9 @@ const registerApiRoutes = (basePath) => {
     app.use(basePath, viewsModule.routes);
     app.use(basePath, notificationsModule.routes);
     app.use(basePath, mcpModule.routes);
+    // Mounted on its own prefix: Express then skips it for every other path
+    // without counting a step toward its synchronous-step limit.
+    app.use(`${basePath}/oauth`, oauthApiRoutes);
     app.use(basePath, aiAssistantModule.routes);
     app.use(basePath, adminAiUsageModule.routes);
     app.use(basePath, peopleModule.routes);

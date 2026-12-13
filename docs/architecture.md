@@ -183,8 +183,16 @@ graph TD
 - Enabled when `OIDC_ENABLED=true` and `OIDC_ISSUER_URL` is set
 - Token validated against provider's JWKS endpoint
 - Subject (`sub`) claim mapped to a linked `OIDCIdentity` record
-- RFC 9728 discovery document served at `/.well-known/oauth-protected-resource`
-- `WWW-Authenticate` header returned on 401 responses when `BASE_URL` is set
+- RFC 9728 discovery document served at `/.well-known/oauth-protected-resource` when the built-in OAuth server below is off
+
+**4. OAuth access tokens for MCP (built-in authorization server)**
+
+- tududi's own OAuth 2.1 server for MCP clients (claude.ai connectors, ChatGPT, Claude apps): `/oauth/register`, `/oauth/authorize`, `/oauth/token`, `/oauth/revoke`, built on the MCP SDK's handlers (`backend/modules/oauth/`)
+- On when the public URL is https or localhost and an encryption key is set; `TUDUDI_MCP_OAUTH=false` turns it off
+- Access tokens (`tto_`, 1 hour) and refresh tokens (`ttr_`, 90 days, rotated) stored as SHA-256 hashes in `oauth_grants`
+- Only valid on `/api/mcp`; any other path answers 403
+- `WWW-Authenticate` on 401 points at `/.well-known/oauth-protected-resource/api/mcp`
+- See [MCP Integration](14-mcp-integration.md#connect-with-oauth-claudeai-chatgpt-claude-apps)
 
 ### Permission System
 
