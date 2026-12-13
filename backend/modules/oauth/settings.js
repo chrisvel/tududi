@@ -1,6 +1,6 @@
 'use strict';
 
-const config = require('../../config/config');
+const { getConfig } = require('../../config/config');
 const secretCipher = require('../../shared/crypto/secretCipher');
 
 // tududi's own OAuth server, which lets MCP clients that sign in with OAuth
@@ -41,10 +41,10 @@ function parseUrl(value) {
 // Read on each call, not from the config snapshot, so a changed environment
 // (and the test suite) is seen.
 const publicApiUrl = () =>
-    process.env.BACKEND_URL || process.env.BASE_URL || config.backendUrl;
+    process.env.BACKEND_URL || process.env.BASE_URL || getConfig().backendUrl;
 
 const publicAppUrl = () =>
-    process.env.FRONTEND_URL || process.env.BASE_URL || config.frontendUrl;
+    process.env.FRONTEND_URL || process.env.BASE_URL || getConfig().frontendUrl;
 
 // The issuer: the public origin the API answers on.
 function issuerUrl() {
