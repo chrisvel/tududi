@@ -69,6 +69,9 @@ const ImportJob = require('./import_job')(sequelize);
 const UserMfa = require('./user_mfa')(sequelize);
 const UserRecoveryCode = require('./user_recovery_code')(sequelize);
 const Account = require('./account')(sequelize);
+const OAuthClient = require('./oauth_client')(sequelize);
+const OAuthAuthorizationCode = require('./oauth_authorization_code')(sequelize);
+const OAuthGrant = require('./oauth_grant')(sequelize);
 const { selfPersonName } = require('../utils/selfPersonName');
 
 User.hasOne(BillingAccount, { foreignKey: 'user_id', as: 'BillingAccount' });
@@ -97,6 +100,8 @@ Webhook.hasMany(WebhookDelivery, {
     onDelete: 'CASCADE',
 });
 WebhookDelivery.belongsTo(Webhook, { foreignKey: 'webhook_id', as: 'Webhook' });
+User.hasMany(OAuthGrant, { foreignKey: 'user_id', as: 'OAuthGrants' });
+OAuthGrant.belongsTo(User, { foreignKey: 'user_id', as: 'User' });
 User.hasMany(ImportJob, { foreignKey: 'user_id', as: 'ImportJobs' });
 ImportJob.belongsTo(User, { foreignKey: 'user_id', as: 'User' });
 
@@ -689,4 +694,7 @@ module.exports = {
     ImportJob,
     UserMfa,
     UserRecoveryCode,
+    OAuthClient,
+    OAuthAuthorizationCode,
+    OAuthGrant,
 };

@@ -22,6 +22,8 @@ const {
     GroupPermission,
     View,
     ApiToken,
+    OAuthGrant,
+    OAuthAuthorizationCode,
     Notification,
     RecurringCompletion,
     TaskAttachment,
@@ -369,6 +371,8 @@ async function eraseUserAccount(userId, { beforeErase } = {}) {
         await View.destroy(byUser);
         await Notification.destroy(byUser);
         await ApiToken.destroy(byUser);
+        await OAuthGrant.destroy(byUser);
+        await OAuthAuthorizationCode.destroy(byUser);
         await Backup.destroy(byUser);
         await OIDCIdentity.destroy(byUser);
         await AuthAuditLog.destroy(byUser);

@@ -3,6 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { CpuChipIcon, DocumentDuplicateIcon } from '@heroicons/react/24/outline';
 import { useToast } from '../../Shared/ToastContext';
 import { getApiPath } from '../../../config/paths';
+import {
+    OAuthConnections,
+    listOAuthConnections,
+    revokeOAuthConnection,
+} from '../../../utils/oauthService';
 
 interface McpTabProps {
     isActive: boolean;
@@ -32,13 +37,60 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
     const [config, setConfig] = useState<string>('');
     const [loading, setLoading] = useState(false);
     const [tools, setTools] = useState<ToolCategory[]>([]);
+    const [oauth, setOauth] = useState<OAuthConnections | null>(null);
 
     useEffect(() => {
         if (isActive) {
             loadMcpConfig();
             loadMcpTools();
+            loadOAuthConnections();
         }
     }, [isActive]);
+
+    const loadOAuthConnections = async () => {
+        try {
+            setOauth(await listOAuthConnections());
+        } catch (error) {
+            console.error('Error loading connected apps:', error);
+        }
+    };
+
+    const copyServerUrl = async () => {
+        if (!oauth?.server_url) return;
+        try {
+            await navigator.clipboard.writeText(oauth.server_url);
+            showSuccessToast(
+                t('profile.mcp.oauth.copied', 'Server address copied')
+            );
+        } catch (error) {
+            console.error('Error copying to clipboard:', error);
+            showErrorToast('Failed to copy to clipboard');
+        }
+    };
+
+    const disconnect = async (uid: string) => {
+        try {
+            await revokeOAuthConnection(uid);
+            setOauth((current) =>
+                current
+                    ? {
+                          ...current,
+                          connections: current.connections.filter(
+                              (c) => c.uid !== uid
+                          ),
+                      }
+                    : current
+            );
+            showSuccessToast(
+                t('profile.mcp.oauth.disconnected', 'App disconnected')
+            );
+        } catch (error) {
+            showErrorToast((error as Error).message);
+        }
+    };
+
+    const formatDate = (value: string | null) =>
+        value ? new Date(value).toLocaleDateString() : null;
 
     const loadMcpConfig = async () => {
         setLoading(true);
@@ -101,6 +153,117 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
             </p>
 
             <div className="space-y-8">
+                {oauth?.enabled && oauth.server_url && (
+                    <section className="rounded-lg bg-indigo-50 dark:bg-indigo-900/20 p-4">
+                        <h4 className="font-semibold text-gray-900 dark:text-white mb-2">
+                            {t(
+                                'profile.mcp.oauth.title',
+                                'Connect by signing in'
+                            )}
+                        </h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">
+                            {t(
+                                'profile.mcp.oauth.description',
+                                'Apps that support OAuth, such as Claude (web, desktop and mobile) and ChatGPT, only need this address. Add it as a custom connector, sign in to tududi and allow access. No API key needed.'
+                            )}
+                        </p>
+                        <div className="flex items-center gap-2">
+                            <code className="flex-1 min-w-0 truncate px-3 py-2 text-sm font-mono bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 rounded-md">
+                                {oauth.server_url}
+                            </code>
+                            <button
+                                type="button"
+                                onClick={copyServerUrl}
+                                className="inline-flex items-center px-3 py-2 text-sm font-medium text-white bg-indigo-600 rounded-md hover:bg-indigo-500"
+                            >
+                                <DocumentDuplicateIcon className="w-4 h-4 mr-1" />
+                                {t('profile.mcp.step2.copy', 'Copy')}
+                            </button>
+                        </div>
+
+                        <h5 className="text-sm font-semibold text-gray-900 dark:text-white mt-5 mb-2">
+                            {t(
+                                'profile.mcp.oauth.connectedTitle',
+                                'Connected apps'
+                            )}
+                        </h5>
+                        {oauth.connections.length === 0 ? (
+                            <p className="text-sm text-gray-500 dark:text-gray-400">
+                                {t(
+                                    'profile.mcp.oauth.none',
+                                    'No apps connected yet.'
+                                )}
+                            </p>
+                        ) : (
+                            <ul className="space-y-2">
+                                {oauth.connections.map((connection) => (
+                                    <li
+                                        key={connection.uid}
+                                        className="flex items-center justify-between gap-3 px-3 py-2 bg-white dark:bg-gray-900 rounded-md"
+                                    >
+                                        <div className="min-w-0">
+                                            <p className="text-sm font-medium text-gray-900 dark:text-white truncate">
+                                                {connection.client_name ||
+                                                    connection.redirect_host ||
+                                                    t(
+                                                        'profile.mcp.oauth.unnamed',
+                                                        'Unnamed app'
+                                                    )}
+                                            </p>
+                                            <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                                                {[
+                                                    connection.redirect_host,
+                                                    t(
+                                                        'profile.mcp.oauth.connectedOn',
+                                                        'Connected {{date}}',
+                                                        {
+                                                            date: formatDate(
+                                                                connection.created_at
+                                                            ),
+                                                        }
+                                                    ),
+                                                    connection.last_used_at
+                                                        ? t(
+                                                              'profile.mcp.oauth.lastUsed',
+                                                              'last used {{date}}',
+                                                              {
+                                                                  date: formatDate(
+                                                                      connection.last_used_at
+                                                                  ),
+                                                              }
+                                                          )
+                                                        : null,
+                                                ]
+                                                    .filter(Boolean)
+                                                    .join(' · ')}
+                                            </p>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                disconnect(connection.uid)
+                                            }
+                                            className="shrink-0 text-sm text-red-600 dark:text-red-400 hover:text-red-700"
+                                        >
+                                            {t(
+                                                'profile.mcp.oauth.disconnect',
+                                                'Disconnect'
+                                            )}
+                                        </button>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-4">
+                            {t(
+                                'profile.mcp.oauth.apiKeyNote',
+                                'For apps without OAuth, use an API key as described below.'
+                            )}
+                        </p>
+                    </section>
+                )}
+
                 {/* Step 1: API Token */}
                 <section className="border-l-4 border-indigo-500 pl-4">
                     <h4 className="font-semibold text-gray-900 dark:text-white mb-2">

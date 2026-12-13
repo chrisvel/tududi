@@ -842,6 +842,19 @@
         "server": "The tududi server is running and accessible",
         "restart": "You've restarted your MCP client completely",
         "firewall": "For remote servers, check your firewall settings"
+      },
+      "oauth": {
+        "title": "Connect by signing in",
+        "description": "Apps that support OAuth, such as Claude (web, desktop and mobile) and ChatGPT, only need this address. Add it as a custom connector, sign in to tududi and allow access. No API key needed.",
+        "copied": "Server address copied",
+        "connectedTitle": "Connected apps",
+        "none": "No apps connected yet.",
+        "unnamed": "Unnamed app",
+        "connectedOn": "Connected {{date}}",
+        "lastUsed": "last used {{date}}",
+        "disconnect": "Disconnect",
+        "disconnected": "App disconnected",
+        "apiKeyNote": "For apps without OAuth, use an API key as described below."
       }
     },
     "oidcConfigLoadError": "Failed to load OIDC configuration",
@@ -3905,5 +3918,15 @@
     "legendGoal": "Goal target date",
     "legendArea": "Area summary",
     "legendProject": "Project summary"
+  },
+  "oauthConsent": {
+    "title": "{{app}} wants to use your tududi",
+    "returnsTo": "You will be sent back to {{host}}",
+    "access": "It will be able to read and change your tasks, projects, notes, areas, habits and inbox through MCP, as you.",
+    "revoke": "You can disconnect it at any time under Profile, MCP.",
+    "allow": "Allow",
+    "deny": "Cancel",
+    "unknownApp": "An app",
+    "expired": "This link has expired or was already used. Start again from the app you are connecting."
   }
 }
