@@ -23,6 +23,11 @@ const {
 const apiRoutes = require('./api/routes');
 const { requireAuth } = require('../../middleware/auth');
 const { requireFeature } = require('../../middleware/entitlements');
+const {
+    bearerFailureLimiter,
+    apiLimiter,
+    authenticatedApiLimiter,
+} = require('../../middleware/rateLimiter');
 const taskRepository = require('../tasks/repository');
 const vtodoSerializer = require('./icalendar/vtodo-serializer');
 const { generateCTag } = require('./utils/ctag-generator');
@@ -270,6 +275,16 @@ router.delete(
     handleDeleteTask
 );
 
-router.use('/api/caldav', requireAuth, requireFeature('caldav'), apiRoutes);
+// The calendar settings API. This router is mounted before the /api
+// limiters in app.js, so it carries the same ones.
+router.use(
+    '/api/caldav',
+    bearerFailureLimiter,
+    apiLimiter,
+    authenticatedApiLimiter,
+    requireAuth,
+    requireFeature('caldav'),
+    apiRoutes
+);
 
 module.exports = router;

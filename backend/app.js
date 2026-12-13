@@ -224,8 +224,12 @@ app.use(drainRequestBody({ maxBytes: config.fileUploadLimitMB * 1024 * 1024 }));
 // OAuth for MCP clients: tududi's own authorization server (/oauth/*) and the
 // RFC 9728 / RFC 8414 metadata documents. No session needed: the consent
 // page itself is in the web app.
+// Mounted on their own paths so other requests skip them without counting
+// toward Express's synchronous-step limit.
 const oauthRoutes = require('./modules/oauth/routes');
-app.use(oauthRoutes);
+const { oauthLimiter } = require('./middleware/rateLimiter');
+app.use('/oauth', oauthLimiter, oauthRoutes.endpoints);
+app.use('/.well-known', oauthLimiter, oauthRoutes.metadata);
 
 // Resolves the session cookie's `secure` flag. Defaults to 'auto' (express-session
 // sets it based on the request's protocol, respecting `trust proxy`), so cookies are
@@ -381,8 +385,8 @@ const { uploadsLimiter } = require('./middleware/rateLimiter');
 const registerUploadsStatic = (basePath) => {
     app.use(
         `${basePath}/uploads`,
-        requireAuth,
         uploadsLimiter,
+        requireAuth,
         uploadsAccessControl,
         express.static(config.uploadPath, {
             redirect: false,
@@ -474,12 +478,17 @@ if (config.swagger.enabled) {
         },
     };
     // Expose on /api-docs, protected by authentication
-    app.use('/api-docs', requireAuth, swaggerUi.serve);
-    app.get('/api-docs/swagger.json', requireAuth, (req, res) =>
-        res.json(swaggerSpec)
+    const { authFailureLimiter } = require('./middleware/rateLimiter');
+    app.use('/api-docs', authFailureLimiter, requireAuth, swaggerUi.serve);
+    app.get(
+        '/api-docs/swagger.json',
+        authFailureLimiter,
+        requireAuth,
+        (req, res) => res.json(swaggerSpec)
     );
     app.get(
         '/api-docs',
+        authFailureLimiter,
         requireAuth,
         swaggerUi.serveFiles(swaggerSpec, swaggerUiOptions),
         swaggerUi.setup(swaggerSpec, swaggerUiOptions)

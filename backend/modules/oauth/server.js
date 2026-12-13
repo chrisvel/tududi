@@ -22,6 +22,7 @@ const { provider } = require('./service');
 // and the metadata below says so. Registered client secrets don't expire:
 // a connector registers once and stays connected.
 
+const OAUTH_BASE = '/oauth';
 const ENDPOINTS = {
     authorization: '/oauth/authorize',
     token: '/oauth/token',
@@ -78,36 +79,29 @@ function sendMetadata(res, body) {
 const onlyWhenEnabled = (req, res, next) =>
     settings.isEnabled() ? next() : next('router');
 
-function createOAuthServerRouter() {
-    // The SDK rate-limits each endpoint per address; the test suite runs
-    // many flows from one address.
-    const rateLimit = process.env.NODE_ENV === 'test' ? false : undefined;
+// The SDK rate-limits each endpoint per address; the test suite runs many
+// flows from one address.
+const sdkRateLimit = () =>
+    process.env.NODE_ENV === 'test' ? false : undefined;
+
+// Mounted at /oauth.
+const relative = (endpoint) => endpoint.slice(OAUTH_BASE.length);
+
+function createEndpointsRouter() {
+    const rateLimit = sdkRateLimit();
     const router = express.Router();
     router.use(onlyWhenEnabled);
 
-    router.get('/.well-known/oauth-authorization-server', (req, res) =>
-        sendMetadata(res, authorizationServerMetadata())
-    );
-
-    // RFC 9728: the path-specific document for each MCP address, and the
-    // root document, which some clients ask for first.
-    settings.MCP_PATHS.forEach((mcpPath) => {
-        router.get(
-            `/.well-known/oauth-protected-resource${mcpPath}`,
-            (req, res) => sendMetadata(res, protectedResourceMetadata(mcpPath))
-        );
-    });
-    router.get('/.well-known/oauth-protected-resource', (req, res) =>
-        sendMetadata(res, protectedResourceMetadata())
-    );
-
     router.use(
-        ENDPOINTS.authorization,
+        relative(ENDPOINTS.authorization),
         authorizationHandler({ provider, rateLimit })
     );
-    router.use(ENDPOINTS.token, tokenHandler({ provider, rateLimit }));
     router.use(
-        ENDPOINTS.registration,
+        relative(ENDPOINTS.token),
+        tokenHandler({ provider, rateLimit })
+    );
+    router.use(
+        relative(ENDPOINTS.registration),
         clientRegistrationHandler({
             clientsStore: provider.clientsStore,
             clientSecretExpirySeconds: 0,
@@ -115,15 +109,39 @@ function createOAuthServerRouter() {
         })
     );
     router.use(
-        ENDPOINTS.revocation,
+        relative(ENDPOINTS.revocation),
         revocationHandler({ provider, rateLimit })
     );
 
     return router;
 }
 
+// Mounted at /.well-known.
+function createMetadataRouter() {
+    const router = express.Router();
+    router.use(onlyWhenEnabled);
+
+    router.get('/oauth-authorization-server', (req, res) =>
+        sendMetadata(res, authorizationServerMetadata())
+    );
+
+    // RFC 9728: the path-specific document for each MCP address, and the
+    // root document, which some clients ask for first.
+    settings.MCP_PATHS.forEach((mcpPath) => {
+        router.get(`/oauth-protected-resource${mcpPath}`, (req, res) =>
+            sendMetadata(res, protectedResourceMetadata(mcpPath))
+        );
+    });
+    router.get('/oauth-protected-resource', (req, res) =>
+        sendMetadata(res, protectedResourceMetadata())
+    );
+
+    return router;
+}
+
 module.exports = {
-    createOAuthServerRouter,
+    createEndpointsRouter,
+    createMetadataRouter,
     authorizationServerMetadata,
     protectedResourceMetadata,
 };

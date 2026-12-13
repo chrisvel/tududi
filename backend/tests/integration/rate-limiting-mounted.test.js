@@ -30,4 +30,26 @@ describe('rate limiting is mounted on every API base path', () => {
             expect(response.headers['ratelimit-limit']).toBe('1000');
         }
     );
+
+    // These are mounted before the /api limiters, or outside /api.
+    it('applies the general limiter to the CalDAV settings API', async () => {
+        const response = await request(app).get('/api/caldav/calendars');
+
+        expect(response.headers['ratelimit-limit']).toBe('1000');
+    });
+
+    it('limits the OAuth discovery documents', async () => {
+        const response = await request(app).get(
+            '/.well-known/oauth-authorization-server'
+        );
+
+        expect(response.headers['ratelimit-limit']).toBe('10000');
+    });
+
+    it('limits refused requests to the API docs', async () => {
+        const response = await request(app).get('/api-docs/swagger.json');
+
+        expect(response.status).toBe(401);
+        expect(response.headers['ratelimit-limit']).toBeDefined();
+    });
 });
