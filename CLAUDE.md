@@ -266,6 +266,7 @@ See [docs/architecture.md](docs/architecture.md) for full diagrams; the essentia
     - Model Context Protocol server for AI tool integration
     - 65 tools across tasks, comments, projects, areas, goals, notes, tags, habits, people, views, inbox and search
     - Stdio and HTTP transport modes
+    - Built-in OAuth server for claude.ai connectors, ChatGPT and the Claude apps (`/oauth/*`, `TUDUDI_MCP_OAUTH`)
     - Claude Desktop, Cursor, VS Code configuration
     - API token authentication and security
 

@@ -37,8 +37,14 @@ const { validateAccessToken } = require('../../modules/oidc/service');
 const app = require('../../app');
 
 // jest.replaceProperty restores automatically between tests (restoreMocks: true in jest.config.js).
+// These cover an outside identity provider as the authorization server, the
+// mode tududi's own OAuth server (mcp-oauth.test.js) hands back to when off.
 const withEnv = (vars) =>
-    jest.replaceProperty(process, 'env', { ...process.env, ...vars });
+    jest.replaceProperty(process, 'env', {
+        ...process.env,
+        TUDUDI_MCP_OAUTH: 'false',
+        ...vars,
+    });
 
 describe('OAuth2 resource server', () => {
     afterEach(async () => {

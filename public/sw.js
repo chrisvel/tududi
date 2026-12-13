@@ -12,7 +12,8 @@ const SYNC_QUEUE = 'tududi-sync-queue';
 // made; replaying one later could tie the device to the wrong account.
 // Signing in only means something right now, and its body carries a
 // password or a one-time code: it must not sit in IndexedDB, and a queued
-// "202" would look like a sign-in that worked.
+// "202" would look like a sign-in that worked. The same goes for answering
+// an app's OAuth request: the app is waiting for the answer now.
 const NO_QUEUE_PATHS = [
     '/api/inbox/analyze-text',
     '/api/push/',
@@ -25,6 +26,7 @@ const NO_QUEUE_PATHS = [
     '/api/oidc/',
     '/api/profile/mfa',
     '/api/auth/reverify',
+    '/api/oauth/',
 ];
 
 // The development build registers this worker as /sw.js?push-only so push

@@ -284,7 +284,12 @@ to an account, so it cannot be used to discover who has signed up - Declining re
     - When `OIDC_ENABLED=true`, Bearer tokens without the `tt_` prefix are treated as JWTs
     - Validated against the OIDC provider's JWKS endpoint (`OIDC_ISSUER_URL`)
     - The token's `sub` claim must match a linked OIDC identity in the database
-    - Discovery metadata available at `/.well-known/oauth-protected-resource` (RFC 9728)
+    - Discovery metadata available at `/.well-known/oauth-protected-resource` (RFC 9728) when the built-in OAuth server is off
+
+31. **OAuth connections for MCP apps:**
+    - Apps such as claude.ai and ChatGPT register themselves and send the user to a consent page (`/oauth/consent`)
+    - Allowing it creates a connection whose `tto_` access token only opens `/api/mcp`
+    - Listed and disconnected under Profile → MCP; see [MCP Integration](14-mcp-integration.md#connect-with-oauth-claudeai-chatgpt-claude-apps)
 
 ---
 
