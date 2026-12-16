@@ -44,7 +44,7 @@ TUDUDI_USER_PASSWORD=your-secure-password
 
 Using the same admin email matters: the import maps the exporting admin's own data and contact card onto the account that imports it.
 
-Keep the same `TUDUDI_SESSION_SECRET` (and `TUDUDI_OIDC_SECRET_ENCRYPTION_KEY` if you set one). Calendar feed addresses and webhook secrets stay encrypted in the backup, and only an instance with the same key can read them. With a different key those two are skipped and you add them again.
+Keep the same `TUDUDI_SESSION_SECRET` (and `TUDUDI_ENCRYPTION_KEY` or `TUDUDI_OIDC_SECRET_ENCRYPTION_KEY` if you set one). Calendar feed addresses and webhook secrets stay encrypted in the backup, and only an instance with the same key can read them. With a different key those two are skipped and you add them again.
 
 **5. Deal with the old SQLite volume.** Either remove the `./tududi_db:/app/db` line from the compose file, or leave it mounted and set:
 
@@ -89,6 +89,8 @@ When everything looks right you can delete the old `tududi_db` folder and drop `
 Every row gets a new numeric id; references between rows are kept through uids.
 
 Rows keep their original created and updated dates, finished projects keep their completion date, and tasks keep their due time. A subtask whose parent was deleted before the backup comes across as a top-level task.
+
+Daily plans, comment edits, task relations and calendar feeds keep their dates only when the backup comes from 1.15.2 or later; an older backup gives them the import time.
 
 ## What You Set Up Again
 

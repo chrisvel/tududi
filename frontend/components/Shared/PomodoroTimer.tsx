@@ -6,6 +6,11 @@ import {
     XMarkIcon,
 } from '@heroicons/react/24/outline';
 import { useTranslation } from 'react-i18next';
+import {
+    playPomodoroAlarm,
+    primePomodoroAlert,
+    showPomodoroNotification,
+} from '../../utils/pomodoroAlert';
 
 interface PomodoroTimerProps {
     className?: string;
@@ -77,18 +82,28 @@ const PomodoroTimer: React.FC<PomodoroTimerProps> = ({ className = '' }) => {
         localStorage.setItem(POMODORO_STORAGE_KEY, JSON.stringify(state));
     }, [isActive, timeLeft, isRunning, startTime]);
 
+    // Counted from the start time, not by ticks: a background tab runs
+    // timers late, and the session must still end on time.
     useEffect(() => {
-        if (isRunning && timeLeft > 0) {
-            intervalRef.current = setInterval(() => {
-                setTimeLeft((prev) => {
-                    if (prev <= 1) {
-                        setIsRunning(false);
-                        setShowCompletionMessage(true);
-                        return 0;
-                    }
-                    return prev - 1;
-                });
-            }, 1000);
+        if (isRunning && startTime) {
+            const tick = () => {
+                const left = Math.max(
+                    0,
+                    DEFAULT_TIME - Math.floor((Date.now() - startTime) / 1000)
+                );
+                setTimeLeft(left);
+                if (left === 0) {
+                    setIsRunning(false);
+                    setShowCompletionMessage(true);
+                    playPomodoroAlarm();
+                    void showPomodoroNotification(
+                        t('pomodoro.complete'),
+                        t('pomodoro.completeMessage')
+                    );
+                }
+            };
+            tick();
+            intervalRef.current = setInterval(tick, 1000);
         } else {
             if (intervalRef.current) {
                 clearInterval(intervalRef.current);
@@ -101,7 +116,7 @@ const PomodoroTimer: React.FC<PomodoroTimerProps> = ({ className = '' }) => {
                 clearInterval(intervalRef.current);
             }
         };
-    }, [isRunning, timeLeft]);
+    }, [isRunning, startTime]);
 
     const formatTime = (seconds: number) => {
         const mins = Math.floor(seconds / 60);
@@ -118,6 +133,8 @@ const PomodoroTimer: React.FC<PomodoroTimerProps> = ({ className = '' }) => {
 
     const handlePlayPause = () => {
         if (!isRunning) {
+            // A click is the only time sound and notifications can be enabled
+            primePomodoroAlert();
             // Starting the timer - set start time based on current progress
             const elapsedTime = DEFAULT_TIME - timeLeft;
             setStartTime(Date.now() - elapsedTime * 1000);

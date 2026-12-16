@@ -100,6 +100,7 @@ import {
     SlashLabels,
     SlashMenuState,
 } from '../../utils/slashMenu';
+import { openTaskPanel } from '../../store/taskPanelStore';
 export interface QuickCaptureInputHandle {
     submit: (forceInbox?: boolean) => Promise<void>;
     focus: () => void;
@@ -2715,6 +2716,15 @@ const QuickCaptureInput = React.forwardRef<
             ? splitCaptureText(inputText, captureSettings.oneItemPerLine).length
             : 0;
         const touch = isTouchDevice();
+        // One task just made: Open shows it in the side panel, where the due
+        // date, project and the rest can be set
+        const openableTaskUid =
+            status?.items?.length === 1 &&
+            status.items[0].target === 'task' &&
+            status.items[0].uid
+                ? status.items[0].uid
+                : null;
+
         const enterHint = touch
             ? enterSaves
                 ? t('capture.hintTouchSave', 'Return saves.')
@@ -2900,7 +2910,24 @@ const QuickCaptureInput = React.forwardRef<
                             aria-live="polite"
                             data-testid="capture-status"
                         >
-                            {status ? status.text : enterHint}
+                            {status
+                                ? status.text
+                                : `${enterHint} ${t(
+                                      'capture.hintSlash',
+                                      'Type / to add a project, area, date or tags.'
+                                  )}`}
+                            {openableTaskUid && (
+                                <button
+                                    type="button"
+                                    data-testid="capture-open"
+                                    onClick={() =>
+                                        openTaskPanel(openableTaskUid)
+                                    }
+                                    className={`ml-2 ${linkButtonClass}`}
+                                >
+                                    {t('common.open', 'Open')}
+                                </button>
+                            )}
                             {status?.items && (
                                 <button
                                     type="button"

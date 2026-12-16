@@ -221,9 +221,15 @@ app.use((req, res, next) => {
 const drainRequestBody = require('./middleware/drainRequestBody');
 app.use(drainRequestBody({ maxBytes: config.fileUploadLimitMB * 1024 * 1024 }));
 
-// RFC 9728 - Protected Resource Metadata (no auth required)
+// OAuth for MCP clients: tududi's own authorization server (/oauth/*) and the
+// RFC 9728 / RFC 8414 metadata documents. No session needed: the consent
+// page itself is in the web app.
+// Mounted on their own paths so other requests skip them without counting
+// toward Express's synchronous-step limit.
 const oauthRoutes = require('./modules/oauth/routes');
-app.use(oauthRoutes);
+const { oauthLimiter } = require('./middleware/rateLimiter');
+app.use('/oauth', oauthLimiter, oauthRoutes.endpoints);
+app.use('/.well-known', oauthLimiter, oauthRoutes.metadata);
 
 // Resolves the session cookie's `secure` flag. Defaults to 'auto' (express-session
 // sets it based on the request's protocol, respecting `trust proxy`), so cookies are
@@ -379,8 +385,8 @@ const { uploadsLimiter } = require('./middleware/rateLimiter');
 const registerUploadsStatic = (basePath) => {
     app.use(
         `${basePath}/uploads`,
-        requireAuth,
         uploadsLimiter,
+        requireAuth,
         uploadsAccessControl,
         express.static(config.uploadPath, {
             redirect: false,
@@ -439,6 +445,7 @@ const urlModule = require('./modules/url');
 const usersModule = require('./modules/users');
 const viewsModule = require('./modules/views');
 const mcpModule = require('./modules/mcp');
+const oauthApiRoutes = require('./modules/oauth/apiRoutes');
 const oidcModule = require('./modules/oidc');
 const aiAssistantModule = require('./modules/ai-assistant');
 const adminAiUsageModule = require('./modules/admin-ai-usage');
@@ -471,12 +478,17 @@ if (config.swagger.enabled) {
         },
     };
     // Expose on /api-docs, protected by authentication
-    app.use('/api-docs', requireAuth, swaggerUi.serve);
-    app.get('/api-docs/swagger.json', requireAuth, (req, res) =>
-        res.json(swaggerSpec)
+    const { authFailureLimiter } = require('./middleware/rateLimiter');
+    app.use('/api-docs', authFailureLimiter, requireAuth, swaggerUi.serve);
+    app.get(
+        '/api-docs/swagger.json',
+        authFailureLimiter,
+        requireAuth,
+        (req, res) => res.json(swaggerSpec)
     );
     app.get(
         '/api-docs',
+        authFailureLimiter,
         requireAuth,
         swaggerUi.serveFiles(swaggerSpec, swaggerUiOptions),
         swaggerUi.setup(swaggerSpec, swaggerUiOptions)
@@ -574,6 +586,9 @@ const registerApiRoutes = (basePath) => {
     app.use(basePath, viewsModule.routes);
     app.use(basePath, notificationsModule.routes);
     app.use(basePath, mcpModule.routes);
+    // Mounted on its own prefix: Express then skips it for every other path
+    // without counting a step toward its synchronous-step limit.
+    app.use(`${basePath}/oauth`, oauthApiRoutes);
     app.use(basePath, aiAssistantModule.routes);
     app.use(basePath, adminAiUsageModule.routes);
     app.use(basePath, peopleModule.routes);
@@ -622,11 +637,40 @@ app.get('*', (req, res) => {
 // Error handling middleware (handles AppError and Sequelize errors)
 app.use(errorHandler);
 
+async function checkEncryptionKeyOnStart() {
+    const { Setting } = require('./models');
+    const {
+        checkEncryptionKey,
+        EncryptionKeyMismatchError,
+    } = require('./shared/crypto/keyCanary');
+
+    let result;
+    try {
+        result = await checkEncryptionKey(Setting);
+    } catch (error) {
+        if (error instanceof EncryptionKeyMismatchError) {
+            console.error(error.message);
+            process.exit(1);
+        }
+        throw error;
+    }
+
+    if (result.status === 'old-key') {
+        console.log(
+            `Encryption: stored secrets were written with the key from ${result.source}; keep it set next to the new key.`
+        );
+    }
+}
+
 // Initialize database and start server
 async function startServer() {
     try {
         // Create session store table
         await sessionStore.sync();
+
+        // Stop here if the encryption key can't read the secrets stored
+        // under the previous one (see shared/crypto/keyCanary.js).
+        await checkEncryptionKeyOnStart();
 
         // Initialize email service
         initializeEmailService();

@@ -157,7 +157,7 @@ class InboxService {
     async analyzeText(
         userId,
         content,
-        { referenceDate, timezone, language = 'en', parseDates = true } = {}
+        { referenceDate, timezone, language, parseDates = true } = {}
     ) {
         validateContent(content);
         const options = { referenceDate, timezone, language, parseDates };

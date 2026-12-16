@@ -18,6 +18,8 @@ export interface CalendarFeed {
 export interface CalendarEvent {
     uid: string;
     title: string;
+    // Meeting or event link from the feed, when it names one
+    link?: string | null;
     all_day: boolean;
     busy: boolean;
     start: string;

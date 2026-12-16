@@ -57,6 +57,7 @@ const CodeBlock: React.FC<React.HTMLAttributes<HTMLPreElement>> = ({
                 {children}
             </pre>
             <button
+                type="button"
                 onClick={handleCopy}
                 className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity bg-gray-700 dark:bg-gray-600 text-white text-xs px-2 py-1 rounded"
                 aria-label="Copy code"
@@ -370,32 +371,30 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
                         />
                     ),
 
-                    // Customize list styles
-                    ul: ({ ...props }) => (
+                    // Customize list styles. remark-gfm gives task lists a
+                    // className (contains-task-list, task-list-item), so keep
+                    // it next to ours instead of letting it replace ours.
+                    ul: ({ className = '', ...props }) => (
                         <ul
-                            className={`mb-3 list-disc ml-4 pl-5 space-y-1 ${!noteColor ? 'text-gray-700 dark:text-gray-300' : ''}`}
+                            className={`mb-3 list-disc ml-4 pl-5 space-y-1 ${!noteColor ? 'text-gray-700 dark:text-gray-300' : ''} ${className}`}
                             style={{
                                 color: textColor,
                             }}
                             {...props}
                         />
                     ),
-                    ol: ({ ...props }) => (
+                    ol: ({ className = '', ...props }) => (
                         <ol
-                            className={`mb-3 list-decimal ml-4 pl-5 space-y-1 ${!noteColor ? 'text-gray-700 dark:text-gray-300' : ''}`}
+                            className={`mb-3 list-decimal ml-4 pl-5 space-y-1 ${!noteColor ? 'text-gray-700 dark:text-gray-300' : ''} ${className}`}
                             style={{
                                 color: textColor,
                             }}
                             {...props}
                         />
                     ),
-                    li: ({ ...props }) => (
+                    li: ({ className = '', ...props }) => (
                         <li
-                            className={
-                                !noteColor
-                                    ? 'text-gray-700 dark:text-gray-300'
-                                    : ''
-                            }
+                            className={`${!noteColor ? 'text-gray-700 dark:text-gray-300' : ''} ${className}`}
                             style={{
                                 color: textColor,
                             }}

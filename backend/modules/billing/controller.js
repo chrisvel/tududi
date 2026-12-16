@@ -124,6 +124,16 @@ const billingController = {
         }
     },
 
+    async adminSubscriptions(req, res, next) {
+        try {
+            res.json(
+                await billingService.adminListSubscriptions(requireUserId(req))
+            );
+        } catch (error) {
+            next(error);
+        }
+    },
+
     async adminGet(req, res, next) {
         try {
             res.json(

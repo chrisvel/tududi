@@ -49,6 +49,36 @@ async function getSubtasks(parentTaskId, userId, timezone) {
     return { error: null, subtasks: serializedSubtasks };
 }
 
+// A subtask is a step of its parent, so it lives in the parent's project,
+// area and goal. That keeps it reachable through the same sharing checks
+// and project filters as its parent (#1425, #2152).
+function placementOf(parent) {
+    return {
+        project_id: parent?.project_id ?? null,
+        area_id: parent?.area_id ?? null,
+        goal_id: parent?.goal_id ?? null,
+    };
+}
+
+function samePlacement(a, b) {
+    return (
+        a.project_id === b.project_id &&
+        a.area_id === b.area_id &&
+        a.goal_id === b.goal_id
+    );
+}
+
+// Call after a task was saved, with its placement from before the save:
+// when the task moved, its subtasks move with it.
+async function moveSubtasksWithParent(task, placementBefore, options = {}) {
+    const placement = placementOf(task);
+    if (samePlacement(placement, placementBefore)) return;
+    await taskRepository.bulkUpdate(placement, {
+        where: { parent_task_id: task.id },
+        transaction: options.transaction,
+    });
+}
+
 async function createSubtasks(parentTaskId, subtasks, userId) {
     if (!subtasks || !Array.isArray(subtasks)) return;
 
@@ -63,11 +93,8 @@ async function createSubtasks(parentTaskId, subtasks, userId) {
     );
     const maxOrder = existingSubtasks[0]?.order ?? 0;
 
-    // Inherit the parent's project so a subtask stays reachable through the
-    // same project-sharing checks as its parent task, instead of only being
-    // accessible to whoever happened to create it (#1425).
     const parent = await taskRepository.findById(parentTaskId, {
-        attributes: ['id', 'project_id', 'priority'],
+        attributes: ['id', 'project_id', 'area_id', 'goal_id', 'priority'],
     });
 
     const subtasksData = subtasks
@@ -75,7 +102,7 @@ async function createSubtasks(parentTaskId, subtasks, userId) {
         .map((subtask, index) => ({
             name: subtask.name.trim(),
             parent_task_id: parentTaskId,
-            project_id: parent ? parent.project_id : null,
+            ...placementOf(parent),
             user_id: userId,
             priority:
                 subtask.priority !== undefined
@@ -191,6 +218,8 @@ async function updateSubtasks(taskId, subtasks, userId) {
 }
 
 module.exports = {
+    placementOf,
+    moveSubtasksWithParent,
     getSubtasks,
     createSubtasks,
     updateSubtasks,

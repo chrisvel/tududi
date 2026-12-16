@@ -649,7 +649,22 @@
     "linkedNoteCreate": "Створити нотатку",
     "linkedNoteCreateFailed": "Не вдалося створити нотатку.",
     "backgroundImage": "Фон",
-    "noBackground": "Без фону"
+    "noBackground": "Без фону",
+    "overview": {
+      "search": "Пошук у заголовках і тексті...",
+      "allTags": "Усі теги",
+      "allProjects": "Усі проєкти",
+      "noProject": "Без проєкту",
+      "columnTitle": "Заголовок",
+      "columnPreview": "Попередній перегляд",
+      "columnProject": "Проєкт",
+      "columnTags": "Теги",
+      "columnUpdated": "Оновлено",
+      "columnCreated": "Створено",
+      "columns": "Стовпці",
+      "showMore": "Показати ще",
+      "resizeColumn": "Змініть ширину стовпця {{column}}. Alt і стрілка переміщують його."
+    }
   },
   "recurrence": {
     "none": "Немає",
@@ -2988,6 +3003,7 @@
     "saveError": "Не вдалося зберегти. Ваш текст на місці.",
     "hintTouchSave": "Enter зберігає.",
     "hintTouchNewline": "Enter починає новий рядок.",
+    "hintSlash": "Введіть /, щоб додати проєкт, область, дату або теги.",
     "hintSave": "Enter зберігає. Shift+Enter починає новий рядок.",
     "hintNewline": "Enter починає новий рядок. Ctrl+Enter зберігає.",
     "nounInbox": "елемент Вхідних",

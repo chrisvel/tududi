@@ -483,7 +483,56 @@ const mfaLimiter = rateLimit({
     },
 });
 
+// OAuth endpoints and discovery documents for MCP clients. The SDK handlers
+// keep their own per-endpoint limits; this is the per-address ceiling over
+// all of them. /.well-known also carries CalDAV discovery, which is skipped.
+const isOAuthRequest = (req) => {
+    const path = (req.originalUrl || '').split('?')[0];
+    return path.startsWith('/oauth/') || path.startsWith('/.well-known/oauth-');
+};
+
+const oauthLimiter = rateLimit({
+    store: createRateLimitStore('oauth'),
+    windowMs: rateLimitConfig.api.windowMs,
+    max: rateLimitConfig.api.max * 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+    skip: (req) => !rateLimitConfig.enabled || !isOAuthRequest(req),
+    keyGenerator: (req) => ipKeyGenerator(req.ip),
+    handler: (req, res) => {
+        res.status(429).json({
+            error: 'Rate limit exceeded',
+            message:
+                'You have exceeded the maximum number of requests. Please try again later.',
+            retryAfter: retryAfterSeconds(req),
+        });
+    },
+});
+
+// Signed-in routes outside the /api limiters (API docs) or mounted under a
+// path they already cover (OIDC account links). Only refused requests
+// count, per address, so signed-in use is never throttled.
+const authFailureLimiter = rateLimit({
+    store: createRateLimitStore('auth-failures'),
+    windowMs: rateLimitConfig.auth.windowMs,
+    max: rateLimitConfig.bearerFailure.max,
+    standardHeaders: true,
+    legacyHeaders: false,
+    skip: skipInTest,
+    skipSuccessfulRequests: true,
+    requestWasSuccessful: (req, res) => res.statusCode !== 401,
+    keyGenerator: (req) => ipKeyGenerator(req.ip),
+    handler: (req, res) => {
+        res.status(429).json({
+            error: 'Too many failed authentication attempts',
+            retryAfter: retryAfterSeconds(req),
+        });
+    },
+});
+
 module.exports = {
+    oauthLimiter,
+    authFailureLimiter,
     caldavAuthLimiter,
     authLimiter,
     oidcLimiter,

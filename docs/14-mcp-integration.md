@@ -14,6 +14,7 @@ This guide explains how to configure and use the Model Context Protocol (MCP) in
 - [Configuration](#configuration)
     - [Prerequisites](#prerequisites)
     - [Quick Setup](#quick-setup)
+- [Connect with OAuth (claude.ai, ChatGPT, Claude apps)](#connect-with-oauth-claudeai-chatgpt-claude-apps)
 - [Two Transport Modes](#two-transport-modes)
     - [Stdio Mode (Local)](#stdio-mode-local)
     - [HTTP Mode (Remote)](#http-mode-remote)
@@ -84,6 +85,8 @@ Tududi's MCP server works with any MCP-compatible client:
 | **Windsurf (Codeium)**      | Stdio         | Easy             |
 | **Zed**                     | Stdio         | Medium           |
 | **Any HTTP-capable client** | HTTP          | Medium           |
+| **claude.ai, Claude apps**  | HTTP (OAuth)  | Easy             |
+| **ChatGPT, OAuth clients**  | HTTP (OAuth)  | Easy             |
 
 ---
 
@@ -106,6 +109,37 @@ Tududi's MCP server works with any MCP-compatible client:
     - **HTTP:** For remote access or Docker deployments
 
 3. **Configure your client** — Use the configuration below
+
+---
+
+## Connect with OAuth (claude.ai, ChatGPT, Claude apps)
+
+Clients that sign in with OAuth need no API key, only the server address. tududi is its own OAuth 2.1 authorization server for MCP, with dynamic client registration (RFC 7591), PKCE (S256), and discovery documents (RFC 9728 and RFC 8414).
+
+1. Copy the server address from `Profile → MCP` (it is `https://your-tududi/api/mcp`).
+2. Add it as a custom connector. In claude.ai: Settings → Connectors → Add custom connector.
+3. The app opens tududi in the browser. Sign in if asked (password, SSO and two-factor all apply), check the app name and the address it returns to, and press **Allow**.
+
+Connected apps are listed under `Profile → MCP`, where **Disconnect** cuts an app off at once.
+
+**What a connection can do:** the same MCP tools as an API key, as you. Its tokens open `/api/mcp` and nothing else in the API.
+
+**Tokens:** access tokens (`tto_` prefix) last one hour; refresh tokens (`ttr_`) last 90 days and are replaced on every refresh. Both are stored as SHA-256 hashes. An authorization code works once; using it a second time removes the connection it made.
+
+**Endpoints:**
+
+| Path | Purpose |
+| --- | --- |
+| `/.well-known/oauth-protected-resource/api/mcp` | Protected resource metadata (also at the root path) |
+| `/.well-known/oauth-authorization-server` | Authorization server metadata |
+| `/oauth/register` | Dynamic client registration |
+| `/oauth/authorize` | Starts sign-in; sends the browser to `/oauth/consent` in the web app |
+| `/oauth/token` | Authorization code and refresh token grants |
+| `/oauth/revoke` | Token revocation |
+
+A request to `/api/mcp` without credentials answers 401 with `WWW-Authenticate: Bearer resource_metadata="…"`, which is how clients find the rest.
+
+**When it is on:** by default, when the public address (`BACKEND_URL` or `BASE_URL`) is `https://` or `localhost`, and a key is set for encrypting registered client secrets (`TUDUDI_ENCRYPTION_KEY` or `TUDUDI_SESSION_SECRET`). OAuth clients refuse plain `http://` servers on other hosts, so it stays off there. Set `TUDUDI_MCP_OAUTH=false` to turn it off. With it off, an instance with `OIDC_ENABLED=true` and `OIDC_ISSUER_URL` points clients at that identity provider instead, as before; JWTs from that provider are accepted either way.
 
 ---
 
@@ -677,7 +711,7 @@ Create a new smart view (saved search).
 | `search_query` | string | No | Text search query |
 | `is_pinned` | boolean | No | Pin to sidebar (default: false) |
 | `priority` | string | No | Priority filter: `low`, `medium`, `high` |
-| `due` | string | No | Due date filter (e.g. `today`, `this_week`) |
+| `due` | string | No | Due date filter: `today`, `tomorrow`, `this_week`, `next_week`, `next_month`. `this_week` matches `next_week`: today through the end of the seventh day |
 | `tags` | string[] | No | Tag filters |
 
 **Example:**
@@ -690,6 +724,8 @@ Create a new smart view (saved search).
     "is_pinned": true
 }
 ```
+
+`this_week` keeps tasks due from today through the end of the seventh day.
 
 ---
 
@@ -705,7 +741,7 @@ Update an existing smart view.
 | `search_query` | string | No | New search query |
 | `is_pinned` | boolean | No | Pin or unpin from sidebar |
 | `priority` | string | No | New priority filter |
-| `due` | string | No | New due date filter |
+| `due` | string | No | New due date filter: `today`, `tomorrow`, `this_week`, `next_week`, `next_month` |
 | `tags` | string[] | No | New tag filters |
 
 ---
@@ -1364,9 +1400,11 @@ const result = await client.callTool({
 
 ### Authentication
 
-- All MCP tools authenticate via API tokens
+- All MCP tools authenticate via API tokens or OAuth access tokens
 - Tokens are scoped to a single user — no cross-user data access
-- Tokens can be revoked at any time from `Profile → API Keys`
+- API tokens can be revoked at any time from `Profile → API Keys`; OAuth connections from `Profile → MCP`
+- OAuth access tokens only open `/api/mcp`, never the rest of the API
+- Only a signed-in browser session can allow an OAuth connection; an API key or OAuth token cannot
 - HTTP mode uses Bearer token in the `Authorization` header
 
 ### Access Control

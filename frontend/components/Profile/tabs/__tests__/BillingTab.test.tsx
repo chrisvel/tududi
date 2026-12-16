@@ -69,7 +69,7 @@ const status = (overrides: Record<string, unknown> = {}) => ({
     seats: { members: 0, used: 1, seats: 1 },
     billing_configured: true,
     pricing: { currency: 'EUR', monthly: 5, annual: 50 },
-    provider: { name: 'lemonsqueezy', display_name: 'Lemon Squeezy' },
+    provider: { name: 'paddle', display_name: 'Paddle' },
     checkout_available: true,
     portal_available: false,
     intervals: { month: true, year: true },
@@ -135,6 +135,26 @@ describe('BillingTab', () => {
                 expect.any(Function)
             )
         );
+    });
+
+    it('offers checkout during a comp that ends, but not a lasting one', async () => {
+        const comped = (expires_at: string | null) =>
+            status({
+                plan: 'pro',
+                reason: 'override',
+                status: 'canceled',
+                override: { plan: 'pro', expires_at, reason: null },
+            });
+
+        mockStatus.mockResolvedValue(comped('2027-01-31T00:00:00.000Z'));
+        const { unmount } = renderTab();
+        expect(await screen.findByTestId('billing-upgrade')).toBeVisible();
+        unmount();
+
+        mockStatus.mockResolvedValue(comped(null));
+        renderTab();
+        expect(await screen.findByText('Complimentary access.')).toBeVisible();
+        expect(screen.queryByTestId('billing-upgrade')).toBeNull();
     });
 
     it('shows the seats in use on a Team plan, and no upgrade card', async () => {

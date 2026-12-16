@@ -43,8 +43,14 @@ async function createOrUpdateUser(
  * @param {string} email - Email to validate
  * @returns {boolean} True if valid
  */
+const MAX_EMAIL_LENGTH = 254;
+
 function validateEmail(email) {
     if (_.trim(email) === '') return false;
+
+    // Bound the input before the regex runs: it backtracks quadratically on a
+    // long run of dots, and /api/register calls this before authentication.
+    if (email.length > MAX_EMAIL_LENGTH) return false;
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 

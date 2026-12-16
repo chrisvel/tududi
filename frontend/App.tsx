@@ -21,6 +21,8 @@ import ForgotPassword from './components/Auth/ForgotPassword';
 import ResetPassword from './components/Auth/ResetPassword';
 import SignInLink from './components/Auth/SignInLink';
 import OIDCCallback from './components/Auth/OIDCCallback';
+import OAuthConsent from './components/OAuth/OAuthConsent';
+import { pendingConsentPage } from './utils/oauthService';
 import NotFound from './components/Shared/NotFound';
 import ProjectDetails from './components/Project/ProjectDetails';
 import Projects from './components/Projects';
@@ -105,10 +107,6 @@ const App: React.FC = () => {
     // until two-factor sign-in is on.
     const adminElement = (element: React.ReactElement) =>
         currentUser?.admin_mfa_required ? <AdminMfaRequired /> : element;
-
-    if (!i18n.isInitialized) {
-        return <LoadingScreen fullScreen />;
-    }
 
     const fetchCurrentUser = async () => {
         try {
@@ -260,6 +258,15 @@ const App: React.FC = () => {
         navigate('/inbox', { replace: true });
     }, [currentUser, location.pathname, navigate]);
 
+    // An MCP app's consent link opened while signed out went through /login;
+    // go back to it once signed in, whichever way the sign-in happened.
+    useEffect(() => {
+        if (!currentUser) return;
+        const consentPage = pendingConsentPage();
+        if (!consentPage || location.pathname === '/oauth/consent') return;
+        navigate(consentPage, { replace: true });
+    }, [currentUser, location.pathname, navigate]);
+
     // The welcome page is done with: Today opens.
     const finishWelcome = (result: StarterResult) => {
         const user = currentUser
@@ -360,6 +367,12 @@ const App: React.FC = () => {
         </div>
     );
 
+    // Only after every hook above: returning earlier would change the hook
+    // count between renders and React would tear the whole tree down.
+    if (!i18n.isInitialized) {
+        return <LoadingScreen fullScreen />;
+    }
+
     if (loading) {
         return <LoadingComponent />;
     }
@@ -370,6 +383,17 @@ const App: React.FC = () => {
                 {/* Reachable signed in or out: a browser that already has a
                     session can still open a member's link. */}
                 <Route path="/sign-in-link" element={<SignInLink />} />
+                {/* An MCP app asking for access: signed-out visitors are sent
+                    to /login and brought back. Outside the app layout. */}
+                <Route
+                    path="/oauth/consent"
+                    element={
+                        <OAuthConsent
+                            isSignedIn={!!currentUser}
+                            isDarkMode={isDarkMode}
+                        />
+                    }
+                />
                 {/* A shared note: readable by anyone with the link, signed in
                     or not, and outside the app layout (no sidebar). */}
                 <Route

@@ -25,8 +25,10 @@ jest.mock('../../Shared/ToastContext', () => ({
 }));
 
 const fetchAdminBilling = jest.fn();
+const fetchAdminSubscriptions = jest.fn();
 jest.mock('../../../utils/adminBillingService', () => ({
     fetchAdminBilling: (...args: any[]) => fetchAdminBilling(...args),
+    fetchAdminSubscriptions: () => fetchAdminSubscriptions(),
     setPlanOverride: jest.fn(),
     clearPlanOverride: jest.fn(),
     syncAccountFromProvider: jest.fn(),
@@ -54,8 +56,51 @@ const account = (overrides: Record<string, unknown>) => ({
     ...overrides,
 });
 
+const subscription = (overrides: Record<string, unknown>) => ({
+    provider: 'paddle',
+    subscription_id: 'sub_1',
+    customer_id: 'ctm_1',
+    email: 'payer@example.com',
+    name: 'Payer',
+    status: 'active',
+    plan: 'pro',
+    interval: 'month',
+    amount: 500,
+    currency: 'EUR',
+    started_at: '2026-11-25T10:00:00.000Z',
+    next_billed_at: '2026-12-25T10:00:00.000Z',
+    ends_at: null,
+    cancel_at_period_end: false,
+    paying: true,
+    user_id: 1,
+    user_email: 'payer@example.com',
+    user_name: 'Payer',
+    ...overrides,
+});
+
 describe('Admin billing page', () => {
     beforeEach(() => {
+        fetchAdminSubscriptions.mockReset();
+        fetchAdminSubscriptions.mockResolvedValue({
+            paying_count: 2,
+            monthly_totals: [{ currency: 'EUR', amount: 917 }],
+            subscriptions: [
+                subscription({}),
+                subscription({
+                    subscription_id: 'sub_2',
+                    email: 'yearly@example.com',
+                    user_email: 'yearly@example.com',
+                    interval: 'year',
+                    amount: 5000,
+                }),
+                subscription({
+                    subscription_id: 'sub_3',
+                    status: 'canceled',
+                    paying: false,
+                    ends_at: '2026-11-28T00:00:00.000Z',
+                }),
+            ],
+        });
         fetchAdminBilling.mockReset();
         fetchAdminBilling.mockResolvedValue({
             summary: [],
@@ -95,5 +140,25 @@ describe('Admin billing page', () => {
         await waitFor(() =>
             expect(fetchAdminBilling).toHaveBeenLastCalledWith('', 1, 'trial')
         );
+    });
+
+    it('lists paying customers with billing interval, and hides cancelled ones', async () => {
+        render(<AdminBillingPage />);
+        const yearly = await screen.findByTestId('admin-subscription-sub_2');
+        expect(yearly).toHaveTextContent('yearly@example.com');
+        expect(yearly).toHaveTextContent('Yearly');
+        expect(yearly).toHaveTextContent('50');
+        expect(
+            screen.getByTestId('admin-subscription-sub_1')
+        ).toHaveTextContent('Monthly');
+        expect(
+            screen.getByTestId('admin-subscriptions-summary')
+        ).toHaveTextContent('2 paying');
+        expect(screen.queryByTestId('admin-subscription-sub_3')).toBeNull();
+
+        fireEvent.click(screen.getByTestId('admin-subscriptions-show-ended'));
+        expect(
+            screen.getByTestId('admin-subscription-sub_3')
+        ).toBeInTheDocument();
     });
 });

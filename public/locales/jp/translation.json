@@ -1326,7 +1326,22 @@
     "linkedNoteCreate": "ノートを作成",
     "linkedNoteCreateFailed": "ノートを作成できませんでした。",
     "backgroundImage": "背景",
-    "noBackground": "背景なし"
+    "noBackground": "背景なし",
+    "overview": {
+      "search": "タイトルと本文を検索...",
+      "allTags": "すべてのタグ",
+      "allProjects": "すべてのプロジェクト",
+      "noProject": "プロジェクトなし",
+      "columnTitle": "タイトル",
+      "columnPreview": "プレビュー",
+      "columnProject": "プロジェクト",
+      "columnTags": "タグ",
+      "columnUpdated": "更新日",
+      "columnCreated": "作成日",
+      "columns": "列",
+      "showMore": "さらに表示",
+      "resizeColumn": "{{column}}列の幅を変更します。Altと矢印キーで列を移動します。"
+    }
   },
   "tags": {
     "loading": "タグを読み込み中...",
@@ -2975,6 +2990,7 @@
     "saveError": "保存できませんでした。入力した文字はそのまま残っています。",
     "hintTouchSave": "改行キーで保存します。",
     "hintTouchNewline": "改行キーで改行します。",
+    "hintSlash": "/ を入力すると、プロジェクト、エリア、日付、タグを追加できます。",
     "hintSave": "Enter で保存、Shift+Enter で改行します。",
     "hintNewline": "Enter で改行、Ctrl+Enter で保存します。",
     "nounInbox": "受信箱の項目",

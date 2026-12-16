@@ -842,6 +842,19 @@
         "server": "The tududi server is running and accessible",
         "restart": "You've restarted your MCP client completely",
         "firewall": "For remote servers, check your firewall settings"
+      },
+      "oauth": {
+        "title": "Connect by signing in",
+        "description": "Apps that support OAuth, such as Claude (web, desktop and mobile) and ChatGPT, only need this address. Add it as a custom connector, sign in to tududi and allow access. No API key needed.",
+        "copied": "Server address copied",
+        "connectedTitle": "Connected apps",
+        "none": "No apps connected yet.",
+        "unnamed": "Unnamed app",
+        "connectedOn": "Connected {{date}}",
+        "lastUsed": "last used {{date}}",
+        "disconnect": "Disconnect",
+        "disconnected": "App disconnected",
+        "apiKeyNote": "For apps without OAuth, use an API key as described below."
       }
     },
     "oidcConfigLoadError": "Failed to load OIDC configuration",
@@ -1440,7 +1453,7 @@
     "recurringHistoryMore": "Show more",
     "recurringHistorySummary": "{{completed}} completed, {{skipped}} skipped",
     "occurrenceCompletedOn": "Completed {{date}}",
-    "occurrenceSkipped": "Skipped",
+    "occurrenceSkipped": "Occurrence skipped",
     "recurrenceUpdateError": "Failed to update recurrence",
     "dueDateUpdated": "Due date updated successfully",
     "dueDateUpdateError": "Failed to update due date",
@@ -1489,7 +1502,6 @@
     "estimateError": "Failed to update the estimate",
     "noGoal": "Assign to a goal",
     "skipOccurrence": "Skip this occurrence",
-    "occurrenceSkipped": "Occurrence skipped",
     "skipOccurrenceError": "Failed to skip occurrence",
     "startDate": "Start",
     "noStartDate": "No start date",
@@ -1730,12 +1742,24 @@
     "deleteNoteConfirm": "Are you sure you want to delete the note \"{{title}}\"?",
     "untitled": "Untitled Note",
     "openInNotes": "Open in Notes",
+    "overview": {
+      "search": "Search titles and content...",
+      "allTags": "All tags",
+      "allProjects": "All projects",
+      "noProject": "No project",
+      "columnTitle": "Title",
+      "columnPreview": "Preview",
+      "columnProject": "Project",
+      "columnTags": "Tags",
+      "columnUpdated": "Updated",
+      "columnCreated": "Created",
+      "columns": "Columns",
+      "showMore": "Show more",
+      "resizeColumn": "Resize the {{column}} column. Alt and an arrow key moves it."
+    },
     "sidebar": {
       "recent": "Recent",
-      "projects": "Projects",
-      "tags": "Tags",
-      "noProject": "No project",
-      "more": "{{count}} more"
+      "tags": "Tags"
     }
   },
   "tags": {
@@ -2172,7 +2196,25 @@
       "trialDaysLeft_one": "{{count}} day left",
       "trialDaysLeft_other": "{{count}} days left",
       "trialEnded": "Trial ended",
-      "readOnlyUntil": "Read-only, deleted on {{date}}"
+      "readOnlyUntil": "Read-only, deleted on {{date}}",
+      "allAccounts": "All accounts",
+      "subscriptions": {
+        "title": "Paying customers",
+        "summary": "{{count}} paying",
+        "perMonth": "{{amount}} a month",
+        "perYear": "{{amount}} a year",
+        "showEnded": "Show cancelled ({{count}})",
+        "refresh": "Refresh",
+        "customer": "Customer",
+        "billing": "Billing",
+        "price": "Price",
+        "since": "Since",
+        "nextBill": "Next bill",
+        "monthly": "Monthly",
+        "yearly": "Yearly",
+        "endsOn": "Ends {{date}}",
+        "empty": "No paying customers yet"
+      }
     },
     "manageUsers": "Manage users",
     "userManagement": "User Management",
@@ -3341,6 +3383,7 @@
     "hintNewline": "Enter starts a new line. Ctrl+Enter saves.",
     "hintTouchSave": "Return saves.",
     "hintTouchNewline": "Return starts a new line.",
+    "hintSlash": "Type / to add a project, area, date or tags.",
     "lineBreak": "Line break",
     "undo": "Undo",
     "close": "Close",
@@ -3875,5 +3918,15 @@
     "legendGoal": "Goal target date",
     "legendArea": "Area summary",
     "legendProject": "Project summary"
+  },
+  "oauthConsent": {
+    "title": "{{app}} wants to use your tududi",
+    "returnsTo": "You will be sent back to {{host}}",
+    "access": "It will be able to read and change your tasks, projects, notes, areas, habits and inbox through MCP, as you.",
+    "revoke": "You can disconnect it at any time under Profile, MCP.",
+    "allow": "Allow",
+    "deny": "Cancel",
+    "unknownApp": "An app",
+    "expired": "This link has expired or was already used. Start again from the app you are connecting."
   }
 }

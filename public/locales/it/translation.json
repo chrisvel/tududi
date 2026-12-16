@@ -1612,7 +1612,22 @@
     "linkedNoteCreate": "Crea nota",
     "linkedNoteCreateFailed": "Impossibile creare la nota.",
     "backgroundImage": "Sfondo",
-    "noBackground": "Nessuno sfondo"
+    "noBackground": "Nessuno sfondo",
+    "overview": {
+      "search": "Cerca nei titoli e nel contenuto...",
+      "allTags": "Tutti i tag",
+      "allProjects": "Tutti i progetti",
+      "noProject": "Nessun progetto",
+      "columnTitle": "Titolo",
+      "columnPreview": "Anteprima",
+      "columnProject": "Progetto",
+      "columnTags": "Tag",
+      "columnUpdated": "Aggiornata",
+      "columnCreated": "Creata",
+      "columns": "Colonne",
+      "showMore": "Mostra altro",
+      "resizeColumn": "Ridimensiona la colonna {{column}}. Alt e una freccia la spostano."
+    }
   },
   "tags": {
     "loading": "Caricamento tag...",
@@ -2981,6 +2996,7 @@
     "saveError": "Salvataggio non riuscito. Il tuo testo è ancora qui.",
     "hintTouchSave": "Invio salva.",
     "hintTouchNewline": "Invio va a capo.",
+    "hintSlash": "Digita / per aggiungere un progetto, un'area, una data o dei tag.",
     "hintSave": "Invio salva. Maiusc+Invio va a capo.",
     "hintNewline": "Invio va a capo. Ctrl+Invio salva.",
     "nounInbox": "elemento dell'Inbox",

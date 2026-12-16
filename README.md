@@ -18,6 +18,11 @@
 
 More screenshots are [available here](#screenshots).
 
+> [!IMPORTANT]
+> **2.0 runs on PostgreSQL only.** SQLite support was removed in v2.0.0. If you run 1.x on SQLite, do not pull `latest` until you have moved your data: follow [Moving from SQLite (1.x) to 2.0](docs/30-moving-to-postgres.md). To stay on 1.x for now, pin the image to `chrisvel/tududi:1.15.1`, the final 1.x release.
+>
+> Also new since 1.x: Telegram is off by default. Set `TELEGRAM_ENABLED=true` to turn it back on.
+
 ---
 
 ## 💖 Enjoying tududi?
@@ -80,7 +85,9 @@ For the thinking behind tududi, read:
 
 ## 🗺️ Roadmap
 
-Check out our [GitHub Project](https://github.com/users/chrisvel/projects/2) for planned features and progress.
+- **What shipped**: every release and its changes are in [Releases](https://github.com/chrisvel/tududi/releases). Breaking changes are called out at the top of a release.
+- **What's being asked for**: [Feature requests](https://github.com/chrisvel/tududi/discussions/categories/feature-requests) in Discussions. Upvote the ones you want; they are what I look at when picking the next thing to build.
+- **Bugs**: [Issues](https://github.com/chrisvel/tududi/issues).
 
 ## 🛠️ Getting Started
 

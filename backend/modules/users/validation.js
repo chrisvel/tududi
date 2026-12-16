@@ -3,7 +3,7 @@
 const { PASSWORD_MIN_LENGTH } = require('./userService');
 
 const { ValidationError } = require('../../shared/errors');
-const { assertSafeUrl } = require('../url/ssrfGuard');
+const { assertSafeAiBaseUrl } = require('../ai-assistant/baseUrlGuard');
 
 const VALID_FREQUENCIES = [
     'daily',
@@ -183,10 +183,10 @@ async function validateAiSettings({ ai_base_url, ai_model }) {
         ai_base_url !== ''
     ) {
         try {
-            await assertSafeUrl(ai_base_url);
+            await assertSafeAiBaseUrl(ai_base_url);
         } catch {
             throw new ValidationError(
-                'Base URL must be a public http(s) URL on the default port (internal/private/loopback addresses are not allowed)',
+                'Base URL must be a public http(s) URL on the default port. For an AI server on your own network, ask your administrator to set CALDAV_ALLOW_PRIVATE_HOSTS=true.',
                 'ai_base_url'
             );
         }
