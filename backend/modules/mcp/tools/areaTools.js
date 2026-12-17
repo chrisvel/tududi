@@ -1,6 +1,7 @@
 'use strict';
 
 const areasRepository = require('../../areas/repository');
+const rolesService = require('../../../services/rolesService');
 
 function registerAreaTools(server, context, tools) {
     // 1. list_areas - List all areas
@@ -90,6 +91,7 @@ function registerAreaTools(server, context, tools) {
             if (!params.name || params.name.trim().length === 0) {
                 throw new Error('Area name is required');
             }
+            await rolesService.assertCan(context.userId, 'create_projects');
 
             const area = await areasRepository.createForUser(context.userId, {
                 name: params.name.trim(),
