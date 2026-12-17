@@ -18,6 +18,7 @@ const { projectAttachments } = require('../../services/entityAttachments');
 const permissionSources = require('../../services/permissionSources');
 const { Op } = require('sequelize');
 const { localCoverFilename } = require('./coverImage');
+const { pruneMovedNotes } = require('../../services/itemShareCleanup');
 const {
     deleteFileFromDisk,
     deleteAttachmentFiles,
@@ -339,12 +340,23 @@ class ProjectsRepository extends BaseRepository {
         });
 
         // Orphan notes (they are reference material and may be useful without the project)
+        const orphanedNotes = await Note.findAll({
+            where: { project_id: project.id, user_id: userId },
+            attributes: ['id'],
+            transaction,
+            raw: true,
+        });
         await Note.update(
             { project_id: null },
             {
                 where: { project_id: project.id, user_id: userId },
                 transaction,
             }
+        );
+        // Collaborators on the project keep no access to the orphaned notes.
+        await pruneMovedNotes(
+            orphanedNotes.map((n) => n.id),
+            transaction
         );
 
         // Delete project cover image if it exists

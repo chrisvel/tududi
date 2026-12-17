@@ -582,6 +582,26 @@ User.addHook('afterUpdate', async (user, options) => {
     );
 });
 
+// A task or note that leaves a shared project or goal loses the inherited
+// share rows of everyone who does not hold its new parent.
+// Runs in the caller's transaction so a move never keeps stale access.
+Task.addHook('afterUpdate', async (task, options) => {
+    if (
+        !task.changed('project_id') &&
+        !task.changed('goal_id') &&
+        !task.changed('parent_task_id')
+    )
+        return;
+    const { pruneMovedTask } = require('../services/itemShareCleanup');
+    await pruneMovedTask(task.id, options.transaction);
+});
+
+Note.addHook('afterUpdate', async (note, options) => {
+    if (!note.changed('project_id')) return;
+    const { pruneMovedNotes } = require('../services/itemShareCleanup');
+    await pruneMovedNotes([note.id], options.transaction);
+});
+
 // Sync self-person name changes back to the linked User
 // Only fires for self-persons (linked_user_id === user_id) and only syncs name, not email
 // (email is auth-sensitive; Person → User email sync is intentionally excluded)

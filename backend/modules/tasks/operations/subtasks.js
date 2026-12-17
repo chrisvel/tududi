@@ -1,4 +1,5 @@
 const { Task, Tag, Project } = require('../../../models');
+const { pruneMovedTask } = require('../../../services/itemShareCleanup');
 const taskRepository = require('../repository');
 const permissionsService = require('../../../services/permissionsService');
 const { logError } = require('../../../services/logService');
@@ -77,6 +78,9 @@ async function moveSubtasksWithParent(task, placementBefore, options = {}) {
         where: { parent_task_id: task.id },
         transaction: options.transaction,
     });
+    // The bulk update runs no model hooks, so drop share rows the subtasks
+    // no longer have a parent for here.
+    await pruneMovedTask(task.id, options.transaction);
 }
 
 async function createSubtasks(parentTaskId, subtasks, userId) {
