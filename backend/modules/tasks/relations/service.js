@@ -344,6 +344,26 @@ async function deleteRelation({ task, relationUid, userId }) {
         attributes: ['id', 'uid'],
     });
 
+    // Unlinking changes what both owners see, so it needs write access to
+    // both endpoints, the same as linking. A relation to a task the caller
+    // can no longer see reads as not found.
+    if (otherTask) {
+        const otherAccess = await permissionsService.getAccess(
+            userId,
+            'task',
+            otherTask.uid
+        );
+        if (otherAccess === ACCESS.NONE) {
+            throw new RelationError(404, 'Relation not found.');
+        }
+        if (otherAccess === ACCESS.RO) {
+            throw new RelationError(
+                403,
+                'You need edit access to the related task.'
+            );
+        }
+    }
+
     await relation.destroy();
 
     if (otherTask) {
