@@ -51,7 +51,8 @@ describe('Health endpoints', () => {
         expect(res.status).toBe(200);
         expect(res.body.status).toBe('ok');
         expect(res.body.database).toBe('ok');
-        expect(res.body.pendingMigrations).toEqual([]);
+        expect(res.body.pendingMigrationCount).toBe(0);
+        expect(res.body).not.toHaveProperty('pendingMigrations');
         expect(typeof res.body.databaseLatencyMs).toBe('number');
     });
 
@@ -68,7 +69,21 @@ describe('Health endpoints', () => {
         const res = await request(app).get('/api/health/ready');
         expect(res.status).toBe(200);
         expect(res.body.status).toBe('degraded');
-        expect(res.body.pendingMigrations).toHaveLength(1);
+        expect(res.body.pendingMigrationCount).toBe(1);
+        expect(JSON.stringify(res.body)).not.toContain('not-yet-run');
+    });
+
+    it('does not show the database error text', async () => {
+        jest.spyOn(sequelize, 'query').mockRejectedValueOnce(
+            new Error('password authentication failed for user "tududi"')
+        );
+
+        const res = await request(app).get('/api/health/ready');
+        expect(res.status).toBe(503);
+        expect(res.body.status).toBe('error');
+        expect(res.body.database).toBe('error');
+        expect(res.body).not.toHaveProperty('error');
+        expect(JSON.stringify(res.body)).not.toContain('password');
     });
 
     it('is served under the versioned base path too', async () => {
