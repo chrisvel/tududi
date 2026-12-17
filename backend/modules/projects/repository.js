@@ -17,6 +17,7 @@ const {
 const { projectAttachments } = require('../../services/entityAttachments');
 const permissionSources = require('../../services/permissionSources');
 const { Op } = require('sequelize');
+const { localCoverFilename } = require('./coverImage');
 const {
     deleteFileFromDisk,
     deleteAttachmentFiles,
@@ -347,17 +348,22 @@ class ProjectsRepository extends BaseRepository {
         );
 
         // Delete project cover image if it exists
-        if (project.image_url) {
-            // Extract filename from URL like /api/uploads/projects/filename.jpg
-            const urlMatch = project.image_url.match(
-                /\/api\/uploads\/projects\/(.+)$/
-            );
-            if (urlMatch) {
-                const filename = urlMatch[1];
+        // Only a plain file in uploads/projects, and only when no other
+        // project still uses it as its cover.
+        const coverFilename = localCoverFilename(project.image_url);
+        if (coverFilename) {
+            const othersUsingIt = await Project.count({
+                where: {
+                    image_url: project.image_url,
+                    id: { [Op.ne]: project.id },
+                },
+                transaction,
+            });
+            if (othersUsingIt === 0) {
                 const imagePath = path.join(
                     config.uploadPath,
                     'projects',
-                    filename
+                    coverFilename
                 );
                 await deleteFileFromDisk(imagePath);
             }
