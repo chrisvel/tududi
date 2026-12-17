@@ -34,7 +34,9 @@ describe('Creating projects and areas needs the create projects capability', () 
             .send({ name: 'Weekly plan' });
         expect(template.status).toBe(201);
 
-        const res = await agent.post(`/api/template/${template.body.uid}/clone`);
+        const res = await agent.post(
+            `/api/template/${template.body.uid}/clone`
+        );
         expect(res.status).toBe(403);
         expect(
             await Project.count({

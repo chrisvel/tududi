@@ -399,7 +399,9 @@ describe('Spreadsheet import and export', () => {
                 .post(`/api/imports/${job.uid}/commit`)
                 .send(optionsFor(job));
             expect(res.status).toBe(403);
-            expect(await Project.count({ where: { user_id: user.id } })).toBe(0);
+            expect(await Project.count({ where: { user_id: user.id } })).toBe(
+                0
+            );
             expect(await Area.count({ where: { user_id: user.id } })).toBe(0);
         });
 

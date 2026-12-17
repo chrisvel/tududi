@@ -76,9 +76,9 @@ describe('Tasks and notes moved out of a shared project', () => {
         expect((await collabAgent.get(`/api/task/${task.uid}`)).status).toBe(
             403
         );
-        expect(
-            (await collabAgent.get(`/api/task/${subtask.uid}`)).status
-        ).toBe(403);
+        expect((await collabAgent.get(`/api/task/${subtask.uid}`)).status).toBe(
+            403
+        );
         expect((await collabAgent.get(`/api/note/${note.uid}`)).status).toBe(
             403
         );
@@ -119,9 +119,9 @@ describe('Tasks and notes moved out of a shared project', () => {
         expect((await collabAgent.get(`/api/task/${task.uid}`)).status).toBe(
             200
         );
-        expect(
-            (await collabAgent.get(`/api/task/${subtask.uid}`)).status
-        ).toBe(200);
+        expect((await collabAgent.get(`/api/task/${subtask.uid}`)).status).toBe(
+            200
+        );
     });
 
     it('drops access to notes a deleted project leaves behind', async () => {

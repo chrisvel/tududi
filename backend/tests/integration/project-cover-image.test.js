@@ -42,7 +42,9 @@ describe('Project cover image assignment', () => {
             .post('/api/project')
             .send({ name: 'Private', image_url: cover });
 
-        const mine = await otherAgent.post('/api/project').send({ name: 'Mine' });
+        const mine = await otherAgent
+            .post('/api/project')
+            .send({ name: 'Mine' });
         const patch = await otherAgent
             .patch(`/api/project/${mine.body.uid}`)
             .send({ image_url: cover });
@@ -60,9 +62,10 @@ describe('Project cover image assignment', () => {
     });
 
     it('keeps external covers and refuses odd upload paths', async () => {
-        const external = await otherAgent
-            .post('/api/project')
-            .send({ name: 'Ext', image_url: 'https://images.example.com/a.jpg' });
+        const external = await otherAgent.post('/api/project').send({
+            name: 'Ext',
+            image_url: 'https://images.example.com/a.jpg',
+        });
         expect(external.status).toBe(201);
 
         const odd = await otherAgent.post('/api/project').send({

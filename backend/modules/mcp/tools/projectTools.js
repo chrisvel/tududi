@@ -12,9 +12,7 @@ const {
 } = require('../../projects/service');
 const permissionsService = require('../../../services/permissionsService');
 const rolesService = require('../../../services/rolesService');
-const {
-    assertCoverImageAssignable,
-} = require('../../projects/coverImage');
+const { assertCoverImageAssignable } = require('../../projects/coverImage');
 const {
     syncProjectSharesFromContainer,
 } = require('../../../services/containerShareSync');
