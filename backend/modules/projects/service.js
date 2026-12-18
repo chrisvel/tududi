@@ -1,6 +1,7 @@
 'use strict';
 
 const entitlements = require('../../services/entitlementsService');
+const { assertCoverImageAssignable } = require('./coverImage');
 const { Op } = require('sequelize');
 const projectsRepository = require('./repository');
 const { validateUid, validateName, formatDate } = require('./validation');
@@ -588,6 +589,8 @@ class ProjectsService {
             goal_id || null
         );
 
+        await assertCoverImageAssignable(userId, image_url || null);
+
         const projectData = {
             uid: projectUid,
             name: validatedName,
@@ -697,8 +700,14 @@ class ProjectsService {
         if (due_date_at !== undefined)
             updateData.due_date_at = due_date_at === '' ? null : due_date_at;
         applyStart(updateData, data, userTimezone, project.start_date_at);
-        if (image_url !== undefined)
+        if (image_url !== undefined) {
             updateData.image_url = image_url === '' ? null : image_url;
+            await assertCoverImageAssignable(
+                userId,
+                updateData.image_url,
+                project
+            );
+        }
         if (color !== undefined) updateData.color = color === '' ? null : color;
         if (status !== undefined) updateData.status = status;
         else if (state !== undefined) updateData.status = state;

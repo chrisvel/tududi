@@ -12,6 +12,7 @@ const {
     sequelize,
 } = require('../../models');
 const entitlements = require('../../services/entitlementsService');
+const rolesService = require('../../services/rolesService');
 const permissionsService = require('../../services/permissionsService');
 const { logError } = require('../../services/logService');
 const {
@@ -320,6 +321,11 @@ async function commit(user, uid, options) {
 }
 
 async function writePlan(user, job, plan) {
+    // New projects and areas need the same role capability as creating
+    // them by hand.
+    if (plan.new_projects.length > 0 || plan.new_areas.length > 0) {
+        await rolesService.assertCan(user.id, 'create_projects');
+    }
     if (plan.counts.create > 0) {
         await entitlements.assertCanCreate(user.id, 'task', plan.counts.create);
     }

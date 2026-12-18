@@ -12,6 +12,7 @@ const {
 } = require('../../projects/service');
 const permissionsService = require('../../../services/permissionsService');
 const rolesService = require('../../../services/rolesService');
+const { assertCoverImageAssignable } = require('../../projects/coverImage');
 const {
     syncProjectSharesFromContainer,
 } = require('../../../services/containerShareSync');
@@ -362,6 +363,10 @@ function registerProjectTools(server, context, tools) {
 
             await rolesService.assertCan(context.userId, 'create_projects');
             await entitlements.assertCanCreate(context.userId, 'project');
+            await assertCoverImageAssignable(
+                context.userId,
+                projectData.image_url
+            );
             const project = await sequelize.transaction(async (transaction) => {
                 const project = await Project.create(projectData, {
                     transaction,
@@ -523,9 +528,15 @@ function registerProjectTools(server, context, tools) {
             }
             if (params.pinned !== undefined)
                 updates.pin_to_sidebar = params.pinned;
-            if (params.image_url !== undefined)
+            if (params.image_url !== undefined) {
                 updates.image_url =
                     params.image_url === '' ? null : params.image_url;
+                await assertCoverImageAssignable(
+                    context.userId,
+                    updates.image_url,
+                    project
+                );
+            }
 
             const goalId = await resolveGoalId(params, context.userId);
             assertNotGoalAndMaintenance(params, goalId);

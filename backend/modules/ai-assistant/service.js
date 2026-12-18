@@ -8,7 +8,7 @@ const { computeTaskMetrics } = require('../tasks/queries/metrics-computation');
 const { AppError } = require('../../shared/errors');
 const { logError } = require('../../services/logService');
 const secretCipher = require('../../shared/crypto/secretCipher');
-const { assertSafeAiBaseUrl } = require('./baseUrlGuard');
+const { assertSafeAiBaseUrl, guardedDispatcher } = require('./baseUrlGuard');
 
 const PRIORITY_LABELS = { 0: 'low', 1: 'medium', 2: 'high' };
 const STATUS_LABELS = {
@@ -77,15 +77,20 @@ async function isAIConfigured(userId) {
 // outbound request (SSRF), unlike an operator's own LLM_BASE_URL in .env
 // (trusted config -- it's how the documented local-Ollama setup reaches
 // http://localhost:11434 on purpose), so only the former is guarded.
-// Re-checked here, not just at save time in users/validation.js, to close
-// the DNS-rebinding gap between when the URL was saved and when it's
-// actually connected to; refusing to follow redirects closes the same gap
-// for a redirect target, since a chat-completions endpoint has no
-// legitimate reason to issue one.
+// Re-checked here, not just at save time in users/validation.js, and the
+// socket itself goes through guardedDispatcher, which checks the address it
+// actually connects to: a host that answers DNS with a public address for
+// the check and a private one for the connection (DNS rebinding) is refused.
+// Refusing to follow redirects closes the same gap for a redirect target,
+// since a chat-completions endpoint has no legitimate reason to issue one.
 function createSsrfSafeFetch() {
     return async (url, init) => {
         await assertSafeAiBaseUrl(url);
-        const response = await fetch(url, { ...init, redirect: 'manual' });
+        const response = await fetch(url, {
+            ...init,
+            redirect: 'manual',
+            dispatcher: guardedDispatcher,
+        });
         if (response.status >= 300 && response.status < 400) {
             throw new AppError(
                 'The configured AI base URL redirected, which is not allowed.',

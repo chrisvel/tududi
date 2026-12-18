@@ -1,6 +1,7 @@
 'use strict';
 
 const goalsRepository = require('../../goals/repository');
+const rolesService = require('../../../services/rolesService');
 
 function registerGoalTools(server, context, tools) {
     // 1. list_goals - List goals with optional filtering
@@ -166,6 +167,7 @@ function registerGoalTools(server, context, tools) {
             if (!params.title || params.title.trim().length === 0) {
                 throw new Error('Goal title is required');
             }
+            await rolesService.assertCan(context.userId, 'create_projects');
 
             const goal = await goalsRepository.create({
                 user_id: context.userId,
