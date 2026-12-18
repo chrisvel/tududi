@@ -72,6 +72,7 @@ const AttachmentCard: React.FC<AttachmentCardProps> = ({
                     <div className="flex space-x-2">
                         {canPreview && (
                             <button
+                                type="button"
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     onPreview(attachment);
@@ -83,6 +84,7 @@ const AttachmentCard: React.FC<AttachmentCardProps> = ({
                             </button>
                         )}
                         <button
+                            type="button"
                             onClick={(e) => {
                                 e.stopPropagation();
                                 onDownload(attachment);
@@ -93,6 +95,7 @@ const AttachmentCard: React.FC<AttachmentCardProps> = ({
                             <ArrowDownTrayIcon className="h-5 w-5 text-gray-700 dark:text-gray-300" />
                         </button>
                         <button
+                            type="button"
                             onClick={(e) => {
                                 e.stopPropagation();
                                 onDelete(attachment);
