@@ -18,6 +18,7 @@ import {
     RectangleGroupIcon,
     RectangleStackIcon,
     ShieldCheckIcon,
+    SparklesIcon,
     Squares2X2Icon,
     TagIcon,
     UserGroupIcon,
@@ -27,6 +28,7 @@ import {
 } from '@heroicons/react/24/solid';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import { useStore } from '../../store/useStore';
+import { useAiAllowed } from '../../hooks/useTrialStatus';
 
 interface AppLauncherModalProps {
     isOpen: boolean;
@@ -68,6 +70,11 @@ const AppLauncherModal: React.FC<AppLauncherModalProps> = ({
     const templatesEnabled = useStore(
         (state) => state.userSettingsStore.templatesEnabled
     );
+    // Daily Brief is an AI page, so only offer it when AI is on for the
+    // user, the same check Today uses.
+    const aiEnabled =
+        useStore((state) => state.userSettingsStore.aiAssistantEnabled) &&
+        useAiAllowed();
     const hasCollaborators = useStore(
         (state) => state.userSettingsStore.hasCollaborators
     );
@@ -263,6 +270,15 @@ const AppLauncherModal: React.FC<AppLauncherModalProps> = ({
                 title: t('sidebar.reports', 'Reports'),
                 Icon: ChartBarIcon,
                 gradient: 'from-emerald-400 to-teal-600',
+            },
+            aiEnabled && {
+                id: 'daily-brief',
+                group: 'sections',
+                orderKey: 'insights',
+                path: '/insights/daily-brief',
+                title: t('sidebar.dailyBrief', 'Daily Brief'),
+                Icon: SparklesIcon,
+                gradient: 'from-blue-400 to-indigo-600',
             },
             templatesEnabled && {
                 id: 'templates',

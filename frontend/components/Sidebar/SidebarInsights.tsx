@@ -5,7 +5,10 @@ import {
     ChartBarIcon,
     LightBulbIcon,
     ChevronRightIcon,
+    SparklesIcon,
 } from '@heroicons/react/24/outline';
+import { useStore } from '../../store/useStore';
+import { useAiAllowed } from '../../hooks/useTrialStatus';
 
 interface SidebarInsightsProps {
     handleNavClick: (path: string, title: string, icon: JSX.Element) => void;
@@ -14,6 +17,11 @@ interface SidebarInsightsProps {
 
 const SidebarInsights: React.FC<SidebarInsightsProps> = ({ handleNavClick, location }) => {
     const { t } = useTranslation();
+    // Daily Brief is an AI page, so only offer it when AI is on for the
+    // user, the same check Today uses.
+    const aiEnabled =
+        useStore((state) => state.userSettingsStore.aiAssistantEnabled) &&
+        useAiAllowed();
     const [isCollapsed, setIsCollapsed] = useState(() => {
         return localStorage.getItem('insightsSidebarCollapsed') !== 'false';
     });
@@ -40,6 +48,15 @@ const SidebarInsights: React.FC<SidebarInsightsProps> = ({ handleNavClick, locat
             title: t('sidebar.reports', 'Reports'),
             icon: <ChartBarIcon className="h-4 w-4 flex-shrink-0" />,
         },
+        ...(aiEnabled
+            ? [
+                  {
+                      path: '/insights/daily-brief',
+                      title: t('sidebar.dailyBrief', 'Daily Brief'),
+                      icon: <SparklesIcon className="h-4 w-4 flex-shrink-0" />,
+                  },
+              ]
+            : []),
     ];
 
     return (
