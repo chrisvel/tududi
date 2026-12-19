@@ -179,6 +179,18 @@ async function scheduledTaskIds(type, userId, timezone) {
     return tasks.map((task) => task.id);
 }
 
+function assertSupportedFields(tools, toolName, params) {
+    const { properties } = tools.find((t) => t.name === toolName).inputSchema;
+    const unsupportedFields = Object.keys(params).filter(
+        (key) => !(key in properties)
+    );
+    if (unsupportedFields.length > 0) {
+        throw new Error(
+            `Unsupported field(s) for ${toolName}: ${unsupportedFields.join(', ')}`
+        );
+    }
+}
+
 function registerTaskTools(server, context, tools) {
     // 1. list_tasks - List tasks with filtering
     tools.push({
@@ -225,6 +237,7 @@ function registerTaskTools(server, context, tools) {
             },
         },
         handler: async (params) => {
+            assertSupportedFields(tools, 'list_tasks', params);
             const whereClause =
                 await permissionsService.ownershipOrPermissionWhere(
                     'task',
@@ -459,6 +472,7 @@ function registerTaskTools(server, context, tools) {
             required: ['name'],
         },
         handler: async (params) => {
+            assertSupportedFields(tools, 'create_task', params);
             // Validate project access before creating task
             const resolvedProjectId = params.project_id
                 ? await validateProjectAccess(params.project_id, context.userId)
@@ -724,14 +738,7 @@ function registerTaskTools(server, context, tools) {
             required: ['id'],
         },
         handler: async (params) => {
-            const unsupportedFields = Object.keys(params).filter(
-                (key) => !(key in updateTaskProperties)
-            );
-            if (unsupportedFields.length > 0) {
-                throw new Error(
-                    `Unsupported field(s) for update_task: ${unsupportedFields.join(', ')}`
-                );
-            }
+            assertSupportedFields(tools, 'update_task', params);
 
             const task = await findTaskByIdentifier(params.id);
 
