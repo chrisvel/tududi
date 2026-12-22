@@ -101,6 +101,21 @@ describe('MCP Tools Integration', () => {
 
     describe('Task Tools', () => {
         describe('list_tasks', () => {
+            it('should reject unsupported fields', async () => {
+                const response = await callMcpTool(
+                    apiTokenValue,
+                    'list_tasks',
+                    { project_uid: 'abc' }
+                );
+
+                expect(response.status).toBe(200);
+                expect(parseSseResponse(response.text).result.isError).toBe(
+                    true
+                );
+                const { content } = getToolContent(response);
+                expect(content._rawError).toContain('project_uid');
+            });
+
             it('should return empty list when no tasks exist', async () => {
                 const response = await callMcpTool(
                     apiTokenValue,
@@ -413,6 +428,21 @@ describe('MCP Tools Integration', () => {
         });
 
         describe('create_task', () => {
+            it('should reject unsupported fields', async () => {
+                const response = await callMcpTool(
+                    apiTokenValue,
+                    'create_task',
+                    { name: 'Task', project_uid: 'abc' }
+                );
+
+                expect(response.status).toBe(200);
+                expect(parseSseResponse(response.text).result.isError).toBe(
+                    true
+                );
+                const { content } = getToolContent(response);
+                expect(content._rawError).toContain('project_uid');
+            });
+
             it('should create a task with required fields', async () => {
                 const response = await callMcpTool(
                     apiTokenValue,
