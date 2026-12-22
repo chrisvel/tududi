@@ -153,6 +153,7 @@
   },
   "tasks": {
     "title": "작업",
+    "reorderError": "작업 순서를 저장하지 못했습니다",
     "today": "오늘",
     "total": "Total",
     "backlog": "백로그",
@@ -237,6 +238,28 @@
     "subtasks": "하위 작업",
     "openFullPage": "전체 보기 열기",
     "openPanel": "사이드 패널에서 열기"
+  },
+  "comments": {
+    "count": "댓글 {{count}}개",
+    "loading": "댓글을 불러오는 중...",
+    "failedToLoad": "댓글을 불러오지 못했습니다",
+    "empty": "아직 댓글이 없습니다",
+    "placeholder": "댓글을 입력하세요... @로 다른 사람을 언급할 수 있습니다",
+    "replyPlaceholder": "답글을 입력하세요...",
+    "submit": "댓글 달기",
+    "reply": "답글",
+    "unknownAuthor": "알 수 없음",
+    "delete": "댓글 삭제",
+    "deleteConfirmTitle": "댓글 삭제",
+    "deleteConfirmMessage": "이 댓글을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
+    "deletedPlaceholder": "삭제된 댓글입니다",
+    "failedToPost": "댓글을 등록하지 못했습니다",
+    "failedToDelete": "댓글을 삭제하지 못했습니다",
+    "like": "좋아요",
+    "dislike": "싫어요",
+    "failedToReact": "반응을 업데이트하지 못했습니다",
+    "uploadingImage": "이미지를 업로드하는 중...",
+    "imageUploadFailed": "이미지를 업로드할 수 없습니다"
   },
   "timeline": {
     "activityTimeline": "활동 타임라인",
@@ -624,6 +647,8 @@
       "description": "하루를 계획할 때 \"오늘 무엇을 할 수 있을까요?\"가 작업을 정렬하는 방식입니다. 행을 원하는 순서로 끌어 놓으세요. 같은 작업은 항상 같은 순서로 표시됩니다.",
       "orderTitle": "순서 (끌어서 변경)",
       "reset": "기본값으로 재설정",
+      "taggedToday": "#today 태그",
+      "taggedTodayDetail": "날짜와 관계없이 #today 태그를 붙인 열린 작업.",
       "overdue": "기한 지남",
       "overdueDetail": "기한이 지난 작업. 이미 시작한 작업도 포함합니다.",
       "dueToday": "오늘 마감",
@@ -809,6 +834,19 @@
         "server": "tududi 서버가 실행 중이며 접속 가능한지",
         "title": "문제 해결",
         "token": "API 토큰이 유효하고 만료되지 않았는지"
+      },
+      "oauth": {
+        "title": "로그인으로 연결",
+        "description": "Claude(웹, 데스크톱, 모바일)와 ChatGPT처럼 OAuth를 지원하는 앱은 이 주소만 있으면 됩니다. 사용자 지정 커넥터로 추가하고 tududi에 로그인한 뒤 접근을 허용하세요. API 키는 필요하지 않습니다.",
+        "copied": "서버 주소를 복사했습니다",
+        "connectedTitle": "연결된 앱",
+        "none": "아직 연결된 앱이 없습니다.",
+        "unnamed": "이름 없는 앱",
+        "connectedOn": "{{date}}에 연결됨",
+        "lastUsed": "마지막 사용 {{date}}",
+        "disconnect": "연결 해제",
+        "disconnected": "앱 연결을 해제했습니다",
+        "apiKeyNote": "OAuth를 지원하지 않는 앱은 아래 설명에 따라 API 키를 사용하세요."
       }
     },
     "oidcAddProvider": "제공업체 추가",
@@ -845,6 +883,11 @@
     "sidebarSectionDescription": "사이드바에 {{name}} 섹션을 표시합니다.",
     "sidebarShowItem": "{{name}} 표시",
     "systemMode": "시스템",
+    "contentBackground": "배경",
+    "contentBackgroundDescription": "주요 콘텐츠 영역 뒤에 사진을 표시합니다. 사진은 Unsplash에서 가져오며 사진작가의 이름이 함께 표시됩니다.",
+    "contentBackgroundNone": "없음",
+    "photoBy": "사진:",
+    "photoOn": "/",
     "telegram": {
       "botName": "봇 이름:"
     },
@@ -1064,6 +1107,11 @@
     "created_at": "생성일",
     "custom": "사용자 지정"
   },
+  "sortable": {
+    "move": "이동",
+    "project": "정렬 가능한 프로젝트",
+    "task": "정렬 가능한 작업"
+  },
   "priority": {
     "low": "낮음",
     "medium": "보통",
@@ -1075,7 +1123,7 @@
     "inProgress": "진행 중",
     "done": "완료",
     "archived": "보관됨",
-    "unknown": "알 수 없음",
+    "unknown": "상태 {{status}}",
     "telegramConnected": "텔레그램 연결됨 및 폴링 중",
     "telegramConnectionProblem": "텔레그램 연결 문제",
     "completed": "완료됨",
@@ -1092,6 +1140,56 @@
     "createdAndAssigned": "프로젝트가 생성되고 할당되었습니다",
     "createError": "프로젝트 생성에 실패했습니다",
     "viewProject": "프로젝트로 이동",
+    "attachments": "첨부 파일",
+    "overview": "개요",
+    "people": "사람",
+    "info": "프로젝트 정보",
+    "clickToEdit": "클릭하여 편집",
+    "addDescription": "설명 추가",
+    "changeArea": "영역 변경",
+    "setArea": "영역 설정",
+    "changeGoal": "목표 변경",
+    "setGoal": "목표 설정",
+    "changePriority": "우선순위 변경",
+    "setPriority": "우선순위 설정",
+    "changeDue": "마감일 변경",
+    "changeTags": "태그 변경",
+    "addTags": "태그 추가",
+    "changeColor": "색상 변경",
+    "setColor": "색상 설정",
+    "moreOptions": "더 보기",
+    "pin": "고정",
+    "pinned": "고정됨",
+    "started": "시작됨",
+    "startedOn": "{{date}} 시작",
+    "daysToDue_other": "마감까지 {{count}}일",
+    "daysOverdue_other": "{{count}}일 지남",
+    "progressSummary": "프로젝트 진행률 · 작업 {{total}}개 중 {{done}}개 완료",
+    "timeUsed": "기간의 {{percent}}% 경과",
+    "progressHint": "막대: 완료한 작업. 선: 시작일부터 마감일까지 지난 시간.",
+    "openTasks": "열린 작업",
+    "overdueTasks": "기한 지남",
+    "doneThisWeek": "이번 주 완료",
+    "untilDate": "{{date}}까지",
+    "pastDate": "{{date}} 지남",
+    "memberCount_other": "멤버 {{count}}명",
+    "noteCount_other": "메모 {{count}}개",
+    "roleOwner": "소유자",
+    "rolePending": "초대됨",
+    "roleEdit": "편집 가능",
+    "roleView": "보기 가능",
+    "notShared": "이 프로젝트는 나만 볼 수 있습니다.",
+    "addNote": "메모 추가",
+    "noNotesYet": "아직 메모가 없습니다.",
+    "allNotes": "모든 메모",
+    "fewerNotes": "간단히 보기",
+    "fileCount_other": "파일 {{count}}개",
+    "addFile": "파일 추가",
+    "uploading": "업로드 중...",
+    "noFilesYet": "아직 파일이 없습니다. 여기에 파일을 끌어다 놓거나 +를 사용하세요.",
+    "allFiles": "모든 파일",
+    "dropToUpload": "놓아서 업로드",
+    "fewerFiles": "간단히 보기",
     "editProject": "프로젝트 편집",
     "editBanner": "프로젝트 배너 편집",
     "currentBanner": "현재 배너",
@@ -1199,6 +1297,7 @@
     "recurringFrom": "{{phrase}}, {{date}}부터",
     "keepDateAsText": "텍스트로 유지",
     "removeAssignee": "담당자 제거",
+    "removeArea": "영역 제거",
     "collapseInfo": "정보 패널 접기",
     "showInfo": "받은 편지함 정보 보기",
     "hideInfo": "정보 숨기기",
@@ -1319,6 +1418,12 @@
     "tagsUpdated": "태그가 성공적으로 업데이트되었습니다",
     "tagsUpdateError": "태그 업데이트에 실패했습니다",
     "recurrenceUpdated": "반복이 성공적으로 업데이트되었습니다",
+    "recurringHistory": "기록",
+    "recurringHistoryFailed": "기록을 불러올 수 없습니다.",
+    "recurringHistoryMore": "더 보기",
+    "recurringHistorySummary": "완료 {{completed}}회, 건너뜀 {{skipped}}회",
+    "occurrenceCompletedOn": "{{date}}에 완료",
+    "occurrenceSkipped": "이번 회차 건너뜀",
     "recurrenceUpdateError": "반복 업데이트에 실패했습니다",
     "dueDateUpdated": "기한이 성공적으로 업데이트되었습니다",
     "dueDateUpdateError": "기한 업데이트에 실패했습니다",
@@ -1385,6 +1490,7 @@
     "schedule": "일정",
     "attachments": "첨부파일",
     "attachmentsComingSoon": "첨부파일 기능이 곧 제공됩니다",
+    "comments": "댓글",
     "activity": "활동",
     "lastUpdatedAt": "마지막 업데이트 시각",
     "statusUpdated": "상태가 성공적으로 업데이트되었습니다",
@@ -1397,6 +1503,8 @@
     "estimateClearHint": "다시 클릭하면 지워집니다",
     "estimateError": "예상 시간을 업데이트할 수 없습니다",
     "noGoal": "목표에 할당",
+    "skipOccurrence": "이번 회차 건너뛰기",
+    "skipOccurrenceError": "이번 회차를 건너뛰지 못했습니다",
     "startDate": "시작",
     "noStartDate": "시작일 없음",
     "startDateUpdated": "시작일이 업데이트되었습니다",
@@ -1404,6 +1512,14 @@
     "startAfterDueError": "시작일은 마감일 이후일 수 없습니다"
   },
   "projects": {
+    "table": {
+      "name": "이름",
+      "status": "상태",
+      "summary": "요약",
+      "members": "멤버",
+      "due": "마감",
+      "progress": "진행률"
+    },
     "loading": "프로젝트 로딩 중...",
     "error": "프로젝트 로딩 오류",
     "searchPlaceholder": "프로젝트 검색...",
@@ -1420,12 +1536,20 @@
       "all": "모두",
       "allAreas": "모든 영역",
       "notCompleted": "완료되지 않음",
+      "shared": "공유됨",
       "someday": "언젠가",
       "somedayTooltip": "\"언젠가\" 태그가 붙은 프로젝트는 기본적으로 숨겨져 있습니다. 클릭하여 표시하세요.",
       "systemTagCannotBeDeleted": "시스템 태그는 삭제할 수 없습니다",
       "systemTagCannotBeRenamed": "시스템 태그는 이름을 변경할 수 없습니다",
       "somedayHide": "숨기기",
       "somedayShow": "표시"
+    },
+    "listSettings": {
+      "title": "프로젝트 설정",
+      "showSomeday": "언젠가 프로젝트 표시",
+      "showSomedayHint": "#someday 태그가 붙은 프로젝트입니다.",
+      "showCompleted": "완료된 프로젝트 표시",
+      "saveError": "프로젝트 설정을 저장하지 못했습니다"
     },
     "selectState": "상태 선택",
     "state": "프로젝트 상태",
@@ -1470,6 +1594,7 @@
     "goalTitle": "목표",
     "addProject": "프로젝트 추가",
     "noResults": "프로젝트가 없습니다",
+    "reorderError": "프로젝트 순서를 저장하지 못했습니다",
     "new": "새 프로젝트",
     "noProjectsYet": "아직 프로젝트가 없습니다.",
     "blankSlateHint": "프로젝트는 여행 계획이나 웹사이트 출시처럼 하나의 결과로 이어지는 작업과 노트를 묶어 둡니다. 업무나 집 같은 영역으로 묶어 깔끔하게 관리하세요.",
@@ -1542,6 +1667,11 @@
     "moveBackToUnlinked": "연결되지 않은 상태로 되돌리기",
     "horizonSeason": "계절",
     "horizonYear": "연도",
+    "presetsLabel": "많이 쓰는 영역으로 시작하기",
+    "presetHome": "집",
+    "presetWork": "업무",
+    "presetHealth": "건강",
+    "presetFamily": "가족",
     "new": "새 영역",
     "noAreasYet": "아직 영역이 없습니다.",
     "blankSlateHint": "영역은 업무, 건강, 집처럼 꾸준히 돌보는 삶의 부분입니다. 프로젝트와 목표를 영역에 넣으면 각 부분을 한곳에서 볼 수 있습니다.",
@@ -1581,6 +1711,7 @@
     "deleteNote": "노트 삭제",
     "deleteNoteConfirm": "노트 \"{{title}}\"을(를) 삭제하시겠습니까?",
     "untitled": "제목 없는 노트",
+    "openInNotes": "노트에서 열기",
     "publicShare": {
       "sharedTitle": "링크가 있는 모든 사람과 공유됨",
       "open": "노트 공유",
@@ -1623,6 +1754,10 @@
       "columns": "열",
       "showMore": "더 보기",
       "resizeColumn": "{{column}} 열의 너비를 조절합니다. Alt와 화살표 키로 열을 옮깁니다."
+    },
+    "sidebar": {
+      "recent": "최근",
+      "tags": "태그"
     }
   },
   "tags": {
@@ -1758,7 +1893,12 @@
     "medium": "보통",
     "low": "낮음",
     "time": "시간",
-    "allDay": "종일"
+    "allDay": "종일",
+    "manageCalendars": "캘린더",
+    "manageDescription": "읽기 전용 캘린더를 연결하고 여기에 표시할 캘린더를 선택하세요. tududi는 캘린더를 변경하지 않습니다.",
+    "hideCalendar": "{{name}} 숨기기",
+    "showCalendar": "{{name}} 표시",
+    "feedError": "불러올 수 없음: {{names}}"
   },
   "pages": {
     "notFound": {
@@ -1827,7 +1967,7 @@
       "noteNotFound": "노트를 찾을 수 없습니다.",
       "noteDeleted": "노트가 성공적으로 삭제되었습니다.",
       "profileNotFound": "프로필을 찾을 수 없습니다.",
-      "passwordTooShort": "비밀번호는 최소 6자 이상이어야 합니다.",
+      "passwordTooShort": "비밀번호는 {{count}}자 이상이어야 합니다.",
       "currentPasswordIncorrect": "현재 비밀번호가 올바르지 않습니다.",
       "failedToUpdateProfile": "프로필 업데이트에 실패했습니다.",
       "passwordChangeRequired": "현재 비밀번호와 새 비밀번호가 필요합니다.",
@@ -1894,6 +2034,9 @@
     "remove": "제거",
     "email": "이메일",
     "created": "생성됨",
+    "verified": "인증됨",
+    "verifiedYes": "인증됨",
+    "verifiedNo": "인증 안 됨",
     "role": "역할",
     "loadingUsers": "사용자 로딩 중...",
     "noUsers": "사용자가 없습니다",
@@ -1942,13 +2085,39 @@
       "reason": "사유 (선택)",
       "overrideSaved": "예외가 저장되었습니다",
       "overrideCleared": "예외가 제거되었습니다",
-      "synced": "결제 제공업체에서 동기화되었습니다"
+      "synced": "결제 제공업체에서 동기화되었습니다",
+      "onTrial": "체험 중",
+      "trialsOnly": "체험만",
+      "trial": "체험",
+      "trialDaysLeft_other": "{{count}}일 남음",
+      "trialEnded": "체험 종료",
+      "readOnlyUntil": "읽기 전용, {{date}}에 삭제",
+      "allAccounts": "모든 계정",
+      "subscriptions": {
+        "title": "유료 고객",
+        "summary": "{{count}}명 결제 중",
+        "perMonth": "월 {{amount}}",
+        "perYear": "연 {{amount}}",
+        "showEnded": "해지된 구독 보기 ({{count}})",
+        "refresh": "새로 고침",
+        "customer": "고객",
+        "billing": "결제 주기",
+        "price": "가격",
+        "since": "시작일",
+        "nextBill": "다음 결제",
+        "monthly": "월간",
+        "yearly": "연간",
+        "endsOn": "{{date}}에 종료",
+        "empty": "아직 유료 고객이 없습니다"
+      }
     },
     "dashboard": {
       "title": "관리자",
       "subtitle": "tududi {{version}} · {{env}}",
       "users": "사용자",
       "usersHint": "{{verified}} 확인됨 · {{admins}} 관리자 · {{new}} 오늘",
+      "emptyAccounts": "만든 항목 없음",
+      "emptyAccountsHint": "사용자의 {{pct}}가 아무것도 만들지 않았습니다",
       "paying": "결제 중",
       "selfHosted": "자가 호스팅",
       "waitlist": "대기 목록",
@@ -1962,7 +2131,10 @@
       "email": "이메일",
       "source": "출처",
       "joined": "가입됨",
-      "waitlistAll": "모두 보기"
+      "waitlistAll": "모두 보기",
+      "tasks": "작업",
+      "payingShare": "사용자의 {{pct}}",
+      "gated": "구독 필수"
     },
     "waitlist": {
       "title": "대기 목록",
@@ -2085,6 +2257,23 @@
     "turnContactIntoAccount": "연락처 중 하나를 이 계정으로 전환 (선택 사항)",
     "noContact": "(없음)",
     "turnContactNote": "연락처는 기록을 유지하므로 할당된 작업은 그대로 할당됩니다. 그 연락처에 대한 비공개 메모는 옮겨지지 않습니다.",
+    "feedback": {
+      "title": "피드백",
+      "open": "열림 ({{count}})",
+      "resolved": "해결됨",
+      "all": "전체",
+      "emptyOpen": "열린 항목이 없습니다. 좋습니다.",
+      "empty": "아직 피드백이 없습니다.",
+      "markResolved": "해결됨으로 표시",
+      "reopen": "다시 열기",
+      "updateFailed": "업데이트하지 못했습니다",
+      "deleted": "피드백을 삭제했습니다",
+      "deleteFailed": "삭제하지 못했습니다",
+      "deleteTitle": "피드백 삭제",
+      "confirmDelete": "이 피드백을 삭제할까요? 이 작업은 취소할 수 없습니다.",
+      "statusOpen": "열림",
+      "statusResolved": "해결됨"
+    },
     "blog": {
       "title": "블로그",
       "description": "노트 하나를 첫 페이지로 고르세요. 그 노트가 [[제목]]으로 연결한 공개 노트가 글이 됩니다. 표시되려면 첫 페이지와 각 글을 공개로 공유하세요.",
@@ -2097,6 +2286,163 @@
       "open": "블로그 열기",
       "preview": "앱에서 미리보기"
     },
+    "userStatus": {
+      "title": "사용자",
+      "user": "사용자",
+      "signedUp": "가입일",
+      "verified": "인증",
+      "status": "상태",
+      "daysLeft": "남은 체험 기간",
+      "paid": "결제",
+      "trial": "체험",
+      "subscribed": "구독 중",
+      "pastDue": "연체",
+      "comped": "무료 제공",
+      "admin": "관리자",
+      "member": "멤버",
+      "trialEnded": "체험 종료",
+      "free": "요금제 없음",
+      "addedBy": "{{email}}이(가) 추가",
+      "signedUpWith": "{{provider}}(으)로 가입",
+      "signedUpWithEmail": "이메일로 가입",
+      "deletedOn": "{{date}}에 삭제됨",
+      "paidByOwner": "예, 소유자가 결제",
+      "paidYes": "예",
+      "paidBefore": "현재 아님, 이전에 결제",
+      "paidNo": "아니요",
+      "items": "항목",
+      "itemsCreated_other": "항목 {{count}}개",
+      "lastCreated": "최근 {{date}}",
+      "nothingCreated": "아직 없음",
+      "emails": "이메일",
+      "emailsSent_other": "{{count}}통 발송",
+      "emailsNone": "발송 없음",
+      "kinds": {
+        "tasks": "작업",
+        "habits": "습관",
+        "projects": "프로젝트",
+        "notes": "메모",
+        "areas": "영역",
+        "goals": "목표",
+        "tags": "태그",
+        "people": "사람",
+        "views": "보기",
+        "inbox": "받은 편지함"
+      }
+    },
+    "userEmails": {
+      "title": "이메일",
+      "language": "언어: {{language}}",
+      "to": "받는 사람",
+      "subject": "제목",
+      "confirmTitle": "\"{{name}}\"을(를) 보낼까요?",
+      "sendNow": "이메일 보내기",
+      "sending": "보내는 중...",
+      "send": "보내기",
+      "sendAgain": "다시 보내기",
+      "sentOn": "{{date}}에 보냄",
+      "sentBeforeLog": "보냄 (기록 시작 전)",
+      "sentOnBeforeLog": "{{date}}에 보냄 (기록 시작 전)",
+      "failed": "실패",
+      "sent": "보냄",
+      "notSent": "보내지 않음",
+      "history": "기록",
+      "noHistory": "아직 기록이 없습니다.",
+      "sentBy": "{{email}}이(가) 보냄",
+      "automatic": "자동",
+      "sentNotice": "{{name}} 이메일을 {{to}}(으)로 보냈습니다.",
+      "failedNotice": "보내지 못함: {{error}}",
+      "linkNote": "링크는 보낼 때 만들어지므로 실제 이메일에는 이 자리에 작동하는 링크가 들어갑니다.",
+      "names": {
+        "verification": "이메일 인증",
+        "verificationReminder": "인증 알림",
+        "memberInvite": "멤버 초대",
+        "passwordReset": "비밀번호 재설정",
+        "trialReminder": "체험 기간 종료 임박",
+        "emptyAccount": "아직 빈 계정",
+        "comeBack": "한동안 사용하지 않은 사용자 복귀 안내",
+        "deletionWarning": "계정 삭제 예정"
+      }
+    },
+    "userFilter": {
+      "filter": "필터",
+      "clear": "필터 지우기",
+      "showing": "{{total}}명 중 {{shown}}명",
+      "empty": "이 필터와 일치하는 사용자가 없습니다.",
+      "source": "가입 경로",
+      "signedUp": "직접 가입",
+      "member": "멤버로 추가됨",
+      "invited": "초대 대기 중",
+      "verification": "이메일",
+      "verified": "인증됨",
+      "unverified": "인증 안 됨",
+      "activity": "활동",
+      "created": "항목을 만듦",
+      "nothingCreated": "아직 만든 항목 없음",
+      "plan": "요금제",
+      "trial": "체험 중",
+      "trialEnded": "체험 종료",
+      "paid": "결제 중",
+      "paidBefore": "이전에 결제",
+      "neverPaid": "결제한 적 없음"
+    },
+    "trends": {
+      "title": "최근 7일",
+      "signups": "가입",
+      "vsLastWeek": "지난주 대비 {{diff}}",
+      "chartLabel": "일별 가입 수",
+      "barTitle": "{{date}}: 가입 {{n}}명 (일주일 전 {{prev}}명)",
+      "active": "활성 사용자",
+      "activeHint": "이번 주에 항목을 만듦",
+      "waitlist": "대기 목록 등록",
+      "trialsStarted": "체험 시작",
+      "trialsEnding": "7일 안에 끝나는 체험",
+      "churn": "해지 · 결제 실패",
+      "firstPlan": "첫 하루 계획",
+      "firstPlanHint": "신규 사용자 {{total}}명 중 {{n}}명이 작업을 3개 이상 계획함",
+      "threeDays": "계획을 이어 감",
+      "threeDaysHint": "지난주 가입자 {{total}}명 중 {{n}}명이 3일 동안 계획함",
+      "tasksCreated": "만든 작업",
+      "tasksCompleted": "완료한 작업",
+      "verified": "이메일 인증",
+      "newUsers": "신규 사용자",
+      "usage": "사용량",
+      "createdSomething": "항목을 만듦",
+      "ofNewUsers": "신규 사용자 {{total}}명 중 {{n}}명",
+      "trialsAndChurn": "체험 및 이탈"
+    },
+    "visits": {
+      "title": "방문, 최근 7일",
+      "visitors": "방문자",
+      "chartLabel": "일별 방문자 수",
+      "barTitle": "{{date}}: 방문자 {{n}}명 (일주일 전 {{prev}}명)",
+      "views": "페이지 조회수",
+      "blog": "블로그 독자",
+      "appOpens": "앱 실행 횟수",
+      "appUsers": "앱 사용자",
+      "appUsersHint": "오늘 {{day}}명 · 30일간 {{month}}명",
+      "topPages": "인기 페이지",
+      "noPages": "아직 페이지 조회가 없습니다",
+      "topReferrers": "주요 유입 경로",
+      "noReferrers": "아직 유입 경로가 없습니다"
+    },
+    "funnel": {
+      "title": "체험 퍼널, 최근 {{days}}일",
+      "titleNoTrial": "가입 퍼널, 최근 {{days}}일",
+      "overall": "전체 전환율: {{pct}}",
+      "vsBefore": "직전 {{days}}일 대비 {{diff}}%p",
+      "visitors": "사이트 방문자",
+      "visitorsHint": "마케팅 사이트와 블로그, 일 단위 집계",
+      "trialSignups": "체험 가입",
+      "signups": "가입",
+      "signupsHint": "직접 계정을 만든 사용자, 멤버는 제외",
+      "activated": "활성화",
+      "activatedHint": "작업 {{n}}개 이상 또는 플래너 사용",
+      "paid": "결제",
+      "paidHint": "활성화했고 구독한 적이 있음",
+      "maturity": "최근 가입자는 아직 체험 중일 수 있으므로 결제 단계는 다른 단계보다 늦게 반영됩니다.",
+      "paidWithoutActivating": "활성화 없이 결제한 사용자가 {{n}}명 더 있습니다."
+    },
     "mfaOn": "2단계 인증 켜짐",
     "mfaReset": "2단계 인증 재설정",
     "mfaResetConfirm": "{{email}}의 2단계 인증을 끌까요? 본인이 확실할 때만 진행하세요. 모든 기기에서 로그아웃되고 이에 대한 이메일을 받게 됩니다.",
@@ -2107,6 +2453,12 @@
   "shares": {
     "shareProject": "프로젝트 공유",
     "targetUser": "이메일로 초대",
+    "shareWith": "공유 대상",
+    "selectPerson": "사람 선택",
+    "selectPersonError": "사람을 선택하세요",
+    "alreadyHasAccess": "이미 접근 권한이 있음",
+    "someoneElseByEmail": "다른 사람(이메일로)",
+    "you": "나",
     "selectUserPlaceholder": "사용자를 선택하세요...",
     "emailPlaceholder": "name@example.com",
     "inviteHint": "상대방은 초대를 받고 수락한 뒤 프로젝트를 볼 수 있습니다.",
@@ -2317,7 +2669,8 @@
       "dueProjects": "기한이 있는 프로젝트",
       "overdueProjects": "연체된 프로젝트",
       "taskAssigned": "작업 할당됨",
-      "habitReminders": "습관 알림"
+      "habitReminders": "습관 알림",
+      "comments": "댓글 및 멘션"
     },
     "descriptions": {
       "dueTasks": "24시간 이내에 기한이 도래하는 작업",
@@ -2326,7 +2679,8 @@
       "dueProjects": "24시간 이내에 기한이 도래하는 프로젝트",
       "overdueProjects": "기한이 지난 프로젝트",
       "taskAssigned": "다른 사람이 당신에게 작업을 할당했습니다",
-      "habitReminders": "습관에 설정한 알림 시간에, 아직 완료되지 않았을 때"
+      "habitReminders": "습관에 설정한 알림 시간에, 아직 완료되지 않았을 때",
+      "comments": "답글, 내 작업에 달린 댓글, @멘션"
     },
     "telegram": {
       "notConfigured": {
@@ -2335,14 +2689,30 @@
       }
     },
     "test": {
+      "rowLabel": "테스트 알림 보내기",
+      "button": "테스트",
+      "sendVia": "{{channel}}(으)로 테스트 보내기",
       "title": "테스트 알림",
       "description": "테스트 알림을 보내어 앱 내에서 및 활성화된 채널(텔레그램 등)에서 어떻게 표시되는지 확인하세요.",
       "send": "테스트 보내기",
-      "sending": "전송 중..."
+      "sending": "전송 중...",
+      "sent": "{{channel}}(으)로 테스트를 보냈습니다.",
+      "failed": "테스트를 보낼 수 없습니다."
     },
     "info": {
       "title": "참고:",
       "message": "이메일 및 푸시 알림이 곧 제공됩니다. 현재 앱 내 및 텔레그램 알림이 가능합니다."
+    },
+    "push": {
+      "title": "이 기기의 푸시 알림",
+      "prompt": "tududi가 닫혀 있어도 이 기기에서 알림을 받습니다.",
+      "subscribed": "이 기기에서 푸시 알림을 받고 있습니다. 받을 알림은 아래 푸시 열에서 선택하세요.",
+      "needsInstall": "iPhone이나 iPad에서 알림을 받으려면 먼저 tududi를 홈 화면에 추가하세요. 공유를 누른 다음 홈 화면에 추가를 누르고, 홈 화면에서 여세요.",
+      "unsupported": "이 브라우저는 푸시 알림을 지원하지 않습니다.",
+      "denied": "tududi의 알림이 차단되어 있습니다. 브라우저나 시스템 설정에서 알림을 허용한 뒤 여기로 돌아오세요.",
+      "enable": "켜기",
+      "disable": "끄기",
+      "failed": "문제가 발생했습니다. 다시 시도해 주세요."
     },
     "webhooks": {
       "events": {
@@ -2549,7 +2919,11 @@
     "perDay": "하루에",
     "weekdays": "평일",
     "weekends": "주말",
-    "quitTarget": "피하기"
+    "quitTarget": "피하기",
+    "presetsLabel": "또는 이렇게 시작하기",
+    "presetWalk": "아침 산책",
+    "presetRead": "20분 독서",
+    "presetReview": "주간 검토"
   },
   "aiAssistant": {
     "title": "AI 어시스턴트",
@@ -2583,6 +2957,7 @@
     "pastBriefWarning": "이 브리프는 {{date}}의 것이며 오늘의 작업을 반영하지 않을 수 있습니다. 새 브리프를 위해 다시 생성 클릭하세요."
   },
   "reports": {
+    "overview": "개요",
     "weeklyReview": "주간 검토",
     "inboxItems": "받은 편지함 항목",
     "stalledProjects": "중단된 프로젝트",
@@ -2719,8 +3094,12 @@
     "readOnlyUntil": "데이터는 {{date}}까지 읽기 전용이며, 그 후 계정이 삭제됩니다. tududi Cloud를 계속 사용하려면 구독하세요.",
     "trialIncludes": "체험 기간은 {{date}}에 끝납니다. AI 어시스턴트, 공개 노트, 멤버 추가는 구독하면 사용할 수 있습니다.",
     "backToApp": "tududi로 돌아가기",
+    "trialBanner_other": "무료 체험 중입니다. {{count}}일 남았습니다",
     "trialBanner": "무료 체험 중, 남은 일수: {{count}}",
     "trialLock": {
+      "ai": "AI 어시스턴트는 무료 체험에 포함되지 않습니다. 사용하려면 구독하세요.",
+      "publicNotes": "공개 노트 링크는 무료 체험에 포함되지 않습니다. 누구와나 노트를 공유하려면 구독하세요.",
+      "members": "멤버 추가는 무료 체험에 포함되지 않습니다. 가족이나 팀원을 추가하려면 구독하세요.",
       "webhooks": "Webhook은 무료 체험에 포함되지 않습니다. 자체 서비스로 이벤트를 보내려면 구독하세요."
     },
     "lockedWebhooks": "Webhook은 유료 플랜에 포함되어 있습니다.",
@@ -2733,6 +3112,12 @@
     "opening": "데모를 여는 중...",
     "unavailableTitle": "데모를 사용할 수 없습니다",
     "unavailableBody": "재구성이 진행 중일 수 있습니다. 잠시 후 다시 시도하세요."
+  },
+  "groupPage": {
+    "title": "그룹",
+    "subtitle": "각 멤버가 지금 맡은 일",
+    "empty": "아직 이 그룹에 할당된 항목이 없습니다. 멤버에게 작업을 할당하면 여기에 표시됩니다.",
+    "yourGroups": "내 그룹"
   },
   "everyone": {
     "title": "모두",
@@ -2747,6 +3132,8 @@
     "noDate": "날짜 없음",
     "nothing": "현재 아무것도 없음",
     "empty": "현재 공유된 내용이 없습니다. 영역, 프로젝트 또는 목표를 공유하거나 누군가에게 작업을 할당하여 여기에 표시하세요.",
+    "dropHere": "놓아서 할당",
+    "reassignFailed": "이 작업을 할당할 수 없습니다.",
     "sortableColumn": "정렬 가능한 열",
     "reorderFailed": "열 순서를 저장할 수 없습니다."
   },
@@ -2838,6 +3225,8 @@
     "invalidHint": "이미 사용되었거나 만료되었을 수 있습니다. 보낸 사람에게 새 링크를 요청하세요."
   },
   "dailyPlan": {
+    "addTask": "작업 추가",
+    "taggedToday": "#today 태그",
     "inProgress": "진행 중",
     "overdue": "기한 지남",
     "dueToday": "오늘 마감",
@@ -2934,8 +3323,12 @@
       "skippedCount": "제외됨 ({{count}})"
     },
     "lateWarning": "시간이 지났는데 아직 끝나지 않았습니다",
+    "doneForToday": "오늘 완료",
+    "nextOccurrence": "다음: {{date}}",
+    "movedOffPlan": "'{{name}}'은(는) 더 이상 오늘 마감이 아니어서 오늘 계획에서 빠졌습니다.",
     "tips": {
       "title": "계획 팁",
+      "missed_other": "계획한 블록 {{count}}개의 시간이 이미 지났습니다",
       "missed": "계획한 블록 {{count}}개가 이미 지났습니다",
       "moveMissed": "다음 빈 시간으로 옮기기",
       "overbooked": "{{planned}} 계획, 여유는 {{free}}: {{over}} 초과",
@@ -2945,6 +3338,9 @@
       "next": "다음 팁"
     },
     "more": "더 보기",
+    "refreshCalendar": "캘린더 새로 고침",
+    "refreshCalendarError": "캘린더를 새로 고칠 수 없습니다.",
+    "refreshingCalendar": "캘린더를 새로 고치는 중…",
     "switchToList": "목록으로 전환",
     "switchToTimeline": "타임라인으로 전환",
     "leaveWithoutStarting": "오늘로 돌아가기",
@@ -2953,6 +3349,7 @@
     "browse": "둘러보기",
     "showMore": "{{count}}개 더 보기",
     "countOf": {
+      "tagged_today": "#today 태그 {{count}}",
       "overdue": "기한 지남 {{count}}",
       "due_today": "오늘 마감 {{count}}",
       "in_progress": "진행 중 {{count}}",
@@ -2961,6 +3358,26 @@
     "durationMinutes": "{{minutes}}분",
     "durationHours": "{{hours}}시간",
     "durationHoursMinutes": "{{hours}}시간 {{minutes}}분"
+  },
+  "relations": {
+    "title": "관계",
+    "add": "관계 추가",
+    "remove": "관계 제거",
+    "searchPlaceholder": "작업 검색...",
+    "addFailed": "관계를 추가하지 못했습니다.",
+    "removeFailed": "관계를 제거하지 못했습니다.",
+    "blocked": "차단됨",
+    "blockedTooltip": "열린 작업 {{count}}개에 의해 차단됨",
+    "completeBlockedTitle": "차단된 작업입니다",
+    "completeBlockedMessage": "이 작업은 열린 작업 {{count}}개에 의해 차단되어 있습니다. 그래도 완료할까요?",
+    "completeAnyway": "그래도 완료",
+    "types": {
+      "blocks": "차단함",
+      "blocked_by": "차단됨",
+      "related_to": "관련됨",
+      "duplicates": "중복함",
+      "duplicated_by": "중복됨"
+    }
   },
   "capture": {
     "add": "추가",
@@ -3014,7 +3431,9 @@
     "attachHint": "파일을 첨부합니다. 여기에 붙여 넣거나 끌어다 놓을 수도 있습니다.",
     "attach": "파일 첨부",
     "addN": "{{total}}개 추가",
+    "addTitle": "받은 편지함, 작업, 노트 또는 프로젝트에 추가",
     "undo": "실행 취소",
+    "close": "닫기",
     "lineBreak": "줄 바꿈",
     "placeholder": "제목 입력",
     "settings": {
@@ -3027,6 +3446,17 @@
       "save": "저장",
       "title": "항목 추가"
     }
+  },
+  "attachments": {
+    "limitReached": "첨부 파일은 최대 20개까지 추가할 수 있습니다",
+    "addTitle": "제목 추가",
+    "title": "제목",
+    "download": "다운로드",
+    "noPreview": "이 파일 형식은 미리 볼 수 없습니다.",
+    "previous": "이전 파일",
+    "next": "다음 파일",
+    "renameError": "제목을 저장할 수 없습니다",
+    "confirmDelete": "파일을 삭제할까요?"
   },
   "area": {
     "loadError": "영역을 불러오지 못했습니다"
@@ -3129,8 +3559,28 @@
     "confirmDelete": "템플릿 삭제",
     "confirmDeleteMessage": "\"{{name}}\"을(를) 삭제할까요? 이 템플릿으로 만든 프로젝트는 영향을 받지 않습니다."
   },
+  "feedback": {
+    "title": "피드백 보내기",
+    "subtitle": "버그를 발견했거나 아이디어가 있으신가요? 알려 주세요.",
+    "placeholder": "무슨 일이 있었나요? 또는 무엇이 있으면 tududi가 더 좋아질까요?",
+    "contextNote": "현재 보고 있는 페이지와 앱 버전이 메시지와 함께 전송됩니다.",
+    "send": "보내기",
+    "sending": "보내는 중...",
+    "sent": "감사합니다! 피드백을 보냈습니다.",
+    "failed": "피드백을 보낼 수 없습니다"
+  },
   "publicNote": {
-    "linkedNoteNotShared": "이 노트는 공개적으로 공유되지 않았습니다."
+    "linkedNoteNotShared": "이 노트는 공개적으로 공유되지 않았습니다.",
+    "toggleTheme": "다크 모드 전환",
+    "openApp": "tududi 열기",
+    "updated": "마지막 업데이트 {{date}}",
+    "unavailableTitle": "이 노트를 볼 수 없습니다",
+    "unavailableBody": "링크가 잘못되었거나 소유자가 이 노트의 공유를 중단했을 수 있습니다. 소유자에게 새 링크를 요청하세요.",
+    "failedTitle": "이 노트를 불러올 수 없습니다",
+    "failedBody": "서버에 문제가 발생했습니다. 잠시 후 다시 시도하세요.",
+    "ctaTitle": "내 노트를 공유하고 싶으신가요?",
+    "ctaBody": "노트를 쓰고, 작업 및 프로젝트와 함께 정리하고, 원하는 노트를 링크로 공유하세요.",
+    "ctaButton": "지금 가입하기"
   },
   "blog": {
     "nav": "블로그",
@@ -3171,6 +3621,15 @@
     "locked": "포커스로 설정되었습니다. 상단 바의 칩에서 해제하세요.",
     "emptyHint": "{{label}}만 표시 중",
     "saveError": "포커스를 저장할 수 없습니다."
+  },
+  "onboarding": {
+    "starter": {
+      "kicker": "tududi에 오신 것을 환영합니다",
+      "welcomeTitle": "1분 만에 tududi로 할 수 있는 일을 살펴보세요",
+      "videoTitle": "1분 tududi 둘러보기",
+      "letsStart": "다 봤어요, 시작할게요",
+      "settingUp": "설정하는 중..."
+    }
   },
   "datePicker": {
     "shortcuts": {
@@ -3482,5 +3941,15 @@
     "legendGoal": "목표 날짜",
     "legendArea": "영역 요약",
     "legendProject": "프로젝트 요약"
+  },
+  "oauthConsent": {
+    "title": "{{app}}에서 내 tududi를 사용하려고 합니다",
+    "returnsTo": "{{host}}(으)로 다시 이동합니다",
+    "access": "이 앱은 MCP를 통해 나를 대신하여 작업, 프로젝트, 메모, 영역, 습관, 받은 편지함을 읽고 변경할 수 있습니다.",
+    "revoke": "언제든지 프로필의 MCP에서 연결을 해제할 수 있습니다.",
+    "allow": "허용",
+    "deny": "취소",
+    "unknownApp": "앱",
+    "expired": "이 링크는 만료되었거나 이미 사용되었습니다. 연결하려는 앱에서 다시 시작하세요."
   }
 }
