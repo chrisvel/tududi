@@ -1,4 +1,4 @@
-const { Task, Project, Tag } = require('../../models');
+const { Task, Project, Tag, sequelize } = require('../../models');
 const { createTestUser } = require('../helpers/testUtils');
 const {
     getTaskMetrics,
@@ -298,5 +298,42 @@ describe('Task Metrics Someday Exclusion', () => {
 
         expect(inProgressNames).not.toContain('Someday In Progress');
         expect(inProgressNames).toContain('Regular In Progress');
+    });
+});
+
+describe('Task Metrics Open Task Counts', () => {
+    let user;
+
+    const createTaskPerStatus = async () => {
+        for (const [name, status] of Object.entries(Task.STATUS)) {
+            await Task.create({ name, status, user_id: user.id });
+        }
+    };
+
+    beforeEach(async () => {
+        user = await createTestUser({ email: 'open-counts@example.com' });
+    });
+
+    it('excludes done, archived and cancelled tasks from total_open_tasks', async () => {
+        await createTaskPerStatus();
+
+        const metrics = await getTaskMetrics(user.id, 'UTC');
+
+        // not_started, in_progress, waiting and planned
+        expect(metrics.total_open_tasks).toBe(4);
+    });
+
+    it('excludes done, archived and cancelled tasks from tasks_pending_over_month', async () => {
+        await createTaskPerStatus();
+        await sequelize.query(
+            'UPDATE tasks SET created_at = :createdAt WHERE user_id = :userId',
+            {
+                replacements: { createdAt: dayFromNow(-31), userId: user.id },
+            }
+        );
+
+        const metrics = await getTaskMetrics(user.id, 'UTC');
+
+        expect(metrics.tasks_pending_over_month).toBe(4);
     });
 });
