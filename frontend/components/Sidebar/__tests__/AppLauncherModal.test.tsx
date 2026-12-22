@@ -6,9 +6,15 @@ import { useStore } from '../../../store/useStore';
 
 let aiAllowed = true;
 
-jest.mock('../../../hooks/useTrialStatus', () => ({
-    useAiAllowed: () => aiAllowed,
-}));
+jest.mock('../../../hooks/useTrialStatus', () => {
+    const ReactActual = jest.requireActual('react');
+    return {
+        useAiAllowed: () => {
+            ReactActual.useState(null);
+            return aiAllowed;
+        },
+    };
+});
 
 jest.mock('react-i18next', () => ({
     useTranslation: () => ({

@@ -19,9 +19,11 @@ const SidebarInsights: React.FC<SidebarInsightsProps> = ({ handleNavClick, locat
     const { t } = useTranslation();
     // Daily Brief is an AI page, so only offer it when AI is on for the
     // user, the same check Today uses.
-    const aiEnabled =
-        useStore((state) => state.userSettingsStore.aiAssistantEnabled) &&
-        useAiAllowed();
+    const aiAssistantEnabled = useStore(
+        (state) => state.userSettingsStore.aiAssistantEnabled
+    );
+    const aiAllowed = useAiAllowed();
+    const aiEnabled = aiAssistantEnabled && aiAllowed;
     const [isCollapsed, setIsCollapsed] = useState(() => {
         return localStorage.getItem('insightsSidebarCollapsed') !== 'false';
     });
