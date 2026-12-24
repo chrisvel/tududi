@@ -191,7 +191,7 @@ async function parseVTODOToTask(vtodoString, userTimezone) {
 
         const rrule = vtodo.getFirstPropertyValue('rrule');
         if (rrule) {
-            const recurrenceData = parseRRULE(rrule.toString());
+            const recurrenceData = parseRRULE(rrule.toString(), userTimezone);
             if (recurrenceData) {
                 Object.assign(task, recurrenceData);
             }

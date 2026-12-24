@@ -104,7 +104,7 @@ Recurring tasks appear as **virtual occurrences** - previews of future instances
 2. **Occurrences are generated automatically**
    - Based on the recurring pattern (daily, weekly, monthly, etc.)
    - Respects the recurrence interval (every 2 days, every 3 weeks, etc.)
-   - Stops at the recurrence end date (if set)
+   - Stops after the recurrence end date (if set); an occurrence on the end date itself is shown
 
 3. **Each occurrence can be acted on independently**
    - Click to view details

@@ -155,7 +155,7 @@ function buildVTODO(task, options = {}) {
     }
 
     if (task.recurrence_type && task.recurrence_type !== 'none') {
-        const rrule = generateRRULE(task);
+        const rrule = generateRRULE(task, { userTimezone });
         if (rrule) {
             try {
                 const recur = ICAL.Recur.fromString(rrule);

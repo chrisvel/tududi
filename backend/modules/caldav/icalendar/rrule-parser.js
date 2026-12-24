@@ -1,6 +1,34 @@
 const { WEEKDAY_REVERSE_MAP } = require('./field-mappings');
+const {
+    getSafeTimezone,
+    utcToUserDateString,
+} = require('../../../utils/timezone-utils');
 
-function parseRRULE(rruleString) {
+// Tududi keeps the end of a recurrence as a day, stored as midnight UTC. A UTC
+// UNTIL names an instant, so its day is read in the user's timezone. Midnight
+// UTC is the exception: Tududi used to send the end day that way, and a client
+// that still holds such a copy must not move the end date when it syncs back.
+function parseUntil(until, userTimezone) {
+    const match = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z)?)?$/.exec(
+        until
+    );
+    if (!match) {
+        console.error('Error parsing UNTIL:', until);
+        return null;
+    }
+
+    const [, year, month, day, hour, minute, second, utc] = match;
+    let endDay = `${year}-${month}-${day}`;
+    if (utc && `${hour}${minute}${second}` !== '000000') {
+        endDay = utcToUserDateString(
+            new Date(`${endDay}T${hour}:${minute}:${second}Z`),
+            getSafeTimezone(userTimezone)
+        );
+    }
+    return new Date(`${endDay}T00:00:00.000Z`);
+}
+
+function parseRRULE(rruleString, userTimezone = 'UTC') {
     if (!rruleString) {
         return null;
     }
@@ -38,17 +66,10 @@ function parseRRULE(rruleString) {
         }
 
         if (rruleData.UNTIL) {
-            try {
-                const until = rruleData.UNTIL;
-                result.recurrence_end_date = new Date(
-                    until.replace(
-                        /(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z?/,
-                        '$1-$2-$3T$4:$5:$6Z'
-                    )
-                );
-            } catch (error) {
-                console.error('Error parsing UNTIL:', error);
-            }
+            result.recurrence_end_date = parseUntil(
+                rruleData.UNTIL,
+                userTimezone
+            );
         }
 
         switch (rruleData.FREQ) {
