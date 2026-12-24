@@ -51,7 +51,9 @@ This document explains how recurring tasks work in tududi from a user behavior p
    - **Last day**: Every N months on the last day of the month
 
 9. **Recurring tasks can have an end date:**
+   - The end date is included: if the pattern falls on that day, that is the last occurrence
    - After that date, the task stops recurring
+   - The end date is a calendar day in the user's timezone, so it works the same everywhere
    - Without an end date, they repeat forever
 
 ---

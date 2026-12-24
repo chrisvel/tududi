@@ -2,6 +2,7 @@ const { Project, Task, Area, Goal, Person } = require('../../../models');
 const permissionsService = require('../../../services/permissionsService');
 const { getWorkspaceUserIds } = require('../../../services/workspaceMembers');
 const peopleRepository = require('../../people/repository');
+const { isAfterRecurrenceEnd } = require('../../../utils/timezone-utils');
 
 function isUid(value) {
     const str = value.toString().trim();
@@ -98,18 +99,20 @@ async function validateParentTaskAccess(parentTaskId, userId) {
  *        undefined = not a recurring instance (apply strict validation)
  *        null = recurring instance with no end date (allow any defer_until)
  *        date = recurring instance with end date (validate against end date)
+ * @param {string} timezone - The user's timezone, for the recurrence end day
  * @throws {Error} If defer_until is after the applicable end date
  *
  * Validation rules:
  * - If no defer_until or due_date: validation passes
  * - If recurringParentEndDate is undefined (not provided): regular task, defer_until must be <= due_date
  * - If recurringParentEndDate is null: infinite recurrence, any defer_until is allowed
- * - If recurringParentEndDate is a date: defer_until must be <= end date
+ * - If recurringParentEndDate is a date: defer_until must be on or before that day
  */
 function validateDeferUntilAndDueDate(
     deferUntil,
     dueDate,
-    recurringParentEndDate = undefined
+    recurringParentEndDate = undefined,
+    timezone = 'UTC'
 ) {
     // Both must be present to validate
     if (!deferUntil || !dueDate) {
@@ -134,7 +137,13 @@ function validateDeferUntilAndDueDate(
         // Parent has an end date - validate against it
         const endDate = new Date(recurringParentEndDate);
         if (!isNaN(endDate.getTime())) {
-            if (deferDate > endDate) {
+            if (
+                isAfterRecurrenceEnd(
+                    deferDate,
+                    recurringParentEndDate,
+                    timezone
+                )
+            ) {
                 throw new Error(
                     'Defer until date cannot be after the recurring task end date.'
                 );

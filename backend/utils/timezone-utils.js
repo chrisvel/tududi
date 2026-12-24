@@ -286,7 +286,38 @@ function getSafeTimezone(timezone) {
     return isValidTimezone(timezone) ? timezone : 'UTC';
 }
 
+/**
+ * The calendar day a recurrence ends on, as YYYY-MM-DD. The end date is a day
+ * picked without a time and stored as midnight UTC, so it is read in UTC.
+ * @param {Date|string|null} recurrenceEndDate
+ * @returns {string|null}
+ */
+function recurrenceEndDay(recurrenceEndDate) {
+    if (!recurrenceEndDate) return null;
+    const endDate = moment.utc(new Date(recurrenceEndDate));
+    return endDate.isValid() ? endDate.format('YYYY-MM-DD') : null;
+}
+
+/**
+ * Whether an instant falls after the day a recurrence ends on. The end day
+ * itself is included, whatever the time of day in the user's timezone.
+ * @param {Date|string} instant
+ * @param {Date|string|null} recurrenceEndDate
+ * @param {string} timezone - The user's timezone
+ * @returns {boolean}
+ */
+function isAfterRecurrenceEnd(instant, recurrenceEndDate, timezone = 'UTC') {
+    const endDay = recurrenceEndDay(recurrenceEndDate);
+    if (!endDay) return false;
+    return (
+        utcToUserDateString(new Date(instant), getSafeTimezone(timezone)) >
+        endDay
+    );
+}
+
 module.exports = {
+    recurrenceEndDay,
+    isAfterRecurrenceEnd,
     dateStringToUTC,
     utcToUserDateString,
     getCurrentDateInTimezone,
