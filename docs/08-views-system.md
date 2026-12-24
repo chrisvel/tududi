@@ -38,7 +38,7 @@ This document explains how Views work in tududi from a user behavior perspective
    - Set due date filter (today, tomorrow, next week, next month, or has no Due Date). Has no Due Date finds unscheduled items, and picking it drops a chosen date and is Overdue
    - Set defer filter (Deferred, Not Deferred, etc.)
    - Add tags
-   - Add extras (Recurring, Has Content, Deferred, Has Tags, Assigned to Project, Overdue). Most come in pairs with an opposite (is not Recurring, has no Content, is not Deferred, has no Tags, has no Project); picking one side drops the other . Has no Area has no opposite; combine it with has no Project to find tasks that are not filed anywhere
+   - Add extras (Recurring, Has Content, Deferred, Has Tags, Assigned to Project, Overdue). Most come in pairs with an opposite (is not Recurring, has no Content, is not Deferred, has no Tags, has no Project); picking one side drops the other. Has no Area has no opposite; combine it with has no Project to find tasks that are not filed anywhere
 
 3. **Click "Save as View"**
 4. **Enter a name** for your view
