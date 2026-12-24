@@ -61,3 +61,24 @@ jobs:
 
     - name: Build frontend
       run: npm run build
+
+  frontend-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v5
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v5
+      with:
+        node-version: '22'
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm install
+
+    # Each worker type-checks what it loads and can hold about 4 GB, so two
+    # keep the run well inside the runner's memory.
+    - name: Run frontend tests
+      run: npm run frontend:test -- --maxWorkers=2
