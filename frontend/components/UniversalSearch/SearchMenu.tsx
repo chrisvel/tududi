@@ -87,6 +87,7 @@ const extrasOptions = [
         labelKey: 'search.extrasFilter.isAssignedToProject',
     },
     { value: 'no_project', labelKey: 'search.extrasFilter.hasNoProject' },
+    { value: 'no_area', labelKey: 'search.extrasFilter.hasNoArea' },
 ];
 
 // Sent as an extra, but shown in the Due row next to the date options

@@ -239,6 +239,10 @@ class SearchService {
             extraConditions.push({ project_id: null });
         }
 
+        if (extras.has('no_area')) {
+            extraConditions.push({ area_id: null });
+        }
+
         conditions[Op.and] = extraConditions;
 
         return conditions;

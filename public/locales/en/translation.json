@@ -2780,7 +2780,8 @@
       "hasNoTags": "has no Tags",
       "hasNoDueDate": "has no Due Date",
       "isAssignedToProject": "is Assigned to Project",
-      "hasNoProject": "has no Project"
+      "hasNoProject": "has no Project",
+      "hasNoArea": "has no Area"
     },
     "saveAsSmartView": "Save as Smart View",
     "viewName": "View Name",
