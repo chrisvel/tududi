@@ -3,6 +3,28 @@ import { MemoryRouter } from 'react-router-dom';
 import { fireEvent, render, screen } from '@testing-library/react';
 import MarkdownRenderer from '../MarkdownRenderer';
 
+// Renders each markdown link through the component's own link override.
+jest.mock('react-markdown', () => {
+    return function ReactMarkdown({ children, components }: any) {
+        const A = components.a;
+        return (
+            <div className="markdown-content">
+                {[
+                    ...(children as string).matchAll(
+                        /\[([^\]]+)\]\(([^)]+)\)/g
+                    ),
+                ].map(([, label, href]) => (
+                    <A key={href} href={href}>
+                        {label}
+                    </A>
+                ))}
+            </div>
+        );
+    };
+});
+jest.mock('remark-gfm', () => ({}));
+jest.mock('rehype-highlight', () => ({}));
+
 jest.mock('react-i18next', () => ({
     useTranslation: () => ({
         t: (_key: string, fallback: string) => fallback,
