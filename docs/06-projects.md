@@ -514,6 +514,10 @@ A project kept in a shared area (or linked to a shared goal) is shared with ever
 - Cannot delete project (only owner can)
 - Tasks in the project show up in their Today, Upcoming and plan suggestions only when they own them or the task is assigned to them; the rest stay on the project page (see [Today Page Sections](02-today-page-sections.md))
 
+**For the project owner:**
+- Tasks and notes other people add to the project show up in the owner's lists (All tasks, Notes, search, area lists, exports, CalDAV and MCP), as well as on the project page
+- Today, Upcoming and plan suggestions show only tasks assigned to the owner, or that the owner created and has not assigned to another member
+
 **Notifications:**
 - Project owner sees share count badge
 - Shared users see owner's name
