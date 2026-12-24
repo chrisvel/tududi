@@ -111,7 +111,7 @@ const recurrenceInputSchemaProperties = {
     recurrence_end_date: {
         type: 'string',
         description:
-            'Optional end date for the recurrence (ISO 8601 format); omit for indefinite recurrence',
+            'Optional last day of the recurrence, included (ISO 8601 format); omit for indefinite recurrence',
     },
     completion_based: {
         type: 'boolean',
@@ -909,7 +909,8 @@ function registerTaskTools(server, context, tools) {
                 validateDeferUntilAndDueDate(
                     finalDeferUntil,
                     finalDueDate,
-                    recurringParentEndDate
+                    recurringParentEndDate,
+                    context.user.timezone
                 );
             }
 

@@ -753,7 +753,7 @@ The Task model has special fields for recurring tasks:
 // Recurrence pattern
 recurrence_type: 'daily' | 'weekly' | 'monthly' | 'monthly_weekday' | 'monthly_last_day'
 recurrence_interval: 1, 2, 3, ... (every N days/weeks/months)
-recurrence_end_date: Optional end date for series
+recurrence_end_date: Optional last day of the series, included (stored as midnight UTC)
 
 // Relationships
 parent_task_id: Links subtasks to parent task (self-referential)

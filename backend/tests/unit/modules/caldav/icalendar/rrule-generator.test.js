@@ -143,6 +143,30 @@ describe('RRULE Generator', () => {
             expect(rrule).toContain('UNTIL=');
         });
 
+        it('should send the end day as a date for a date-only task', () => {
+            const task = {
+                recurrence_type: 'daily',
+                due_date: new Date('2030-04-09T03:59:59.999Z'),
+                due_has_time: false,
+                recurrence_end_date: new Date('2030-04-10T00:00:00.000Z'),
+            };
+            expect(
+                generateRRULE(task, { userTimezone: 'America/New_York' })
+            ).toBe('FREQ=DAILY;UNTIL=20300410');
+        });
+
+        it('should send the end of the local day for a timed task', () => {
+            const task = {
+                recurrence_type: 'daily',
+                due_date: new Date('2030-04-08T13:00:00.000Z'),
+                due_has_time: true,
+                recurrence_end_date: new Date('2030-04-10T00:00:00.000Z'),
+            };
+            expect(
+                generateRRULE(task, { userTimezone: 'America/New_York' })
+            ).toBe('FREQ=DAILY;UNTIL=20300411T035959Z');
+        });
+
         it('should handle end date with weekly recurrence', () => {
             const task = {
                 recurrence_type: 'weekly',
