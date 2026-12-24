@@ -5,6 +5,13 @@ Notable changes to tududi. Versions match the git tags and the
 
 ## Unreleased
 
+### Fixed
+
+- Project owners see the tasks and notes other people add to their projects in
+  every list, search, export, CalDAV and MCP, not only on the project page.
+  Today, Upcoming, metrics and plan suggestions still show only your own work
+  (#1968).
+
 ## 1.6.0
 
 ### Changed

@@ -307,25 +307,24 @@ async function ownershipOrPermissionWhere(resourceType, userId, cache = null) {
     if (resourceType === 'task' || resourceType === 'note') {
         const sharedProjectUids = await getSharedUidsForUser('project', userId);
 
-        // Get the project IDs for shared projects, and for every project
-        // kept in an area the user owns
+        // Get the project IDs for the user's own projects, shared projects,
+        // and every project kept in an area the user owns. Items other people
+        // add to a project belong in its owner's lists too: getAccess already
+        // gives the owner full access to them.
         const ownedAreaIds = await getOwnedAreaIds(userId);
-        const projectWhere = [];
+        const projectWhere = [{ user_id: userId }];
         if (sharedProjectUids.length > 0) {
             projectWhere.push({ uid: { [Op.in]: sharedProjectUids } });
         }
         if (ownedAreaIds.length > 0) {
             projectWhere.push({ area_id: { [Op.in]: ownedAreaIds } });
         }
-        let sharedProjectIds = [];
-        if (projectWhere.length > 0) {
-            const projects = await Project.findAll({
-                where: { [Op.or]: projectWhere },
-                attributes: ['id'],
-                raw: true,
-            });
-            sharedProjectIds = projects.map((p) => p.id);
-        }
+        const projects = await Project.findAll({
+            where: { [Op.or]: projectWhere },
+            attributes: ['id'],
+            raw: true,
+        });
+        const accessibleProjectIds = projects.map((p) => p.id);
 
         const conditions = [
             { user_id: userId }, // Items owned by user
@@ -335,8 +334,8 @@ async function ownershipOrPermissionWhere(resourceType, userId, cache = null) {
             conditions.push({ uid: { [Op.in]: sharedUids } }); // Items directly shared with user
         }
 
-        if (sharedProjectIds.length > 0) {
-            conditions.push({ project_id: { [Op.in]: sharedProjectIds } }); // Items in shared projects
+        if (accessibleProjectIds.length > 0) {
+            conditions.push({ project_id: { [Op.in]: accessibleProjectIds } }); // Items in owned or shared projects
         }
 
         // Tasks assigned to the caller show up even when they own nothing else
