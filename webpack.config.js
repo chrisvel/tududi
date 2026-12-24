@@ -82,7 +82,7 @@ module.exports = {
                 throw new Error('webpack-dev-server is not defined');
             }
 
-            devServer.app.get('/locales/*', (req, res, next) => {
+            devServer.app.get('/locales/*splat', (req, res, next) => {
                 console.log('Translation file requested:', req.path);
                 next();
             });
