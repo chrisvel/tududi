@@ -2960,7 +2960,23 @@
     },
     "durationMinutes": "{{minutes}} mnt",
     "durationHours": "{{hours}} j",
-    "durationHoursMinutes": "{{hours}} j {{minutes}} mnt"
+    "durationHoursMinutes": "{{hours}} j {{minutes}} mnt",
+    "firstThings": {
+      "kicker": "Awal yang baru",
+      "title": "Apa yang sedang kamu pikirkan?",
+      "subtitle": "Tulis satu hal per baris dan tekan Enter setelah masing-masing. Semuanya masuk ke rencana hari ini, dan bisa kamu rapikan nanti.",
+      "inputLabel": "Sesuatu yang kamu pikirkan",
+      "placeholderMore": "Ada lagi?",
+      "hintSyntax": "Coba \"Telepon dokter gigi #rumah\" atau \"Susun anggaran +Kerja\".",
+      "promptWork": "Sesuatu dari pekerjaan",
+      "promptHome": "Sesuatu di rumah",
+      "promptPutOff": "Hal yang terus kamu tunda",
+      "notToday": "Tidak masuk hari ini: ini untuk hari lain",
+      "remove": "Hapus",
+      "submit": "Tambahkan ke hari ini",
+      "adding": "Menambahkan...",
+      "error": "Tidak bisa menambahkan. Coba lagi."
+    }
   },
   "capture": {
     "add": "Tambah",

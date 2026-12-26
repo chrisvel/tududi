@@ -2978,7 +2978,23 @@
     },
     "durationMinutes": "{{minutes}} د",
     "durationHours": "{{hours}} س",
-    "durationHoursMinutes": "{{hours}} س {{minutes}} د"
+    "durationHoursMinutes": "{{hours}} س {{minutes}} د",
+    "firstThings": {
+      "kicker": "بداية جديدة",
+      "title": "ما الذي يشغل بالك؟",
+      "subtitle": "اكتب شيئًا واحدًا في كل سطر واضغط Enter بعد كل واحد. ستذهب إلى خطتك لليوم، ويمكنك ترتيبها لاحقًا.",
+      "inputLabel": "شيء يشغل بالك",
+      "placeholderMore": "هل من شيء آخر؟",
+      "hintSyntax": "جرّب \"الاتصال بطبيب الأسنان #المنزل\" أو \"إعداد الميزانية +العمل\".",
+      "promptWork": "شيء من العمل",
+      "promptHome": "شيء في المنزل",
+      "promptPutOff": "الأمر الذي تؤجله باستمرار",
+      "notToday": "لن يُضاف إلى اليوم: إنه ليوم آخر",
+      "remove": "إزالة",
+      "submit": "أضف إلى اليوم",
+      "adding": "جارٍ الإضافة...",
+      "error": "تعذّرت الإضافة. حاول مرة أخرى."
+    }
   },
   "capture": {
     "add": "إضافة",

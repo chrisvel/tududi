@@ -228,14 +228,18 @@ async function serializePlan(plan, userId, timezone, scopeWhere = null) {
 async function getPlan(user, date, scopeQuery = null) {
     const timezone = getSafeTimezone(user.timezone);
     const planDate = resolvePlanDate(date, timezone);
-    const [plan, dayHours, scope] = await Promise.all([
+    const [plan, dayHours, scope, hasTasks] = await Promise.all([
         repository.findPlan(user.id, planDate),
         getDayHours(user),
         scopeQuery ? scopeService.resolveScope(scopeQuery, user.id) : null,
+        repository.hasOwnTasks(user.id),
     ]);
     return {
         date: planDate,
         day_hours: dayHours,
+        // False for an account with no tasks of its own: Today then shows
+        // the first-things box instead of the planning card.
+        has_tasks: hasTasks,
         plan: await serializePlan(
             plan,
             user.id,

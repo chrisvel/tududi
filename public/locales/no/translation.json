@@ -2967,7 +2967,23 @@
     },
     "durationMinutes": "{{minutes}} min",
     "durationHours": "{{hours}} t",
-    "durationHoursMinutes": "{{hours}} t {{minutes}} min"
+    "durationHoursMinutes": "{{hours}} t {{minutes}} min",
+    "firstThings": {
+      "kicker": "En ny start",
+      "title": "Hva tenker du på?",
+      "subtitle": "Skriv én ting per linje og trykk Enter etter hver. De havner i planen din for i dag, og du kan sortere dem senere.",
+      "inputLabel": "Noe du tenker på",
+      "placeholderMore": "Noe mer?",
+      "hintSyntax": "Prøv \"Ring tannlegen #hjemme\" eller \"Lag budsjettet +Jobb\".",
+      "promptWork": "Noe fra jobben",
+      "promptHome": "Noe hjemme",
+      "promptPutOff": "Det du stadig utsetter",
+      "notToday": "Kommer ikke på i dag: det er for en annen dag",
+      "remove": "Fjern",
+      "submit": "Legg til i dag",
+      "adding": "Legger til...",
+      "error": "Kunne ikke legge dem til. Prøv igjen."
+    }
   },
   "capture": {
     "add": "Legg til",

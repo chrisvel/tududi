@@ -2965,7 +2965,23 @@
     },
     "durationMinutes": "{{minutes}} min",
     "durationHours": "{{hours}} h",
-    "durationHoursMinutes": "{{hours}} h {{minutes}} min"
+    "durationHoursMinutes": "{{hours}} h {{minutes}} min",
+    "firstThings": {
+      "kicker": "Un nuovo inizio",
+      "title": "Cosa hai in mente?",
+      "subtitle": "Scrivi una cosa per riga e premi Invio dopo ognuna. Finiscono nel tuo piano di oggi, potrai riordinarle più tardi.",
+      "inputLabel": "Qualcosa che hai in mente",
+      "placeholderMore": "Altro?",
+      "hintSyntax": "Prova \"Chiamare il dentista domani #casa\" o \"Preparare il budget +Lavoro\".",
+      "promptWork": "Qualcosa di lavoro",
+      "promptHome": "Qualcosa a casa",
+      "promptPutOff": "La cosa che continui a rimandare",
+      "notToday": "Resta fuori da oggi: è per un altro giorno",
+      "remove": "Rimuovi",
+      "submit": "Aggiungi a oggi",
+      "adding": "Aggiunta in corso...",
+      "error": "Impossibile aggiungerle. Riprova."
+    }
   },
   "capture": {
     "add": "Aggiungi",

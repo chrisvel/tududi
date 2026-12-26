@@ -92,6 +92,13 @@
         "button": "Planifier aujourd'hui",
         "outro": "Nous ne vous enverrons pas d'autre e-mail de ce genre avant votre retour."
     },
+    "nextMorning": {
+        "subject": "Deux minutes pour aujourd'hui ?",
+        "intro": "Hier, vous avez configuré tududi. Ce matin est un bon moment pour lui accorder deux minutes.",
+        "tip": "Ouvrez Aujourd'hui et notez les quelques choses que vous voulez faire, une par ligne. C'est votre plan de la journée, et tout le reste peut attendre.",
+        "button": "Ouvrir Aujourd'hui",
+        "outro": "C'est le seul e-mail de ce type que nous vous enverrons."
+    },
     "securityNotice": {
         "mfaEnabled": {
             "subject": "L'authentification à deux facteurs est activée",

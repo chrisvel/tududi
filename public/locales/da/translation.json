@@ -2962,7 +2962,23 @@
     },
     "durationMinutes": "{{minutes}} min",
     "durationHours": "{{hours}} t",
-    "durationHoursMinutes": "{{hours}} t {{minutes}} min"
+    "durationHoursMinutes": "{{hours}} t {{minutes}} min",
+    "firstThings": {
+      "kicker": "En frisk start",
+      "title": "Hvad tænker du på?",
+      "subtitle": "Skriv én ting pr. linje, og tryk Enter efter hver. De kommer på din plan for i dag, og du kan sortere dem senere.",
+      "inputLabel": "Noget du tænker på",
+      "placeholderMore": "Andet?",
+      "hintSyntax": "Prøv \"Ring til tandlægen #hjemme\" eller \"Lav budgettet +Arbejde\".",
+      "promptWork": "Noget fra arbejdet",
+      "promptHome": "Noget derhjemme",
+      "promptPutOff": "Det, du bliver ved med at udskyde",
+      "notToday": "Kommer ikke på i dag: det er til en anden dag",
+      "remove": "Fjern",
+      "submit": "Føj til i dag",
+      "adding": "Tilføjer...",
+      "error": "Kunne ikke tilføje dem. Prøv igen."
+    }
   },
   "capture": {
     "add": "Tilføj",

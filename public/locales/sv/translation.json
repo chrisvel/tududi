@@ -2962,7 +2962,23 @@
     },
     "durationMinutes": "{{minutes}} min",
     "durationHours": "{{hours}} h",
-    "durationHoursMinutes": "{{hours}} h {{minutes}} min"
+    "durationHoursMinutes": "{{hours}} h {{minutes}} min",
+    "firstThings": {
+      "kicker": "En nystart",
+      "title": "Vad har du i tankarna?",
+      "subtitle": "Skriv en sak per rad och tryck på Enter efter varje. De hamnar i din plan för idag, och du kan sortera dem senare.",
+      "inputLabel": "Något du har i tankarna",
+      "placeholderMore": "Något mer?",
+      "hintSyntax": "Prova \"Ring tandläkaren imorgon #hemma\" eller \"Gör budgeten +Jobb\".",
+      "promptWork": "Något från jobbet",
+      "promptHome": "Något hemma",
+      "promptPutOff": "Det du hela tiden skjuter upp",
+      "notToday": "Hamnar inte på idag: det är för en annan dag",
+      "remove": "Ta bort",
+      "submit": "Lägg till idag",
+      "adding": "Lägger till...",
+      "error": "Det gick inte att lägga till. Försök igen."
+    }
   },
   "capture": {
     "add": "Lägg till",

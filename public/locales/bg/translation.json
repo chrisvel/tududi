@@ -2962,7 +2962,23 @@
     },
     "durationMinutes": "{{minutes}} мин",
     "durationHours": "{{hours}} ч",
-    "durationHoursMinutes": "{{hours}} ч {{minutes}} мин"
+    "durationHoursMinutes": "{{hours}} ч {{minutes}} мин",
+    "firstThings": {
+      "kicker": "Ново начало",
+      "title": "Какво ти е в главата?",
+      "subtitle": "Пиши по едно нещо на ред и натискай Enter след всяко. Отиват в плана ти за днес, а можеш да ги подредиш по-късно.",
+      "inputLabel": "Нещо, което ти е в главата",
+      "placeholderMore": "Нещо друго?",
+      "hintSyntax": "Опитай „Да се обадя на зъболекаря #вкъщи“ или „Да направя бюджета +Работа“.",
+      "promptWork": "Нещо от работата",
+      "promptHome": "Нещо вкъщи",
+      "promptPutOff": "Това, което все отлагаш",
+      "notToday": "Остава извън днес: за друг ден е",
+      "remove": "Премахни",
+      "submit": "Добави към днес",
+      "adding": "Добавяне...",
+      "error": "Не можахме да ги добавим. Опитай отново."
+    }
   },
   "capture": {
     "add": "Добави",

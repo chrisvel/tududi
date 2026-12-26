@@ -2960,7 +2960,23 @@
     },
     "durationMinutes": "{{minutes}}분",
     "durationHours": "{{hours}}시간",
-    "durationHoursMinutes": "{{hours}}시간 {{minutes}}분"
+    "durationHoursMinutes": "{{hours}}시간 {{minutes}}분",
+    "firstThings": {
+      "kicker": "새로운 시작",
+      "title": "지금 무슨 생각을 하고 있나요?",
+      "subtitle": "한 줄에 하나씩 쓰고 각각 Enter를 누르세요. 오늘 계획에 들어가며, 정리는 나중에 해도 됩니다.",
+      "inputLabel": "머릿속에 있는 일",
+      "placeholderMore": "또 있나요?",
+      "hintSyntax": "\"치과에 전화하기 #집\" 또는 \"예산 짜기 +업무\"처럼 써 보세요.",
+      "promptWork": "직장 일",
+      "promptHome": "집안일",
+      "promptPutOff": "계속 미루고 있는 일",
+      "notToday": "오늘에는 넣지 않음: 다른 날의 일입니다",
+      "remove": "삭제",
+      "submit": "오늘에 추가",
+      "adding": "추가하는 중...",
+      "error": "추가하지 못했습니다. 다시 시도하세요."
+    }
   },
   "capture": {
     "add": "추가",

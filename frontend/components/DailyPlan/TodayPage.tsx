@@ -32,7 +32,9 @@ import { isHabitDoneForNow } from '../../utils/habitUtils';
 import { useToast } from '../Shared/ToastContext';
 import { useDailyPlanProgress } from '../../store/dailyPlanStore';
 import { useStore } from '../../store/useStore';
+import { onCaptureSaved } from '../../utils/captureUi';
 import TodayUnplanned from './TodayUnplanned';
+import TodayFirstThings from './TodayFirstThings';
 import TodayPlanned from './TodayPlanned';
 import { mergeVisibleOrder } from '../Shared/sortableList';
 import { buildTips, rescheduleMissed } from './tips';
@@ -87,6 +89,8 @@ const TodayPage: React.FC = () => {
     const [candidates, setCandidates] = useState<PlanCandidates | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [busyUid, setBusyUid] = useState<string | null>(null);
+    // Bumped to load the day again, after the first-things box adds tasks.
+    const [reloadKey, setReloadKey] = useState(0);
     const [now, setNow] = useState(() =>
         minuteOfDay(new Date(), getUserTimezone())
     );
@@ -127,7 +131,7 @@ const TodayPage: React.FC = () => {
         return () => {
             cancelled = true;
         };
-    }, [t, focusId]);
+    }, [t, focusId, reloadKey]);
 
     // Calendar feeds belong to the Calendar feature; with it off Today shows
     // no events and no prompt to connect a calendar.
@@ -159,6 +163,21 @@ const TodayPage: React.FC = () => {
     const plan = planResponse?.plan ?? null;
     const items = useMemo(() => plan?.items ?? [], [plan]);
     const started = !!plan?.started_at;
+    // An account with no tasks of its own gets the first-things box instead
+    // of the planning card; everyone else sees no change.
+    const firstThings =
+        planResponse?.has_tasks === false && !started && items.length === 0;
+    // A task made from the Add box while the first-things box shows means
+    // the account has tasks now: load the day again so the box gives way.
+    useEffect(() => {
+        if (!firstThings) return;
+        return onCaptureSaved(({ items: captured, undone }) => {
+            if (!undone && captured.some((item) => item.target === 'task')) {
+                setReloadKey((key) => key + 1);
+            }
+        });
+    }, [firstThings]);
+
     // A row can report an edit from an older render (a delayed refetch), so
     // edits are checked against the latest items.
     const itemsRef = useRef(items);
@@ -512,7 +531,14 @@ const TodayPage: React.FC = () => {
                     </p>
                 )}
 
-                {planResponse && !started && (
+                {planResponse && firstThings && (
+                    <TodayFirstThings
+                        date={planResponse.date}
+                        onDone={() => setReloadKey((key) => key + 1)}
+                    />
+                )}
+
+                {planResponse && !started && !firstThings && (
                     <TodayUnplanned
                         candidates={candidates}
                         events={events}

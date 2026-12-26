@@ -2960,7 +2960,23 @@
     },
     "durationMinutes": "{{minutes}}分",
     "durationHours": "{{hours}}時間",
-    "durationHoursMinutes": "{{hours}}時間{{minutes}}分"
+    "durationHoursMinutes": "{{hours}}時間{{minutes}}分",
+    "firstThings": {
+      "kicker": "新しいスタート",
+      "title": "今、気になっていることは？",
+      "subtitle": "1行に1つずつ書いて、それぞれの後にEnterを押してください。今日のプランに入り、整理はあとでできます。",
+      "inputLabel": "気になっていること",
+      "placeholderMore": "ほかには？",
+      "hintSyntax": "「明日 歯医者に電話する #家」や「予算を作る +仕事」を試してみてください。",
+      "promptWork": "仕事のこと",
+      "promptHome": "家のこと",
+      "promptPutOff": "ずっと先延ばしにしていること",
+      "notToday": "今日には入りません：別の日の予定です",
+      "remove": "削除",
+      "submit": "今日に追加",
+      "adding": "追加中...",
+      "error": "追加できませんでした。もう一度お試しください。"
+    }
   },
   "capture": {
     "add": "追加",

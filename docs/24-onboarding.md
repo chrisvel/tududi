@@ -1,12 +1,24 @@
 # Onboarding - Behavior Rules
 
-How an account's first visit works. For technical details see `/backend/modules/onboarding/`, `/frontend/components/Onboarding/` and the admin trends in `/backend/modules/admin/service.js`.
+How an account's first visit works. For technical details see `/backend/modules/onboarding/`, `/frontend/components/Onboarding/`, `/frontend/components/DailyPlan/TodayFirstThings.tsx` and the admin trends in `/backend/modules/admin/service.js`.
 
 ---
 
 ## The welcome page
 
 Until an account has been through it, every signed-in page redirects to `/welcome`, a page inside the normal layout (navbar and sidebar stay). Existing accounts see it once too: the column that records the visit starts null for everyone. The page is the welcome video (YouTube, `youtube-nocookie.com`, id in `WELCOME_VIDEO_ID` in `Welcome.tsx`; the CSP's `frame-src` allows that host) centred on the page with one button, **I'm done, let's start**. The button records the visit as the `empty` starter and opens Today. Once recorded, `/welcome` redirects to Today. The demo account never sees it.
+
+## The first Today
+
+The welcome page's button opens Today. While the account owns no tasks (shared tasks do not count, and neither does Focus), Today shows **What's on your mind?** in place of the "You haven't planned today yet" card and its row of numbers:
+
+- One box, one thing per line: Enter adds the line, and a pasted list adds each of its lines. Whatever is still in the box when the button is pressed counts as a line too.
+- Tags (`#home`), a project (`+Work`) and dates (`tomorrow`) parse as they do in the Add box. A project that does not exist yet is created.
+- **Add to today** makes a task of every line. Lines with no date or dated today go on today's plan and the day starts, so Today shows them straight away. Lines dated another day become tasks with that due date but stay off today's plan; if every line is for another day the plan is left alone.
+- A line already made into a task is never made again when the button is pressed after an error.
+- A task added any other way (the Add box) also counts, and Today switches to the usual card.
+
+Accounts that own any task, done or not, see Today exactly as before. `GET /api/daily-plan` says which applies in `has_tasks`.
 
 ## Empty states
 

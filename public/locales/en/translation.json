@@ -2501,6 +2501,7 @@
         "trialReminder": "Trial ends soon",
         "emptyAccount": "Account still empty",
         "comeBack": "Come back after a quiet spell",
+        "nextMorning": "Next morning, not back yet",
         "deletionWarning": "Account will be deleted"
       }
     },
@@ -3346,7 +3347,23 @@
     },
     "durationMinutes": "{{minutes}}m",
     "durationHours": "{{hours}}h",
-    "durationHoursMinutes": "{{hours}}h {{minutes}}m"
+    "durationHoursMinutes": "{{hours}}h {{minutes}}m",
+    "firstThings": {
+      "kicker": "A fresh start",
+      "title": "What's on your mind?",
+      "subtitle": "Write one thing per line and press Enter after each. They go on your plan for today, and you can sort them out later.",
+      "inputLabel": "Something on your mind",
+      "placeholderMore": "Anything else?",
+      "hintSyntax": "Try \"Call the dentist tomorrow #home\" or \"Draft the budget +Work\".",
+      "promptWork": "Something from work",
+      "promptHome": "Something at home",
+      "promptPutOff": "The thing you keep putting off",
+      "notToday": "Stays off today: it is for another day",
+      "remove": "Remove",
+      "submit": "Add to today",
+      "adding": "Adding...",
+      "error": "Could not add these. Try again."
+    }
   },
   "relations": {
     "title": "Relations",

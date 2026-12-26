@@ -242,6 +242,28 @@ describe('Admin user emails', () => {
             expect(again.status).toBe(400);
         });
 
+        it('sends the next-morning email by hand once, and never both it and the empty account email', async () => {
+            const user = await createTestUser({ email: uniqueEmail('nm') });
+            const first = await adminAgent.post(
+                `/api/admin/users/${user.id}/emails/nextMorning/send`
+            );
+            expect(first.body.sent).toBe(true);
+
+            const res = await adminAgent.get(
+                `/api/admin/users/${user.id}/emails`
+            );
+            expect(entry(res.body, 'nextMorning').reason).toBe(
+                'Already sent; it goes out once'
+            );
+            expect(entry(res.body, 'emptyAccount').reason).toBe(
+                'The next-morning email already went out'
+            );
+            const again = await adminAgent.post(
+                `/api/admin/users/${user.id}/emails/nextMorning/send`
+            );
+            expect(again.status).toBe(400);
+        });
+
         it('warns before deletion only where deletion is on, and says what sending does', async () => {
             const user = await createTestUser({ email: uniqueEmail('ended') });
             await entitlements.startTrial(user.id);

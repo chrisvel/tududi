@@ -4,6 +4,7 @@ const { getConfig } = require('../../config/config');
 const { logError, logInfo } = require('../../services/logService');
 const { normalizeLanguage } = require('../../emails');
 const { deliver } = require('../../services/emailDeliveryService');
+const { isValidTimezone } = require('../../utils/timezone-utils');
 const {
     canonicalEmail,
     domainOf,
@@ -92,7 +93,7 @@ const createUnverifiedUser = async (
     email,
     password,
     transaction = null,
-    { language } = {}
+    { language, timezone } = {}
 ) => {
     if (!validateEmail(email)) {
         throw new Error('Invalid email format');
@@ -122,6 +123,10 @@ const createUnverifiedUser = async (
             email_verification_token_expires_at: tokenExpiresAt,
             notification_preferences: getDefaultNotificationPreferences(),
             language: normalizeLanguage(language),
+            // The browser's zone from the sign-up form, so emails meant for
+            // the morning arrive in the person's morning. Anything else is
+            // the column's default, UTC.
+            ...(isValidTimezone(timezone) ? { timezone } : {}),
         },
         { transaction }
     );

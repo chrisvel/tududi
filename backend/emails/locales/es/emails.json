@@ -92,6 +92,13 @@
         "button": "Planificar hoy",
         "outro": "No te enviaremos otro correo como este hasta que vuelvas."
     },
+    "nextMorning": {
+        "subject": "¿Dos minutos para hoy?",
+        "intro": "Ayer configuraste tududi. Esta mañana es un buen momento para dedicarle dos minutos.",
+        "tip": "Abre Hoy y escribe las pocas cosas que quieres hacer, una por línea. Ese es tu plan del día, y todo lo demás puede esperar.",
+        "button": "Abrir Hoy",
+        "outro": "Este es el único correo de este tipo que te enviaremos."
+    },
     "securityNotice": {
         "mfaEnabled": {
             "subject": "La autenticación de dos factores está activada",

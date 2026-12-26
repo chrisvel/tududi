@@ -62,6 +62,8 @@ export interface DayHours {
 export interface DailyPlanResponse {
     date: string;
     day_hours?: DayHours;
+    // False when the account owns no tasks yet (see TodayFirstThings).
+    has_tasks?: boolean;
     plan: DailyPlan | null;
 }
 

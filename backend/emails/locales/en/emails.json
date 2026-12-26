@@ -85,6 +85,13 @@
         "button": "Plan today",
         "outro": "We will not send another one of these until you have been back."
     },
+    "nextMorning": {
+        "subject": "Two minutes for today?",
+        "intro": "Yesterday you set up tududi. This morning is a good moment to give it two minutes.",
+        "tip": "Open Today and write down the few things you want to get done, one per line. That is your plan for the day, and everything else can wait.",
+        "button": "Open Today",
+        "outro": "This is the only email like this we will send."
+    },
     "securityNotice": {
         "mfaEnabled": {
             "subject": "Two-factor sign-in is on",

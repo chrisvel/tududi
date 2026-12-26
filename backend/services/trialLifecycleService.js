@@ -286,6 +286,7 @@ module.exports = {
     isActive,
     mayDelete,
     unpaidTrialWhere,
+    TRIAL_REMINDER_DAYS,
     reminderStep,
     trialReminderVars,
     sendTrialReminder,

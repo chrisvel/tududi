@@ -2962,7 +2962,23 @@
     },
     "durationMinutes": "{{minutes}} dk",
     "durationHours": "{{hours}} sa",
-    "durationHoursMinutes": "{{hours}} sa {{minutes}} dk"
+    "durationHoursMinutes": "{{hours}} sa {{minutes}} dk",
+    "firstThings": {
+      "kicker": "Yeni bir başlangıç",
+      "title": "Aklında ne var?",
+      "subtitle": "Her satıra bir şey yaz ve her birinden sonra Enter'a bas. Bugünkü planına girerler, düzenlemeyi sonra yapabilirsin.",
+      "inputLabel": "Aklındaki bir şey",
+      "placeholderMore": "Başka bir şey var mı?",
+      "hintSyntax": "\"Dişçiyi ara #ev\" veya \"Bütçeyi hazırla +İş\" gibi dene.",
+      "promptWork": "İşle ilgili bir şey",
+      "promptHome": "Evde bir şey",
+      "promptPutOff": "Sürekli ertelediğin şey",
+      "notToday": "Bugüne eklenmez: başka bir güne ait",
+      "remove": "Kaldır",
+      "submit": "Bugüne ekle",
+      "adding": "Ekleniyor...",
+      "error": "Eklenemedi. Tekrar dene."
+    }
   },
   "capture": {
     "add": "Ekle",

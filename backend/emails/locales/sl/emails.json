@@ -99,6 +99,13 @@
         "button": "Načrtuj dan",
         "outro": "Drugega takšnega e-sporočila vam ne bomo poslali, dokler se ne vrnete."
     },
+    "nextMorning": {
+        "subject": "Dve minuti za danes?",
+        "intro": "Včeraj ste nastavili tududi. Današnje jutro je dober trenutek, da mu namenite dve minuti.",
+        "tip": "Odprite Danes in zapišite tistih nekaj stvari, ki jih želite opraviti, vsako v svojo vrstico. To je vaš načrt za dan, vse drugo lahko počaka.",
+        "button": "Odpri Danes",
+        "outro": "To je edino tovrstno e-sporočilo, ki vam ga bomo poslali."
+    },
     "securityNotice": {
         "mfaEnabled": {
             "subject": "Dvostopenjsko preverjanje je vklopljeno",

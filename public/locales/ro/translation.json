@@ -2968,7 +2968,23 @@
     },
     "durationMinutes": "{{minutes}} min",
     "durationHours": "{{hours}} h",
-    "durationHoursMinutes": "{{hours}} h {{minutes}} min"
+    "durationHoursMinutes": "{{hours}} h {{minutes}} min",
+    "firstThings": {
+      "kicker": "Un nou început",
+      "title": "Ce ai în minte?",
+      "subtitle": "Scrie câte un lucru pe rând și apasă Enter după fiecare. Ajung în planul tău de azi, iar le poți ordona mai târziu.",
+      "inputLabel": "Ceva ce ai în minte",
+      "placeholderMore": "Altceva?",
+      "hintSyntax": "Încearcă „Sună la dentist #acasă” sau „Fă bugetul +Muncă”.",
+      "promptWork": "Ceva de la muncă",
+      "promptHome": "Ceva de acasă",
+      "promptPutOff": "Lucrul pe care tot îl amâni",
+      "notToday": "Rămâne în afara zilei de azi: e pentru altă zi",
+      "remove": "Elimină",
+      "submit": "Adaugă la azi",
+      "adding": "Se adaugă...",
+      "error": "Nu s-au putut adăuga. Încearcă din nou."
+    }
   },
   "capture": {
     "add": "Adaugă",

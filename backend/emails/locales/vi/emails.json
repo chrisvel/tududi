@@ -78,6 +78,13 @@
         "button": "Lên kế hoạch hôm nay",
         "outro": "Chúng tôi sẽ không gửi email như thế này nữa cho đến khi bạn quay lại."
     },
+    "nextMorning": {
+        "subject": "Hai phút cho hôm nay?",
+        "intro": "Hôm qua bạn đã thiết lập tududi. Sáng nay là lúc thích hợp để dành cho nó hai phút.",
+        "tip": "Mở Hôm nay và ghi ra vài việc bạn muốn làm xong, mỗi việc một dòng. Đó là kế hoạch trong ngày của bạn, mọi thứ khác có thể chờ.",
+        "button": "Mở Hôm nay",
+        "outro": "Đây là email duy nhất loại này mà chúng tôi gửi."
+    },
     "securityNotice": {
         "mfaEnabled": {
             "subject": "Xác minh hai bước đã bật",

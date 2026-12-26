@@ -99,6 +99,13 @@
         "button": "Zaplanuj dzień",
         "outro": "Nie wyślemy kolejnego takiego e-maila, dopóki nie wrócisz."
     },
+    "nextMorning": {
+        "subject": "Dwie minuty na dziś?",
+        "intro": "Wczoraj skonfigurowałeś tududi. Dzisiejszy poranek to dobry moment, żeby poświęcić mu dwie minuty.",
+        "tip": "Otwórz Dziś i zapisz kilka rzeczy, które chcesz zrobić, po jednej w wierszu. To twój plan na dzień, a cała reszta może poczekać.",
+        "button": "Otwórz Dziś",
+        "outro": "To jedyny taki e-mail, jaki wyślemy."
+    },
     "securityNotice": {
         "mfaEnabled": {
             "subject": "Weryfikacja dwuetapowa jest włączona",

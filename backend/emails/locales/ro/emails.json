@@ -92,6 +92,13 @@
         "button": "Planifică ziua",
         "outro": "Nu îți vom mai trimite un astfel de e-mail până nu revii."
     },
+    "nextMorning": {
+        "subject": "Două minute pentru azi?",
+        "intro": "Ieri ai configurat tududi. Dimineața aceasta e un moment bun să îi acorzi două minute.",
+        "tip": "Deschide Azi și notează cele câteva lucruri pe care vrei să le faci, câte unul pe rând. Acesta e planul tău pentru ziua de azi, iar restul poate aștepta.",
+        "button": "Deschide Azi",
+        "outro": "Acesta este singurul e-mail de acest fel pe care ți-l trimitem."
+    },
     "securityNotice": {
         "mfaEnabled": {
             "subject": "Autentificarea în doi pași este activată",

@@ -85,6 +85,15 @@ const SAMPLES = {
             },
         },
     ],
+    nextMorning: [
+        {
+            label: 'on a trial',
+            vars: {
+                url: url('/today'),
+                trialEndsOn: new Date(Date.now() + 6 * DAY_MS),
+            },
+        },
+    ],
     comeBack: [
         {
             label: 'subscribed',
