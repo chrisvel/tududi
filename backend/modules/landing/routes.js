@@ -6,6 +6,7 @@ const { ipKeyGenerator } = require('express-rate-limit');
 const { getPlans, TEAM_SEATS } = require('../../config/plans');
 const { getConfig } = require('../../config/config');
 const { logError } = require('../../services/logService');
+const { upcomingPrice } = require('../../services/pricingService');
 const { getStats } = require('./stats');
 const waitlist = require('../../services/waitlistService');
 const emailService = require('../../services/emailService');
@@ -272,10 +273,8 @@ function createLandingRouter(landing) {
     // A decided price rise (config pricing.next), announced under the
     // pricing cards until the day it starts. Null once it has started.
     const nextPriceFor = (locale) => {
-        const next = landing.pricing.next;
-        if (!next?.from) return null;
-        const from = new Date(`${next.from}T00:00:00Z`);
-        if (Number.isNaN(from.getTime()) || from <= new Date()) return null;
+        const next = upcomingPrice(landing.pricing);
+        if (!next) return null;
         return {
             // Day before month in English too: the prices are in euros.
             date: new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale, {
@@ -283,7 +282,7 @@ function createLandingRouter(landing) {
                 month: 'long',
                 year: 'numeric',
                 timeZone: 'UTC',
-            }).format(from),
+            }).format(next.from),
             monthly: money(next.monthly),
             annual: money(next.annual),
         };

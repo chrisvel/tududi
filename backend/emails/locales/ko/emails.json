@@ -46,7 +46,9 @@
         "endsInDays_other": "tududi Cloud 체험이 {{count}}일 후인 {{date}}에 종료됩니다.",
         "afterReadOnly_other": "그 후 계정은 {{count}}일 동안 읽기 전용으로 전환되며, 이 기간에도 데이터를 내보낼 수 있습니다. 그 뒤 계정이 삭제됩니다.",
         "afterFree": "그 후 계정은 무료 플랜으로 전환됩니다.",
-        "keep": "AI 어시스턴트와 멤버를 포함해 지금처럼 tududi Cloud를 계속 사용하려면 구독하세요:",
+        "team": "Pro는 1인용입니다. 팀 요금제에서는 3석부터 멤버를 추가할 수 있습니다.",
+        "priceRise": "{{date}}부터 1인당 가격이 월 {{monthly}} 또는 연 {{annual}}로 바뀝니다. 그 전에 구독하면 구독을 유지하는 동안 오늘 가격이 그대로 적용됩니다.",
+        "keep": "AI 어시스턴트를 포함해 tududi Cloud를 계속 사용하려면 구독하세요:",
         "button": "구독하기"
     },
     "deletionWarning": {

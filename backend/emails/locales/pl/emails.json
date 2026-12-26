@@ -67,7 +67,9 @@
         "afterReadOnly_many": "Potem przez {{count}} dni konto będzie tylko do odczytu, aby można było jeszcze wyeksportować dane, a następnie zostanie usunięte.",
         "afterReadOnly_other": "Potem przez {{count}} dnia konto będzie tylko do odczytu, aby można było jeszcze wyeksportować dane, a następnie zostanie usunięte.",
         "afterFree": "Potem Twoje konto przejdzie na darmowy plan.",
-        "keep": "Aby dalej korzystać z tududi Cloud tak jak teraz, razem z Asystentem AI i członkami, wykup subskrypcję:",
+        "team": "Pro jest dla jednej osoby. Plan Zespół pozwala dodawać członków, od 3 miejsc wzwyż.",
+        "priceRise": "Od {{date}} cena za osobę wzrośnie do {{monthly}} miesięcznie lub {{annual}} rocznie. Wykup subskrypcję wcześniej, aby zachować dzisiejszą cenę, dopóki ją utrzymujesz.",
+        "keep": "Aby dalej korzystać z tududi Cloud, razem z Asystentem AI, wykup subskrypcję:",
         "button": "Subskrybuj"
     },
     "deletionWarning": {

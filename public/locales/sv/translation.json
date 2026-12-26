@@ -2715,11 +2715,10 @@
     "readOnlyBanner": "Din provperiod har tagit slut, så dina data är skrivskyddade. Prenumerera för att fortsätta använda tududi, eller exportera dina data. Kontot raderas den {{date}}.",
     "lockedAi": "AI-assistenten ingår i den betalda planen.",
     "lockedPublicNotes": "Offentliga anteckningslänkar ingår i den betalda planen.",
-    "lockedMembers": "Att lägga till medlemmar ingår i den betalda planen.",
     "trialEnded": "Din provperiod har tagit slut",
     "onTrial": "Du använder den kostnadsfria provperioden",
     "readOnlyUntil": "Dina data är skrivskyddade till {{date}}, sedan raderas kontot. Prenumerera för att fortsätta använda tududi Cloud.",
-    "trialIncludes": "Din provperiod slutar den {{date}}. AI-assistenten, offentliga anteckningar och att lägga till medlemmar låses upp när du prenumererar.",
+    "trialIncludes": "Din provperiod slutar den {{date}}. Provperioden har AI-assistenten med en mindre kvot och en medlem som du kan lägga till. Offentliga anteckningslänkar öppnas när du prenumererar.",
     "backToApp": "Tillbaka till tududi",
     "trialBanner": "Kostnadsfri provperiod, dagar kvar: {{count}}",
     "trialLock": {
@@ -2729,7 +2728,8 @@
     "whoFor": "Vem är det för?",
     "justMe": "Bara jag (Pro)",
     "teamOf": "Ett team på upp till {{seats}} personer",
-    "perSeat": "{{price}} per person i månaden, {{seats}} platser inklusive dig"
+    "perSeat": "{{price}} per person i månaden, {{seats}} platser inklusive dig",
+    "nextPrice": "Från {{date}} blir priset per person {{monthly}} i månaden eller {{annual}} om året. Prenumerera innan dess för att behålla dagens pris så länge du är prenumerant."
   },
   "demo": {
     "opening": "Öppnar demon...",

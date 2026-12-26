@@ -53,7 +53,9 @@
         "afterReadOnly_one": "Sen jälkeen tilisi on {{count}} päivän ajan vain luku -tilassa, jotta voit vielä viedä tietosi, ja sitten se poistetaan.",
         "afterReadOnly_other": "Sen jälkeen tilisi on {{count}} päivän ajan vain luku -tilassa, jotta voit vielä viedä tietosi, ja sitten se poistetaan.",
         "afterFree": "Sen jälkeen tilisi siirtyy ilmaiseen pakettiin.",
-        "keep": "Jos haluat jatkaa tududi Cloudin käyttöä nykyiseen tapaan, AI-avustaja ja jäsenet mukaan lukien, tee tilaus:",
+        "team": "Pro on yhdelle henkilölle. Tiimi-tilauksella voit lisätä jäseniä, 3 paikasta alkaen.",
+        "priceRise": "Hinta per henkilö on {{date}} alkaen {{monthly}} kuukaudessa tai {{annual}} vuodessa. Tilaa ennen sitä, niin pidät tämänpäiväisen hinnan niin kauan kuin tilaus jatkuu.",
+        "keep": "Jos haluat jatkaa tududi Cloudin käyttöä, AI-avustaja mukaan lukien, tee tilaus:",
         "button": "Tilaa"
     },
     "deletionWarning": {

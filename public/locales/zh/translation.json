@@ -2713,11 +2713,10 @@
     "readOnlyBanner": "您的试用已结束，数据现在为只读。订阅即可继续使用 tududi，或导出您的数据。账户将于 {{date}} 删除。",
     "lockedAi": "AI 助手属于付费方案。",
     "lockedPublicNotes": "公开笔记链接属于付费方案。",
-    "lockedMembers": "添加成员属于付费方案。",
     "trialEnded": "您的试用已结束",
     "onTrial": "您正在免费试用",
     "readOnlyUntil": "您的数据在 {{date}} 之前为只读，之后账户将被删除。订阅即可继续使用 tududi Cloud。",
-    "trialIncludes": "您的试用将于 {{date}} 结束。订阅后即可使用 AI 助手、公开笔记和添加成员。",
+    "trialIncludes": "您的试用将于 {{date}} 结束。试用期包含额度较小的 AI 助手，以及一位可添加的成员。公开笔记链接在订阅后开放。",
     "backToApp": "返回 tududi",
     "trialBanner": "免费试用，剩余天数：{{count}}",
     "trialLock": {
@@ -2727,7 +2726,8 @@
     "whoFor": "给谁用？",
     "justMe": "仅我自己（Pro）",
     "teamOf": "最多 {{seats}} 人的团队",
-    "perSeat": "每人每月 {{price}}，含你自己共 {{seats}} 个席位"
+    "perSeat": "每人每月 {{price}}，含你自己共 {{seats}} 个席位",
+    "nextPrice": "自 {{date}} 起，每人价格将调整为每月 {{monthly}} 或每年 {{annual}}。在此之前订阅，只要持续订阅即可一直保持今天的价格。"
   },
   "demo": {
     "opening": "正在打开演示...",

@@ -2715,11 +2715,10 @@
     "readOnlyBanner": "Din prøveperiode er slut, så dine data er skrivebeskyttede. Abonnér for at fortsætte med tududi, eller eksportér dine data. Kontoen slettes den {{date}}.",
     "lockedAi": "AI-assistenten er en del af den betalte plan.",
     "lockedPublicNotes": "Offentlige notelinks er en del af den betalte plan.",
-    "lockedMembers": "Tilføjelse af medlemmer er en del af den betalte plan.",
     "trialEnded": "Din prøveperiode er slut",
     "onTrial": "Du er på den gratis prøveperiode",
     "readOnlyUntil": "Dine data er skrivebeskyttede indtil {{date}}, derefter slettes kontoen. Abonnér for at fortsætte med tududi Cloud.",
-    "trialIncludes": "Din prøveperiode slutter den {{date}}. AI-assistenten, offentlige noter og tilføjelse af medlemmer låses op, når du abonnerer.",
+    "trialIncludes": "Din prøveperiode slutter den {{date}}. Prøveperioden har AI-assistenten med en mindre kvote og ét medlem, du kan tilføje. Offentlige notelinks åbnes, når du abonnerer.",
     "backToApp": "Tilbage til tududi",
     "trialBanner": "Gratis prøveperiode, dage tilbage: {{count}}",
     "trialLock": {
@@ -2729,7 +2728,8 @@
     "whoFor": "Hvem er det til?",
     "justMe": "Kun mig (Pro)",
     "teamOf": "Et team på op til {{seats}} personer",
-    "perSeat": "{{price}} pr. person om måneden, {{seats}} pladser inklusive dig"
+    "perSeat": "{{price}} pr. person om måneden, {{seats}} pladser inklusive dig",
+    "nextPrice": "Fra {{date}} stiger prisen pr. person til {{monthly}} om måneden eller {{annual}} om året. Abonnér inden da for at beholde dagens pris, så længe du er abonnent."
   },
   "demo": {
     "opening": "Åbner demoen...",

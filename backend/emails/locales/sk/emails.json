@@ -67,7 +67,9 @@
         "afterReadOnly_many": "Potom bude váš účet {{count}} dňa len na čítanie, aby ste si ešte mohli exportovať údaje, a následne bude odstránený.",
         "afterReadOnly_other": "Potom bude váš účet {{count}} dní len na čítanie, aby ste si ešte mohli exportovať údaje, a následne bude odstránený.",
         "afterFree": "Potom váš účet prejde na bezplatný plán.",
-        "keep": "Ak chcete tududi Cloud naďalej používať tak ako teraz, vrátane AI asistenta a členov, aktivujte si predplatné:",
+        "team": "Pro je pre jednu osobu. Plán Tím vám umožní pridávať členov, od 3 miest vyššie.",
+        "priceRise": "Od {{date}} sa cena za osobu zvýši na {{monthly}} mesačne alebo {{annual}} ročne. Predplaťte si skôr a dnešná cena vám zostane, kým budete predplatiteľom.",
+        "keep": "Ak chcete tududi Cloud naďalej používať, vrátane AI asistenta, aktivujte si predplatné:",
         "button": "Predplatiť"
     },
     "deletionWarning": {

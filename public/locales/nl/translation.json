@@ -2715,11 +2715,10 @@
     "readOnlyBanner": "Je proefperiode is afgelopen, dus je gegevens zijn alleen-lezen. Neem een abonnement om tududi te blijven gebruiken, of exporteer je gegevens. Het account wordt op {{date}} verwijderd.",
     "lockedAi": "De AI-assistent hoort bij het betaalde abonnement.",
     "lockedPublicNotes": "Openbare notitielinks horen bij het betaalde abonnement.",
-    "lockedMembers": "Leden toevoegen hoort bij het betaalde abonnement.",
     "trialEnded": "Je proefperiode is afgelopen",
     "onTrial": "Je gebruikt de gratis proefperiode",
     "readOnlyUntil": "Je gegevens zijn alleen-lezen tot {{date}}, daarna wordt het account verwijderd. Neem een abonnement om tududi Cloud te blijven gebruiken.",
-    "trialIncludes": "Je proefperiode eindigt op {{date}}. De AI-assistent, openbare notities en leden toevoegen worden ontgrendeld met een abonnement.",
+    "trialIncludes": "Je proefperiode eindigt op {{date}}. De proefperiode bevat de AI-assistent met een kleiner tegoed en één lid dat je kunt toevoegen. Openbare notitielinks gaan open zodra je een abonnement neemt.",
     "backToApp": "Terug naar tududi",
     "trialBanner": "Gratis proefperiode, resterende dagen: {{count}}",
     "trialLock": {
@@ -2729,7 +2728,8 @@
     "whoFor": "Voor wie is het?",
     "justMe": "Alleen ik (Pro)",
     "teamOf": "Een team van maximaal {{seats}} personen",
-    "perSeat": "{{price}} per persoon per maand, {{seats}} plekken inclusief jou"
+    "perSeat": "{{price}} per persoon per maand, {{seats}} plekken inclusief jou",
+    "nextPrice": "Vanaf {{date}} gaat de prijs per persoon naar {{monthly}} per maand of {{annual}} per jaar. Neem vóór die tijd een abonnement om de prijs van vandaag te houden zolang je abonnee blijft."
   },
   "demo": {
     "opening": "De demo wordt geopend...",

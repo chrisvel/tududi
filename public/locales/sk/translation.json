@@ -2735,7 +2735,9 @@
         "whoFor": "Pre koho je?",
         "justMe": "Len ja (Pro)",
         "teamOf": "Tím až pre {{seats}} ľudí",
-        "perSeat": "{{price}} za osobu mesačne, miesta: {{seats}}, vrátane vás"
+        "perSeat": "{{price}} za osobu mesačne, miesta: {{seats}}, vrátane vás",
+        "trialIncludes": "Vaša skúšobná verzia sa končí {{date}}. Skúšobná verzia obsahuje AI asistenta s menším limitom a jedného člena, ktorého môžete pridať. Verejné odkazy na poznámky sa sprístupnia po zaplatení predplatného.",
+        "nextPrice": "Od {{date}} sa cena za osobu zvýši na {{monthly}} mesačne alebo {{annual}} ročne. Predplaťte si skôr a dnešná cena vám zostane, kým budete predplatiteľom."
     },
     "demo": {
         "opening": "Otvára sa demo...",

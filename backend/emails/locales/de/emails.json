@@ -53,7 +53,9 @@
         "afterReadOnly_one": "Danach ist Ihr Konto {{count}} Tag lang schreibgeschützt, damit Sie Ihre Daten noch exportieren können, und wird anschließend gelöscht.",
         "afterReadOnly_other": "Danach ist Ihr Konto {{count}} Tage lang schreibgeschützt, damit Sie Ihre Daten noch exportieren können, und wird anschließend gelöscht.",
         "afterFree": "Danach wechselt Ihr Konto in den kostenlosen Plan.",
-        "keep": "Um tududi Cloud weiterhin so zu nutzen wie jetzt, inklusive KI-Assistent und Mitgliedern, schließen Sie ein Abo ab:",
+        "team": "Pro ist für eine Person. Mit einem Team-Tarif können Sie Mitglieder hinzufügen, ab 3 Plätzen.",
+        "priceRise": "Ab {{date}} steigt der Preis pro Person auf {{monthly}} im Monat oder {{annual}} im Jahr. Abonnieren Sie vorher, um den heutigen Preis zu behalten, solange Sie abonniert bleiben.",
+        "keep": "Um tududi Cloud weiterhin zu nutzen, inklusive KI-Assistent, schließen Sie ein Abo ab:",
         "button": "Abonnieren"
     },
     "deletionWarning": {

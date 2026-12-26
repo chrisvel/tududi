@@ -53,7 +53,9 @@
         "afterReadOnly_one": "Deretter blir kontoen din skrivebeskyttet i {{count}} dag, slik at du fortsatt kan eksportere dataene dine, og så slettes den.",
         "afterReadOnly_other": "Deretter blir kontoen din skrivebeskyttet i {{count}} dager, slik at du fortsatt kan eksportere dataene dine, og så slettes den.",
         "afterFree": "Deretter flyttes kontoen din over til gratisplanen.",
-        "keep": "Vil du fortsette å bruke tududi Cloud slik det er nå, med AI-assistent og medlemmer, kan du abonnere her:",
+        "team": "Pro er for én person. Med et Team-abonnement kan du legge til medlemmer, fra 3 plasser og oppover.",
+        "priceRise": "Fra {{date}} går prisen per person til {{monthly}} i måneden eller {{annual}} i året. Abonner før det for å beholde dagens pris så lenge du er abonnent.",
+        "keep": "Vil du fortsette å bruke tududi Cloud, med AI-assistenten inkludert, kan du abonnere her:",
         "button": "Abonner"
     },
     "deletionWarning": {

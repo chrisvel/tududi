@@ -60,7 +60,9 @@
         "afterReadOnly_many": "Después, tu cuenta pasa a ser de solo lectura durante {{count}} días, para que aún puedas exportar tus datos, y luego se elimina.",
         "afterReadOnly_other": "Después, tu cuenta pasa a ser de solo lectura durante {{count}} días, para que aún puedas exportar tus datos, y luego se elimina.",
         "afterFree": "Después, tu cuenta pasa al plan gratuito.",
-        "keep": "Para seguir usando tududi Cloud como ahora, con el asistente de IA y los miembros incluidos, suscríbete:",
+        "team": "Pro es para una persona. Un plan Equipo te permite añadir miembros, desde 3 plazas.",
+        "priceRise": "A partir del {{date}} el precio por persona pasa a {{monthly}} al mes o {{annual}} al año. Suscríbete antes para mantener el precio de hoy mientras sigas suscrito.",
+        "keep": "Para seguir usando tududi Cloud, con el asistente de IA incluido, suscríbete:",
         "button": "Suscribirse"
     },
     "deletionWarning": {

@@ -53,7 +53,9 @@
         "afterReadOnly_one": "Därefter blir ditt konto skrivskyddat i {{count}} dag, så att du fortfarande kan exportera dina data, och sedan raderas det.",
         "afterReadOnly_other": "Därefter blir ditt konto skrivskyddat i {{count}} dagar, så att du fortfarande kan exportera dina data, och sedan raderas det.",
         "afterFree": "Därefter flyttas ditt konto till gratisplanen.",
-        "keep": "Prenumerera för att fortsätta använda tududi Cloud som nu, med AI-assistent och medlemmar:",
+        "team": "Pro är för en person. Med ett Team-abonnemang kan du lägga till medlemmar, från 3 platser och uppåt.",
+        "priceRise": "Från {{date}} blir priset per person {{monthly}} i månaden eller {{annual}} om året. Prenumerera innan dess för att behålla dagens pris så länge du är prenumerant.",
+        "keep": "Prenumerera för att fortsätta använda tududi Cloud, med AI-assistenten inkluderad:",
         "button": "Prenumerera"
     },
     "deletionWarning": {

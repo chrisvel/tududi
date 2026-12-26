@@ -53,7 +53,9 @@
         "afterReadOnly_one": "After that your account turns read-only for {{count}} day, so you can still export your data, and is then deleted.",
         "afterReadOnly_other": "After that your account turns read-only for {{count}} days, so you can still export your data, and is then deleted.",
         "afterFree": "After that your account moves to the free plan.",
-        "keep": "To keep using tududi Cloud as it is now, AI assistant and members included, subscribe:",
+        "team": "Pro is for one person. A Team plan lets you add members, from 3 seats up.",
+        "priceRise": "From {{date}} the price per person goes to {{monthly}} a month or {{annual}} a year. Subscribe before then to keep today's price for as long as you stay subscribed.",
+        "keep": "To keep using tududi Cloud, AI assistant included, subscribe:",
         "button": "Subscribe"
     },
     "deletionWarning": {

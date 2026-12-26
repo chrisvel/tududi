@@ -97,7 +97,20 @@ function createTranslator(requested) {
             timeZone: 'UTC',
         });
 
-    return { language, t, formatDate, dir: language === 'ar' ? 'rtl' : 'ltr' };
+    const formatMoney = (amount, currency) =>
+        new Intl.NumberFormat(intlTag(language), {
+            style: 'currency',
+            currency: currency || 'USD',
+            maximumFractionDigits: 0,
+        }).format(amount);
+
+    return {
+        language,
+        t,
+        formatDate,
+        formatMoney,
+        dir: language === 'ar' ? 'rtl' : 'ltr',
+    };
 }
 
 module.exports = {

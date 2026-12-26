@@ -58,6 +58,12 @@ const SAMPLES = {
                 endsOn: new Date(Date.now() + 3 * DAY_MS),
                 readOnlyDays: 30,
                 subscribeUrl: url('/subscription/new'),
+                priceRise: {
+                    monthly: 7,
+                    annual: 70,
+                    currency: 'EUR',
+                    from: new Date(Date.now() + 10 * DAY_MS),
+                },
             },
         },
         {

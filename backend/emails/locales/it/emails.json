@@ -60,7 +60,9 @@
         "afterReadOnly_many": "Dopodiché il tuo account passa in sola lettura per {{count}} giorni, così puoi ancora esportare i tuoi dati, e poi viene eliminato.",
         "afterReadOnly_other": "Dopodiché il tuo account passa in sola lettura per {{count}} giorni, così puoi ancora esportare i tuoi dati, e poi viene eliminato.",
         "afterFree": "Dopodiché il tuo account passa al piano gratuito.",
-        "keep": "Per continuare a usare tududi Cloud così com'è ora, Assistente IA e membri inclusi, abbonati:",
+        "team": "Pro è per una persona. Un piano Team ti permette di aggiungere membri, a partire da 3 posti.",
+        "priceRise": "Dal {{date}} il prezzo a persona passa a {{monthly}} al mese o {{annual}} all'anno. Abbonati prima per mantenere il prezzo di oggi finché resti abbonato.",
+        "keep": "Per continuare a usare tududi Cloud, Assistente IA incluso, abbonati:",
         "button": "Abbonati"
     },
     "deletionWarning": {

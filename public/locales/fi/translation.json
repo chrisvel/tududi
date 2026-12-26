@@ -2715,11 +2715,10 @@
     "readOnlyBanner": "Kokeilujaksosi on päättynyt, joten tietosi ovat vain luku -tilassa. Tilaa jatkaaksesi tududin käyttöä tai vie tietosi. Tili poistetaan {{date}}.",
     "lockedAi": "AI-avustaja kuuluu maksulliseen tilaukseen.",
     "lockedPublicNotes": "Julkiset muistiinpanolinkit kuuluvat maksulliseen tilaukseen.",
-    "lockedMembers": "Jäsenten lisääminen kuuluu maksulliseen tilaukseen.",
     "trialEnded": "Kokeilujaksosi on päättynyt",
     "onTrial": "Käytät ilmaista kokeilujaksoa",
     "readOnlyUntil": "Tietosi ovat vain luku -tilassa {{date}} asti, minkä jälkeen tili poistetaan. Tilaa jatkaaksesi tududi Cloudin käyttöä.",
-    "trialIncludes": "Kokeilujaksosi päättyy {{date}}. AI-avustaja, julkiset muistiinpanot ja jäsenten lisääminen avautuvat, kun tilaat.",
+    "trialIncludes": "Kokeilujaksosi päättyy {{date}}. Kokeilujaksoon sisältyy tekoälyavustaja pienemmällä käyttökiintiöllä ja yksi jäsen, jonka voit lisätä. Julkiset muistiinpanolinkit avautuvat, kun tilaat.",
     "backToApp": "Takaisin tududiin",
     "trialBanner": "Ilmainen kokeilu, päiviä jäljellä: {{count}}",
     "trialLock": {
@@ -2729,7 +2728,8 @@
     "whoFor": "Kenelle se on?",
     "justMe": "Vain minä (Pro)",
     "teamOf": "Enintään {{seats}} hengen tiimi",
-    "perSeat": "{{price}} per henkilö kuukaudessa, {{seats}} paikkaa sinä mukaan lukien"
+    "perSeat": "{{price}} per henkilö kuukaudessa, {{seats}} paikkaa sinä mukaan lukien",
+    "nextPrice": "Hinta per henkilö on {{date}} alkaen {{monthly}} kuukaudessa tai {{annual}} vuodessa. Tilaa ennen sitä, niin pidät tämänpäiväisen hinnan niin kauan kuin tilaus jatkuu."
   },
   "demo": {
     "opening": "Avaamassa demoa...",
