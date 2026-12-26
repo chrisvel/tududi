@@ -297,6 +297,10 @@ const authenticatedApiLimiter = rateLimit({
     skip: (req) => {
         // Skip if rate limiting is disabled
         if (!rateLimitConfig.enabled) return true;
+        // The sign-in page sends the session cookie too, so a user over this
+        // budget (many tabs polling) could not even load the login form.
+        // signInPageLimiter covers those reads per IP.
+        if (isSignInPageRequest(req)) return true;
         // Skip if not authenticated
         return !requestIdentity(req);
     },
