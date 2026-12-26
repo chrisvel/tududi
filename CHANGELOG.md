@@ -5,6 +5,8 @@ Notable changes to tududi. Versions match the git tags and the
 
 ## Unreleased
 
+## 2.1.9
+
 ### Added
 
 - The Cloud plans page and the trial reminder email announce a decided price
