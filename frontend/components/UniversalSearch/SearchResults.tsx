@@ -54,6 +54,8 @@ const SearchResults: React.FC<SearchResultsProps> = ({
     const navigate = useNavigate();
 
     useEffect(() => {
+        let cancelled = false;
+
         const fetchResults = async () => {
             if (
                 !searchQuery.trim() &&
@@ -66,6 +68,7 @@ const SearchResults: React.FC<SearchResultsProps> = ({
                 selectedExtras.length === 0
             ) {
                 setResults([]);
+                setIsLoading(false);
                 return;
             }
 
@@ -83,17 +86,22 @@ const SearchResults: React.FC<SearchResultsProps> = ({
                         selectedExtras.length > 0 ? selectedExtras : undefined,
                     scope: focusScopeParams(focus),
                 });
+                if (cancelled) return;
                 setResults(data.results);
             } catch (error) {
+                if (cancelled) return;
                 console.error('Search failed:', error);
                 setResults([]);
             } finally {
-                setIsLoading(false);
+                if (!cancelled) setIsLoading(false);
             }
         };
 
         const debounceTimer = setTimeout(fetchResults, 300);
-        return () => clearTimeout(debounceTimer);
+        return () => {
+            cancelled = true;
+            clearTimeout(debounceTimer);
+        };
     }, [
         searchQuery,
         selectedFilters,
