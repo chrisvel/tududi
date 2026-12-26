@@ -2970,7 +2970,23 @@
     },
     "durationMinutes": "{{minutes}} min",
     "durationHours": "{{hours}} h",
-    "durationHoursMinutes": "{{hours}} h {{minutes}} min"
+    "durationHoursMinutes": "{{hours}} h {{minutes}} min",
+    "firstThings": {
+      "kicker": "Nov začetek",
+      "title": "Kaj imaš v mislih?",
+      "subtitle": "Napiši eno stvar v vrstico in po vsaki pritisni Enter. Šle bodo v tvoj načrt za danes, uredi jih lahko pozneje.",
+      "inputLabel": "Nekaj, kar imaš v mislih",
+      "placeholderMore": "Še kaj?",
+      "hintSyntax": "Poskusi »Pokliči zobozdravnika #doma« ali »Pripravi proračun +Služba«.",
+      "promptWork": "Nekaj iz službe",
+      "promptHome": "Nekaj doma",
+      "promptPutOff": "Tisto, kar kar naprej odlašaš",
+      "notToday": "Ne gre na danes: je za drug dan",
+      "remove": "Odstrani",
+      "submit": "Dodaj na danes",
+      "adding": "Dodajanje...",
+      "error": "Dodajanje ni uspelo. Poskusi znova."
+    }
   },
   "capture": {
     "add": "Dodaj",

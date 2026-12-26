@@ -2962,7 +2962,23 @@
     },
     "durationMinutes": "{{minutes}} min",
     "durationHours": "{{hours}} u",
-    "durationHoursMinutes": "{{hours}} u {{minutes}} min"
+    "durationHoursMinutes": "{{hours}} u {{minutes}} min",
+    "firstThings": {
+      "kicker": "Een frisse start",
+      "title": "Waar loop je mee rond?",
+      "subtitle": "Schrijf één ding per regel en druk na elk op Enter. Ze komen op je plan voor vandaag, sorteren kan later.",
+      "inputLabel": "Iets waar je mee rondloopt",
+      "placeholderMore": "Nog iets?",
+      "hintSyntax": "Probeer \"Tandarts bellen morgen #thuis\" of \"Begroting opstellen +Werk\".",
+      "promptWork": "Iets van werk",
+      "promptHome": "Iets thuis",
+      "promptPutOff": "Dat ene wat je steeds uitstelt",
+      "notToday": "Blijft van vandaag af: het is voor een andere dag",
+      "remove": "Verwijderen",
+      "submit": "Toevoegen aan vandaag",
+      "adding": "Bezig met toevoegen...",
+      "error": "Toevoegen lukte niet. Probeer het opnieuw."
+    }
   },
   "capture": {
     "add": "Toevoegen",

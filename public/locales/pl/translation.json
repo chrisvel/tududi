@@ -2970,7 +2970,23 @@
     },
     "durationMinutes": "{{minutes}} min",
     "durationHours": "{{hours}} godz.",
-    "durationHoursMinutes": "{{hours}} godz. {{minutes}} min"
+    "durationHoursMinutes": "{{hours}} godz. {{minutes}} min",
+    "firstThings": {
+      "kicker": "Nowy początek",
+      "title": "Co chodzi ci po głowie?",
+      "subtitle": "Wpisz jedną rzecz w wierszu i naciśnij Enter po każdej. Trafią do planu na dziś, a uporządkować je możesz później.",
+      "inputLabel": "Coś, co chodzi ci po głowie",
+      "placeholderMore": "Coś jeszcze?",
+      "hintSyntax": "Spróbuj „Zadzwonić do dentysty #dom” albo „Przygotować budżet +Praca”.",
+      "promptWork": "Coś z pracy",
+      "promptHome": "Coś w domu",
+      "promptPutOff": "To, co ciągle odkładasz",
+      "notToday": "Nie trafi na dziś: jest na inny dzień",
+      "remove": "Usuń",
+      "submit": "Dodaj do dziś",
+      "adding": "Dodawanie...",
+      "error": "Nie udało się dodać. Spróbuj ponownie."
+    }
   },
   "capture": {
     "add": "Dodaj",

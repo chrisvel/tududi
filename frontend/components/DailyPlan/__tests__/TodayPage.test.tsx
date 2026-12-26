@@ -149,6 +149,57 @@ describe('TodayPage', () => {
         await waitFor(() => expect(screen.getByText('4')).toBeInTheDocument());
     });
 
+    it('asks what is on your mind when the account has no tasks yet', async () => {
+        (fetchDailyPlan as jest.Mock).mockResolvedValue({
+            date: '2026-09-24',
+            has_tasks: false,
+            plan: null,
+        });
+
+        render(<TodayPage />);
+
+        expect(
+            await screen.findByText("What's on your mind?")
+        ).toBeInTheDocument();
+        expect(screen.getByTestId('first-things-input')).toBeInTheDocument();
+        expect(screen.queryByTestId('today-unplanned')).not.toBeInTheDocument();
+        expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
+        expect(screen.queryByText('In inbox')).not.toBeInTheDocument();
+    });
+
+    it('keeps the planning card for an account that has tasks', async () => {
+        (fetchDailyPlan as jest.Mock).mockResolvedValue({
+            date: '2026-09-24',
+            has_tasks: true,
+            plan: null,
+        });
+
+        render(<TodayPage />);
+
+        expect(
+            await screen.findByText("You haven't planned today yet")
+        ).toBeInTheDocument();
+        expect(
+            screen.queryByTestId('today-first-things')
+        ).not.toBeInTheDocument();
+    });
+
+    it('keeps the planning card when the server does not say', async () => {
+        (fetchDailyPlan as jest.Mock).mockResolvedValue({
+            date: '2026-09-24',
+            plan: null,
+        });
+
+        render(<TodayPage />);
+
+        expect(
+            await screen.findByTestId('today-unplanned')
+        ).toBeInTheDocument();
+        expect(
+            screen.queryByTestId('today-first-things')
+        ).not.toBeInTheDocument();
+    });
+
     it('offers to connect a calendar when the Calendar feature is on', async () => {
         (fetchDailyPlan as jest.Mock).mockResolvedValue({
             date: '2026-09-24',

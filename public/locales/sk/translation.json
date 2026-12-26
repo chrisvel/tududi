@@ -2978,7 +2978,23 @@
         },
         "durationMinutes": "{{minutes}} min",
         "durationHours": "{{hours}} h",
-        "durationHoursMinutes": "{{hours}} h {{minutes}} min"
+        "durationHoursMinutes": "{{hours}} h {{minutes}} min",
+        "firstThings": {
+            "kicker": "Nový začiatok",
+            "title": "Čo máš na mysli?",
+            "subtitle": "Napíš jednu vec na riadok a po každej stlač Enter. Pôjdu do tvojho plánu na dnes a roztriediť ich môžeš neskôr.",
+            "inputLabel": "Niečo, čo máš na mysli",
+            "placeholderMore": "Ešte niečo?",
+            "hintSyntax": "Skús „Zavolať zubárovi #doma“ alebo „Pripraviť rozpočet +Práca“.",
+            "promptWork": "Niečo z práce",
+            "promptHome": "Niečo doma",
+            "promptPutOff": "To, čo stále odkladáš",
+            "notToday": "Nepôjde na dnes: je to na iný deň",
+            "remove": "Odstrániť",
+            "submit": "Pridať na dnes",
+            "adding": "Pridáva sa...",
+            "error": "Nepodarilo sa pridať. Skús to znova."
+        }
     },
     "relations": {
         "title": "Vzťahy",

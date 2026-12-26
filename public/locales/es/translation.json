@@ -2952,7 +2952,23 @@
     },
     "durationMinutes": "{{minutes}} min",
     "durationHours": "{{hours}} h",
-    "durationHoursMinutes": "{{hours}} h {{minutes}} min"
+    "durationHoursMinutes": "{{hours}} h {{minutes}} min",
+    "firstThings": {
+      "kicker": "Un nuevo comienzo",
+      "title": "¿Qué tienes en mente?",
+      "subtitle": "Escribe una cosa por línea y pulsa Intro después de cada una. Irán a tu plan de hoy y podrás ordenarlas más tarde.",
+      "inputLabel": "Algo que tienes en mente",
+      "placeholderMore": "¿Algo más?",
+      "hintSyntax": "Prueba \"Llamar al dentista mañana #casa\" o \"Preparar el presupuesto +Trabajo\".",
+      "promptWork": "Algo del trabajo",
+      "promptHome": "Algo de casa",
+      "promptPutOff": "Eso que sigues posponiendo",
+      "notToday": "Queda fuera de hoy: es para otro día",
+      "remove": "Quitar",
+      "submit": "Añadir a hoy",
+      "adding": "Añadiendo...",
+      "error": "No se pudieron añadir. Inténtalo de nuevo."
+    }
   },
   "capture": {
     "add": "Añadir",

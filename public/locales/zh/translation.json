@@ -2960,7 +2960,23 @@
     },
     "durationMinutes": "{{minutes}}分钟",
     "durationHours": "{{hours}}小时",
-    "durationHoursMinutes": "{{hours}}小时{{minutes}}分钟"
+    "durationHoursMinutes": "{{hours}}小时{{minutes}}分钟",
+    "firstThings": {
+      "kicker": "全新开始",
+      "title": "你在想什么？",
+      "subtitle": "每行写一件事，每写完一件按回车。它们会进入你今天的计划，稍后再整理也可以。",
+      "inputLabel": "你在想的事",
+      "placeholderMore": "还有别的吗？",
+      "hintSyntax": "试试“明天 给牙医打电话 #家”或“做预算 +工作”。",
+      "promptWork": "工作上的事",
+      "promptHome": "家里的事",
+      "promptPutOff": "你一直在拖延的那件事",
+      "notToday": "不放进今天：这是另一天的事",
+      "remove": "移除",
+      "submit": "添加到今天",
+      "adding": "正在添加...",
+      "error": "无法添加，请重试。"
+    }
   },
   "capture": {
     "add": "添加",
