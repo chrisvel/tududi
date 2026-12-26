@@ -61,6 +61,10 @@ const SAMPLES = {
         trialEndsOn: new Date(Date.now() + 5 * DAY),
     },
     comeBack: { url: 'https://example.com/today/plan' },
+    nextMorning: {
+        url: 'https://example.com/today',
+        trialEndsOn: new Date(Date.now() + 6 * DAY),
+    },
     notification: { title: 'Due', message: 'A task is due' },
     securityNotice: {
         event: 'mfaEnabled',

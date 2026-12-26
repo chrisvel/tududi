@@ -78,6 +78,13 @@
         "button": "Rencanakan hari ini",
         "outro": "Kami tidak akan mengirim email seperti ini lagi sampai Anda kembali."
     },
+    "nextMorning": {
+        "subject": "Dua menit untuk hari ini?",
+        "intro": "Kemarin Anda menyiapkan tududi. Pagi ini saat yang tepat untuk meluangkan dua menit.",
+        "tip": "Buka Hari Ini dan tuliskan beberapa hal yang ingin Anda selesaikan, satu per baris. Itulah rencana Anda untuk hari ini, dan yang lainnya bisa menunggu.",
+        "button": "Buka Hari Ini",
+        "outro": "Ini satu-satunya email seperti ini yang akan kami kirim."
+    },
     "securityNotice": {
         "mfaEnabled": {
             "subject": "Verifikasi dua langkah aktif",

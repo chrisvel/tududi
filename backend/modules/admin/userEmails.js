@@ -171,6 +171,29 @@ const EMAILS = [
         },
     },
     {
+        key: 'nextMorning',
+        email: 'nextMorning',
+        hostedOnly: true,
+        applies: async ({ user }) => {
+            const reason = await engagement.whyNot(user);
+            if (reason) return reason;
+            if (
+                (await engagement.lastSent('nextMorning', [user.id])).has(
+                    user.id
+                )
+            ) {
+                return 'Already sent; it goes out once';
+            }
+            const empty = await engagement.lastSent('emptyAccount', [user.id]);
+            return empty.has(user.id)
+                ? 'The empty account email already went out'
+                : null;
+        },
+        vars: ({ user }) => engagement.nextMorningVars(user),
+        send: async ({ user }, adminId) =>
+            engagement.sendNextMorning(user, { triggeredBy: adminId }),
+    },
+    {
         key: 'emptyAccount',
         email: 'emptyAccount',
         hostedOnly: true,
@@ -180,7 +203,11 @@ const EMAILS = [
             const active = await engagement.lastActivity([user.id]);
             if (active.has(user.id)) return 'They have already made something';
             const sent = await engagement.lastSent('emptyAccount', [user.id]);
-            return sent.has(user.id) ? 'Already sent; it goes out once' : null;
+            if (sent.has(user.id)) return 'Already sent; it goes out once';
+            const morning = await engagement.lastSent('nextMorning', [user.id]);
+            return morning.has(user.id)
+                ? 'The next-morning email already went out'
+                : null;
         },
         vars: ({ user }) => engagement.emptyAccountVars(user),
         send: async ({ user }, adminId) =>

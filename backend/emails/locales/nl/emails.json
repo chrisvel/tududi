@@ -85,6 +85,13 @@
         "button": "Plan vandaag",
         "outro": "We sturen je geen nieuwe e-mail als deze tot je weer bent langs geweest."
     },
+    "nextMorning": {
+        "subject": "Twee minuten voor vandaag?",
+        "intro": "Gisteren heb je tududi ingesteld. Vanochtend is een goed moment om er twee minuten aan te besteden.",
+        "tip": "Open Vandaag en schrijf de paar dingen op die je wilt doen, één per regel. Dat is je plan voor de dag, de rest kan wachten.",
+        "button": "Vandaag openen",
+        "outro": "Dit is de enige e-mail van deze soort die we je sturen."
+    },
     "securityNotice": {
         "mfaEnabled": {
             "subject": "Tweestapsverificatie staat aan",

@@ -85,6 +85,13 @@
         "button": "Planlæg i dag",
         "outro": "Vi sender ikke flere af disse, før du har været tilbage."
     },
+    "nextMorning": {
+        "subject": "To minutter til i dag?",
+        "intro": "I går satte du tududi op. I morges er et godt tidspunkt at give det to minutter.",
+        "tip": "Åbn I dag, og skriv de få ting ned, du vil have gjort, én pr. linje. Det er din plan for dagen, og alt andet kan vente.",
+        "button": "Åbn I dag",
+        "outro": "Det er den eneste e-mail af denne slags, vi sender."
+    },
     "securityNotice": {
         "mfaEnabled": {
             "subject": "Totrinsbekræftelse er slået til",

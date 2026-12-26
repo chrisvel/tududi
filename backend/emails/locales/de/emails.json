@@ -85,6 +85,13 @@
         "button": "Heute planen",
         "outro": "Wir schicken Ihnen keine weitere E-Mail dieser Art, bis Sie wieder vorbeigeschaut haben."
     },
+    "nextMorning": {
+        "subject": "Zwei Minuten für heute?",
+        "intro": "Gestern haben Sie tududi eingerichtet. Heute Morgen ist ein guter Moment, ihm zwei Minuten zu geben.",
+        "tip": "Öffnen Sie Heute und schreiben Sie die paar Dinge auf, die Sie erledigen möchten, eines pro Zeile. Das ist Ihr Plan für den Tag, alles andere kann warten.",
+        "button": "Heute öffnen",
+        "outro": "Das ist die einzige E-Mail dieser Art, die wir Ihnen schicken."
+    },
     "securityNotice": {
         "mfaEnabled": {
             "subject": "Zwei-Faktor-Anmeldung ist an",

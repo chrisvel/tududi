@@ -85,6 +85,13 @@
         "button": "Bugünü planla",
         "outro": "Siz geri dönene kadar bu türden başka bir e-posta göndermeyeceğiz."
     },
+    "nextMorning": {
+        "subject": "Bugün için iki dakika?",
+        "intro": "Dün tududi'yi kurdunuz. Bu sabah ona iki dakika ayırmak için iyi bir zaman.",
+        "tip": "Bugün'ü açın ve yapmak istediğiniz birkaç şeyi her satıra bir tane olacak şekilde yazın. Günlük planınız bu, gerisi bekleyebilir.",
+        "button": "Bugün'ü aç",
+        "outro": "Bu türden göndereceğimiz tek e-posta bu."
+    },
     "securityNotice": {
         "mfaEnabled": {
             "subject": "İki adımlı doğrulama açık",

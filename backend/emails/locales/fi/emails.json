@@ -85,6 +85,13 @@
         "button": "Suunnittele päivä",
         "outro": "Emme lähetä toista tällaista viestiä ennen kuin olet käynyt takaisin."
     },
+    "nextMorning": {
+        "subject": "Kaksi minuuttia tälle päivälle?",
+        "intro": "Eilen otit tududin käyttöön. Tämä aamu on hyvä hetki antaa sille kaksi minuuttia.",
+        "tip": "Avaa Tänään ja kirjoita ylös ne muutamat asiat, jotka haluat saada tehdyksi, yksi riville. Se on päiväsi suunnitelma, ja kaikki muu voi odottaa.",
+        "button": "Avaa Tänään",
+        "outro": "Tämä on ainoa tällainen sähköposti, jonka lähetämme."
+    },
     "securityNotice": {
         "mfaEnabled": {
             "subject": "Kaksivaiheinen tunnistautuminen on käytössä",

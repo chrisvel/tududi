@@ -99,6 +99,13 @@
         "button": "Naplánovať deň",
         "outro": "Ďalší takýto e-mail vám nepošleme, kým sa nevrátite."
     },
+    "nextMorning": {
+        "subject": "Dve minúty na dnes?",
+        "intro": "Včera ste si nastavili tududi. Dnešné ráno je dobrá chvíľa venovať mu dve minúty.",
+        "tip": "Otvorte Dnes a zapíšte si tých pár vecí, ktoré chcete stihnúť, každú na jeden riadok. To je váš plán na deň a všetko ostatné môže počkať.",
+        "button": "Otvoriť Dnes",
+        "outro": "Toto je jediný e-mail tohto druhu, ktorý vám pošleme."
+    },
     "securityNotice": {
         "mfaEnabled": {
             "subject": "Dvojfaktorové overenie je zapnuté",
