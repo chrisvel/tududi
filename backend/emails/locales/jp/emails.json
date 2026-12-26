@@ -46,7 +46,9 @@
         "endsInDays_other": "tududi Cloud のトライアルは {{count}} 日後の {{date}} に終了します。",
         "afterReadOnly_other": "その後、アカウントは {{count}} 日間読み取り専用になり（その間もデータをエクスポートできます）、その後削除されます。",
         "afterFree": "その後、アカウントは無料プランに移行します。",
-        "keep": "AIアシスタントやメンバーも含め、今と同じように tududi Cloud を使い続けるには、購読してください：",
+        "team": "Pro は 1 人用です。チームプランならメンバーを追加できます（3 席から）。",
+        "priceRise": "{{date}} から 1 人あたりの価格は月 {{monthly}} または年 {{annual}} になります。それまでに購読すれば、購読を続ける限り今の価格のままです。",
+        "keep": "AIアシスタントも含めて tududi Cloud を使い続けるには、購読してください：",
         "button": "購読する"
     },
     "deletionWarning": {

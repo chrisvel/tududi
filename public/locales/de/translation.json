@@ -2724,11 +2724,10 @@
     "readOnlyBanner": "Ihre Testphase ist abgelaufen, Ihre Daten sind jetzt schreibgeschützt. Abonnieren Sie, um tududi weiter zu nutzen, oder exportieren Sie Ihre Daten. Das Konto wird am {{date}} gelöscht.",
     "lockedAi": "Der KI-Assistent ist Teil des kostenpflichtigen Plans.",
     "lockedPublicNotes": "Öffentliche Notiz-Links sind Teil des kostenpflichtigen Plans.",
-    "lockedMembers": "Das Hinzufügen von Mitgliedern ist Teil des kostenpflichtigen Plans.",
     "trialEnded": "Ihre Testphase ist abgelaufen",
     "onTrial": "Sie nutzen die kostenlose Testphase",
     "readOnlyUntil": "Ihre Daten sind bis zum {{date}} schreibgeschützt, danach wird das Konto gelöscht. Abonnieren Sie, um tududi Cloud weiter zu nutzen.",
-    "trialIncludes": "Ihre Testphase endet am {{date}}. KI-Assistent, öffentliche Notizen und das Hinzufügen von Mitgliedern werden mit einem Abonnement freigeschaltet.",
+    "trialIncludes": "Ihre Testphase endet am {{date}}. Die Testphase enthält den KI-Assistenten mit einem kleineren Kontingent und ein Mitglied, das Sie hinzufügen können. Öffentliche Notizlinks werden freigeschaltet, sobald Sie abonnieren.",
     "backToApp": "Zurück zu tududi",
     "trialBanner": "Kostenlose Testphase, verbleibende Tage: {{count}}",
     "trialLock": {
@@ -2738,7 +2737,8 @@
     "whoFor": "Für wen ist es?",
     "justMe": "Nur ich (Pro)",
     "teamOf": "Ein Team mit bis zu {{seats}} Personen",
-    "perSeat": "{{price}} pro Person im Monat, {{seats}} Plätze inklusive dir"
+    "perSeat": "{{price}} pro Person im Monat, {{seats}} Plätze inklusive dir",
+    "nextPrice": "Ab {{date}} steigt der Preis pro Person auf {{monthly}} im Monat oder {{annual}} im Jahr. Abonnieren Sie vorher, um den heutigen Preis zu behalten, solange Sie abonniert bleiben."
   },
   "demo": {
     "opening": "Öffne die Demo...",

@@ -46,7 +46,9 @@
         "endsInDays_other": "您的 tududi Cloud 试用将在 {{count}} 天后（{{date}}）结束。",
         "afterReadOnly_other": "之后，您的账户将进入只读状态 {{count}} 天，期间您仍可导出数据，随后账户将被删除。",
         "afterFree": "之后，您的账户将转为免费方案。",
-        "keep": "如需继续像现在这样使用 tududi Cloud（包括 AI 助手和成员），请订阅：",
+        "team": "Pro 仅供一人使用。团队套餐可让您添加成员，3 个席位起。",
+        "priceRise": "自 {{date}} 起，每人价格将调整为每月 {{monthly}} 或每年 {{annual}}。在此之前订阅，只要持续订阅即可一直保持今天的价格。",
+        "keep": "如需继续使用 tududi Cloud（包括 AI 助手），请订阅：",
         "button": "订阅"
     },
     "deletionWarning": {

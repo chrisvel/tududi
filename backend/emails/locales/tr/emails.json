@@ -53,7 +53,9 @@
         "afterReadOnly_one": "Bundan sonra hesabınız {{count}} gün boyunca salt okunur olur, böylece verilerinizi yine de dışa aktarabilirsiniz; ardından silinir.",
         "afterReadOnly_other": "Bundan sonra hesabınız {{count}} gün boyunca salt okunur olur, böylece verilerinizi yine de dışa aktarabilirsiniz; ardından silinir.",
         "afterFree": "Bundan sonra hesabınız ücretsiz plana geçer.",
-        "keep": "tududi Cloud'u yapay zeka asistanı ve üyeler dahil şimdiki gibi kullanmaya devam etmek için abone olun:",
+        "team": "Pro tek kişiliktir. Ekip planı, 3 koltuktan başlayarak üye eklemenizi sağlar.",
+        "priceRise": "{{date}} tarihinden itibaren kişi başı fiyat aylık {{monthly}} ya da yıllık {{annual}} olacak. Bugünkü fiyatı abone kaldığınız sürece korumak için bu tarihten önce abone olun.",
+        "keep": "tududi Cloud'u yapay zeka asistanı dahil kullanmaya devam etmek için abone olun:",
         "button": "Abone ol"
     },
     "deletionWarning": {

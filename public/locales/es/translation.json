@@ -2705,11 +2705,10 @@
     "readOnlyBanner": "Tu prueba ha terminado, así que tus datos son de solo lectura. Suscríbete para seguir usando tududi o exporta tus datos. La cuenta se eliminará el {{date}}.",
     "lockedAi": "El asistente de IA forma parte del plan de pago.",
     "lockedPublicNotes": "Los enlaces públicos de notas forman parte del plan de pago.",
-    "lockedMembers": "Añadir miembros forma parte del plan de pago.",
     "trialEnded": "Tu prueba ha terminado",
     "onTrial": "Estás en la prueba gratuita",
     "readOnlyUntil": "Tus datos son de solo lectura hasta el {{date}}; después la cuenta se eliminará. Suscríbete para seguir usando tududi Cloud.",
-    "trialIncludes": "Tu prueba termina el {{date}}. El asistente de IA, las notas públicas y añadir miembros se desbloquean al suscribirte.",
+    "trialIncludes": "Tu prueba termina el {{date}}. La prueba incluye el asistente de IA con un límite menor y un miembro que puedes añadir. Los enlaces públicos a notas se activan cuando te suscribes.",
     "backToApp": "Volver a tududi",
     "trialBanner": "Prueba gratuita, días restantes: {{count}}",
     "trialLock": {
@@ -2719,7 +2718,8 @@
     "whoFor": "¿Para quién es?",
     "justMe": "Solo yo (Pro)",
     "teamOf": "Un equipo de hasta {{seats}} personas",
-    "perSeat": "{{price}} por persona al mes, {{seats}} plazas contándote a ti"
+    "perSeat": "{{price}} por persona al mes, {{seats}} plazas contándote a ti",
+    "nextPrice": "A partir del {{date}} el precio por persona pasa a {{monthly}} al mes o {{annual}} al año. Suscríbete antes para mantener el precio de hoy mientras sigas suscrito."
   },
   "demo": {
     "opening": "Abriendo la demostración...",

@@ -46,7 +46,9 @@
         "endsInDays_other": "Uji coba tududi Cloud Anda berakhir dalam {{count}} hari, pada {{date}}.",
         "afterReadOnly_other": "Setelah itu akun Anda menjadi hanya-baca selama {{count}} hari, sehingga Anda masih bisa mengekspor data, lalu akun akan dihapus.",
         "afterFree": "Setelah itu akun Anda pindah ke paket gratis.",
-        "keep": "Untuk terus menggunakan tududi Cloud seperti sekarang, termasuk Asisten AI dan anggota, berlanggananlah:",
+        "team": "Pro untuk satu orang. Paket Tim memungkinkan Anda menambah anggota, mulai dari 3 kursi.",
+        "priceRise": "Mulai {{date}} harga per orang menjadi {{monthly}} per bulan atau {{annual}} per tahun. Berlangganan sebelum itu untuk mempertahankan harga hari ini selama Anda tetap berlangganan.",
+        "keep": "Untuk terus menggunakan tududi Cloud, termasuk Asisten AI, berlanggananlah:",
         "button": "Berlangganan"
     },
     "deletionWarning": {

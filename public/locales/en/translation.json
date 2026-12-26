@@ -3064,11 +3064,10 @@
     "readOnlyBanner": "Your trial has ended, so your data is read-only. Subscribe to keep using tududi, or export your data. The account will be deleted on {{date}}.",
     "lockedAi": "The AI assistant is part of the paid plan.",
     "lockedPublicNotes": "Public note links are part of the paid plan.",
-    "lockedMembers": "Adding members is part of the paid plan.",
     "trialEnded": "Your trial has ended",
     "onTrial": "You are on the free trial",
     "readOnlyUntil": "Your data is read-only until {{date}}, then the account is deleted. Subscribe to keep using tududi Cloud.",
-    "trialIncludes": "Your trial ends on {{date}}. The AI assistant, public notes and adding members unlock when you subscribe.",
+    "trialIncludes": "Your trial ends on {{date}}. It includes the AI assistant with a smaller allowance and one member you can add. Public note links open once you subscribe.",
     "backToApp": "Back to tududi",
     "trialBanner_one": "You're on the free trial, {{count}} day left",
     "trialBanner_other": "You're on the free trial, {{count}} days left",
@@ -3082,7 +3081,8 @@
     "whoFor": "Who is it for?",
     "justMe": "Just me (Pro)",
     "teamOf": "A team of up to {{seats}} people",
-    "perSeat": "{{price}} per person a month, {{seats}} seats including you"
+    "perSeat": "{{price}} per person a month, {{seats}} seats including you",
+    "nextPrice": "From {{date}} the price per person goes to {{monthly}} a month or {{annual}} a year. Subscribe before then to keep today's price for as long as you stay subscribed."
   },
   "demo": {
     "opening": "Opening the demo...",

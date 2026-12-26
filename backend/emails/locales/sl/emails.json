@@ -67,7 +67,9 @@
         "afterReadOnly_few": "Nato bo vaš račun {{count}} dni samo za branje, da lahko še izvozite svoje podatke, potem pa bo izbrisan.",
         "afterReadOnly_other": "Nato bo vaš račun {{count}} dni samo za branje, da lahko še izvozite svoje podatke, potem pa bo izbrisan.",
         "afterFree": "Nato vaš račun preide na brezplačni paket.",
-        "keep": "Če želite tududi Cloud še naprej uporabljati tako kot zdaj, z AI pomočnikom in člani, se naročite:",
+        "team": "Pro je za eno osebo. S paketom Ekipa lahko dodajate člane, od 3 mest naprej.",
+        "priceRise": "Od {{date}} bo cena na osebo {{monthly}} na mesec ali {{annual}} na leto. Naročite se prej, da ohranite današnjo ceno, dokler ostanete naročeni.",
+        "keep": "Če želite tududi Cloud še naprej uporabljati, vključno z AI pomočnikom, se naročite:",
         "button": "Naroči se"
     },
     "deletionWarning": {

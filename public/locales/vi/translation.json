@@ -2713,11 +2713,10 @@
     "readOnlyBanner": "Thời gian dùng thử đã kết thúc nên dữ liệu của bạn chỉ có thể xem. Hãy đăng ký để tiếp tục dùng tududi hoặc xuất dữ liệu của bạn. Tài khoản sẽ bị xóa vào {{date}}.",
     "lockedAi": "Trợ lý AI thuộc gói trả phí.",
     "lockedPublicNotes": "Liên kết ghi chú công khai thuộc gói trả phí.",
-    "lockedMembers": "Thêm thành viên thuộc gói trả phí.",
     "trialEnded": "Thời gian dùng thử đã kết thúc",
     "onTrial": "Bạn đang dùng thử miễn phí",
     "readOnlyUntil": "Dữ liệu của bạn chỉ có thể xem đến {{date}}, sau đó tài khoản sẽ bị xóa. Hãy đăng ký để tiếp tục dùng tududi Cloud.",
-    "trialIncludes": "Thời gian dùng thử kết thúc vào {{date}}. Trợ lý AI, ghi chú công khai và thêm thành viên sẽ mở khi bạn đăng ký.",
+    "trialIncludes": "Thời gian dùng thử kết thúc vào {{date}}. Bản dùng thử có trợ lý AI với hạn mức thấp hơn và một thành viên bạn có thể thêm. Liên kết ghi chú công khai sẽ mở khi bạn đăng ký.",
     "backToApp": "Quay lại tududi",
     "trialBanner": "Dùng thử miễn phí, số ngày còn lại: {{count}}",
     "trialLock": {
@@ -2727,7 +2726,8 @@
     "whoFor": "Dành cho ai?",
     "justMe": "Chỉ mình tôi (Pro)",
     "teamOf": "Nhóm tối đa {{seats}} người",
-    "perSeat": "{{price}} mỗi người mỗi tháng, {{seats}} chỗ tính cả bạn"
+    "perSeat": "{{price}} mỗi người mỗi tháng, {{seats}} chỗ tính cả bạn",
+    "nextPrice": "Từ {{date}}, giá mỗi người sẽ là {{monthly}} mỗi tháng hoặc {{annual}} mỗi năm. Đăng ký trước ngày đó để giữ giá hôm nay trong suốt thời gian bạn còn đăng ký."
   },
   "demo": {
     "opening": "Đang mở bản demo...",

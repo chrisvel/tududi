@@ -60,7 +60,9 @@
         "afterReadOnly_few": "După aceea, contul tău devine doar în citire timp de {{count}} zile, ca să îți poți exporta datele, apoi este șters.",
         "afterReadOnly_other": "După aceea, contul tău devine doar în citire timp de {{count}} de zile, ca să îți poți exporta datele, apoi este șters.",
         "afterFree": "După aceea, contul tău trece la planul gratuit.",
-        "keep": "Pentru a folosi în continuare tududi Cloud așa cum este acum, cu asistentul AI și membrii incluși, abonează-te:",
+        "team": "Pro este pentru o singură persoană. Un plan Echipă îți permite să adaugi membri, de la 3 locuri în sus.",
+        "priceRise": "Din {{date}} prețul pe persoană devine {{monthly}} pe lună sau {{annual}} pe an. Abonează-te înainte ca să păstrezi prețul de azi cât timp rămâi abonat.",
+        "keep": "Pentru a folosi în continuare tududi Cloud, cu asistentul AI inclus, abonează-te:",
         "button": "Abonează-te"
     },
     "deletionWarning": {

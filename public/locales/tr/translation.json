@@ -2715,11 +2715,10 @@
     "readOnlyBanner": "Deneme süreniz sona erdi, bu yüzden verileriniz salt okunur. tududi'yi kullanmaya devam etmek için abone olun veya verilerinizi dışa aktarın. Hesap {{date}} tarihinde silinecek.",
     "lockedAi": "Yapay zeka asistanı ücretli planın bir parçasıdır.",
     "lockedPublicNotes": "Herkese açık not bağlantıları ücretli planın bir parçasıdır.",
-    "lockedMembers": "Üye eklemek ücretli planın bir parçasıdır.",
     "trialEnded": "Deneme süreniz sona erdi",
     "onTrial": "Ücretsiz deneme sürecindesiniz",
     "readOnlyUntil": "Verileriniz {{date}} tarihine kadar salt okunur, ardından hesap silinir. tududi Cloud'u kullanmaya devam etmek için abone olun.",
-    "trialIncludes": "Deneme süreniz {{date}} tarihinde bitiyor. Yapay zeka asistanı, herkese açık notlar ve üye ekleme abone olduğunuzda açılır.",
+    "trialIncludes": "Deneme süreniz {{date}} tarihinde bitiyor. Deneme süresi, daha küçük bir kullanım hakkıyla AI asistanını ve ekleyebileceğiniz bir üyeyi içerir. Herkese açık not bağlantıları abone olunca açılır.",
     "backToApp": "tududi'ye dön",
     "trialBanner": "Ücretsiz deneme, kalan gün: {{count}}",
     "trialLock": {
@@ -2729,7 +2728,8 @@
     "whoFor": "Kimin için?",
     "justMe": "Sadece ben (Pro)",
     "teamOf": "En fazla {{seats}} kişilik bir ekip",
-    "perSeat": "Kişi başı aylık {{price}}, siz dahil {{seats}} koltuk"
+    "perSeat": "Kişi başı aylık {{price}}, siz dahil {{seats}} koltuk",
+    "nextPrice": "{{date}} tarihinden itibaren kişi başı fiyat aylık {{monthly}} ya da yıllık {{annual}} olacak. Bugünkü fiyatı abone kaldığınız sürece korumak için bu tarihten önce abone olun."
   },
   "demo": {
     "opening": "Demoyu açıyor...",

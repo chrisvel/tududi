@@ -46,7 +46,9 @@
         "endsInDays_other": "Thời gian dùng thử tududi Cloud của bạn kết thúc sau {{count}} ngày, vào {{date}}.",
         "afterReadOnly_other": "Sau đó, tài khoản của bạn sẽ chuyển sang chế độ chỉ đọc trong {{count}} ngày để bạn vẫn có thể xuất dữ liệu, rồi sẽ bị xóa.",
         "afterFree": "Sau đó, tài khoản của bạn sẽ chuyển sang gói miễn phí.",
-        "keep": "Để tiếp tục dùng tududi Cloud như hiện tại, bao gồm trợ lý AI và thành viên, hãy đăng ký gói:",
+        "team": "Pro dành cho một người. Gói Nhóm cho phép bạn thêm thành viên, từ 3 chỗ trở lên.",
+        "priceRise": "Từ {{date}}, giá mỗi người sẽ là {{monthly}} mỗi tháng hoặc {{annual}} mỗi năm. Đăng ký trước ngày đó để giữ giá hôm nay trong suốt thời gian bạn còn đăng ký.",
+        "keep": "Để tiếp tục dùng tududi Cloud, bao gồm trợ lý AI, hãy đăng ký gói:",
         "button": "Đăng ký"
     },
     "deletionWarning": {

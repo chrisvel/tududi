@@ -60,7 +60,9 @@
         "afterReadOnly_many": "Ensuite, votre compte passe en lecture seule pendant {{count}} jours, pour que vous puissiez encore exporter vos données, puis il est supprimé.",
         "afterReadOnly_other": "Ensuite, votre compte passe en lecture seule pendant {{count}} jours, pour que vous puissiez encore exporter vos données, puis il est supprimé.",
         "afterFree": "Ensuite, votre compte passe à l'offre gratuite.",
-        "keep": "Pour continuer à utiliser tududi Cloud comme aujourd'hui, assistant IA et membres compris, abonnez-vous :",
+        "team": "Pro est pour une personne. Un forfait Équipe vous permet d'ajouter des membres, à partir de 3 places.",
+        "priceRise": "À partir du {{date}}, le prix par personne passe à {{monthly}} par mois ou {{annual}} par an. Abonnez-vous avant pour garder le prix d'aujourd'hui aussi longtemps que vous restez abonné.",
+        "keep": "Pour continuer à utiliser tududi Cloud, assistant IA compris, abonnez-vous :",
         "button": "S'abonner"
     },
     "deletionWarning": {

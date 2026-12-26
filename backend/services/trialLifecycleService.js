@@ -6,6 +6,7 @@ const entitlements = require('./entitlementsService');
 const { isAdmin } = require('./rolesService');
 const { logError, logInfo } = require('./logService');
 const { deliver } = require('./emailDeliveryService');
+const { upcomingPrice } = require('./pricingService');
 
 // The end of a Cloud trial that nobody paid for: reminders while it runs,
 // then a warning email a week before the account is deleted, and the
@@ -162,6 +163,7 @@ async function deleteExpiredTrials({ now = new Date() } = {}) {
 const TRIAL_REMINDER_DAYS = [3, 1];
 
 function trialReminderVars(daysLeft, endsOn) {
+    const rise = upcomingPrice();
     const base = getConfig().frontendUrl.replace(/\/$/, '');
     return {
         daysLeft,
@@ -170,6 +172,10 @@ function trialReminderVars(daysLeft, endsOn) {
             ? (getConfig().hosted.trialReadOnlyDays ?? 30)
             : null,
         subscribeUrl: `${base}/subscription/new`,
+        priceRise: rise && {
+            ...rise,
+            currency: getConfig().pricing.currency,
+        },
     };
 }
 

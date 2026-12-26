@@ -2713,11 +2713,10 @@
     "readOnlyBanner": "체험 기간이 끝나 데이터가 읽기 전용이 되었습니다. tududi를 계속 사용하려면 구독하거나 데이터를 내보내세요. 계정은 {{date}}에 삭제됩니다.",
     "lockedAi": "AI 어시스턴트는 유료 플랜에 포함됩니다.",
     "lockedPublicNotes": "공개 노트 링크는 유료 플랜에 포함됩니다.",
-    "lockedMembers": "멤버 추가는 유료 플랜에 포함됩니다.",
     "trialEnded": "체험 기간이 끝났습니다",
     "onTrial": "무료 체험 중입니다",
     "readOnlyUntil": "데이터는 {{date}}까지 읽기 전용이며, 그 후 계정이 삭제됩니다. tududi Cloud를 계속 사용하려면 구독하세요.",
-    "trialIncludes": "체험 기간은 {{date}}에 끝납니다. AI 어시스턴트, 공개 노트, 멤버 추가는 구독하면 사용할 수 있습니다.",
+    "trialIncludes": "체험 기간은 {{date}}에 끝납니다. 체험판에는 사용량이 더 적은 AI 어시스턴트와 추가할 수 있는 멤버 1명이 포함됩니다. 공개 노트 링크는 구독하면 열립니다.",
     "backToApp": "tududi로 돌아가기",
     "trialBanner": "무료 체험 중, 남은 일수: {{count}}",
     "trialLock": {
@@ -2727,7 +2726,8 @@
     "whoFor": "누가 쓰나요?",
     "justMe": "나만 (Pro)",
     "teamOf": "최대 {{seats}}명의 팀",
-    "perSeat": "1인당 월 {{price}}, 나를 포함해 {{seats}}석"
+    "perSeat": "1인당 월 {{price}}, 나를 포함해 {{seats}}석",
+    "nextPrice": "{{date}}부터 1인당 가격이 월 {{monthly}} 또는 연 {{annual}}로 바뀝니다. 그 전에 구독하면 구독을 유지하는 동안 오늘 가격이 그대로 적용됩니다."
   },
   "demo": {
     "opening": "데모를 여는 중...",

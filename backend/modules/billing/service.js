@@ -4,6 +4,7 @@ const { getConfig } = require('../../config/config');
 const { getPlans } = require('../../config/plans');
 const entitlements = require('../../services/entitlementsService');
 const seats = require('../../services/seatsService');
+const { upcomingPrice } = require('../../services/pricingService');
 const { logError, logInfo } = require('../../services/logService');
 const { isAdmin } = require('../../services/rolesService');
 const repository = require('./repository');
@@ -83,6 +84,8 @@ class BillingService {
                 currency: getConfig().pricing.currency,
                 monthly: getConfig().pricing.monthly,
                 annual: getConfig().pricing.annual,
+                // A decided rise that has not started yet, or null.
+                next: upcomingPrice(),
             },
             provider: {
                 name: manager.name,

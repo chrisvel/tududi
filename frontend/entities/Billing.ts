@@ -66,7 +66,13 @@ export interface BillingStatus {
     // are taken, the owner included.
     seats?: { members: number; used: number; seats: number } | null;
     billing_configured: boolean;
-    pricing: { currency: string; monthly: number; annual: number };
+    pricing: {
+        currency: string;
+        monthly: number;
+        annual: number;
+        // A decided price rise that has not started yet.
+        next?: { monthly: number; annual: number; from: string } | null;
+    };
     provider: { name: string; display_name: string };
     checkout_available: boolean;
     portal_available: boolean;

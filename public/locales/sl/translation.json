@@ -2723,11 +2723,10 @@
     "readOnlyBanner": "Preizkusno obdobje se je izteklo, zato so vaši podatki samo za branje. Naročite se, da boste tududi lahko še naprej uporabljali, ali izvozite podatke. Račun bo izbrisan {{date}}.",
     "lockedAi": "Pomočnik AI je del plačljivega paketa.",
     "lockedPublicNotes": "Javne povezave do zapiskov so del plačljivega paketa.",
-    "lockedMembers": "Dodajanje članov je del plačljivega paketa.",
     "trialEnded": "Preizkusno obdobje se je izteklo",
     "onTrial": "Uporabljate brezplačno preizkusno obdobje",
     "readOnlyUntil": "Vaši podatki so samo za branje do {{date}}, nato bo račun izbrisan. Naročite se, da boste tududi Cloud lahko še naprej uporabljali.",
-    "trialIncludes": "Preizkusno obdobje se izteče {{date}}. Pomočnik AI, javni zapiski in dodajanje članov se odklenejo z naročnino.",
+    "trialIncludes": "Preizkusno obdobje se izteče {{date}}. Preizkus vključuje pomočnika AI z manjšo količino uporabe in enega člana, ki ga lahko dodate. Javne povezave do zapiskov se odprejo, ko se naročite.",
     "backToApp": "Nazaj v tududi",
     "trialBanner": "Brezplačni preizkus, preostali dnevi: {{count}}",
     "trialLock": {
@@ -2737,7 +2736,8 @@
     "whoFor": "Za koga je?",
     "justMe": "Samo jaz (Pro)",
     "teamOf": "Ekipa do {{seats}} oseb",
-    "perSeat": "{{price}} na osebo na mesec, mesta: {{seats}}, vključno z vami"
+    "perSeat": "{{price}} na osebo na mesec, mesta: {{seats}}, vključno z vami",
+    "nextPrice": "Od {{date}} bo cena na osebo {{monthly}} na mesec ali {{annual}} na leto. Naročite se prej, da ohranite današnjo ceno, dokler ostanete naročeni."
   },
   "demo": {
     "opening": "Odpiranje demota...",
