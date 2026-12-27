@@ -15,10 +15,12 @@ const entitlements = require('../../services/entitlementsService');
 const rolesService = require('../../services/rolesService');
 const permissionsService = require('../../services/permissionsService');
 const { logError } = require('../../services/logService');
+const { assertOwnerCanFile } = require('../../services/placementGuard');
 const {
     NotFoundError,
     ValidationError,
     ConflictError,
+    ForbiddenError,
 } = require('../../shared/errors');
 const {
     buildTaskAttributes,
@@ -427,6 +429,14 @@ async function writePlan(user, job, plan) {
             if (projectId !== undefined) attrs.project_id = projectId;
             if (parentId !== undefined && parentId !== task.id) {
                 attrs.parent_task_id = parentId;
+            }
+            // Someone else's task stays where its owner can reach it.
+            try {
+                await assertOwnerCanFile(task, userId, attrs);
+            } catch (error) {
+                if (!(error instanceof ForbiddenError)) throw error;
+                delete attrs.project_id;
+                delete attrs.parent_task_id;
             }
             // Someone else's task changed through a shared project: its
             // owner's webhooks hear about it as they would from the app.

@@ -686,6 +686,11 @@ class ProjectsService {
         if (description !== undefined) updateData.description = description;
         // Keeping the current area or goal is always allowed, so a project
         // whose container is no longer shared with the caller stays editable.
+        if (goal_id !== undefined && goal_id != project.goal_id && !isOwner) {
+            throw new ForbiddenError(
+                'Only the project owner can change its goal.'
+            );
+        }
         if (goal_id !== undefined)
             updateData.goal_id =
                 goal_id == project.goal_id

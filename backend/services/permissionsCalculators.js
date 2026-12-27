@@ -283,9 +283,15 @@ async function calculateGoalPerms(ctx, action) {
         await projectSubtreeChanges(changes, project, action, 'inherited');
     }
 
-    // Tasks attached straight to the goal (no project). Walk each subtask tree.
+    // The goal owner's own tasks filed straight under the goal. Walk each
+    // subtask tree. Someone else's task under it is not the goal owner's to
+    // share.
     const goalTasks = await Task.findAll({
-        where: { goal_id: goal.id, parent_task_id: null },
+        where: {
+            goal_id: goal.id,
+            user_id: goal.user_id,
+            parent_task_id: null,
+        },
         attributes: ['id', 'uid'],
         transaction: ctx.tx,
         raw: true,
