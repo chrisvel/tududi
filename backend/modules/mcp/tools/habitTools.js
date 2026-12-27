@@ -257,11 +257,12 @@ function registerHabitTools(server, context, tools) {
                 start_date: {
                     type: 'string',
                     description:
-                        'Start date (ISO 8601). Defaults to 30 days ago.',
+                        "Start date (YYYY-MM-DD or ISO 8601). A date-only value is the start of that day in the user's timezone. Defaults to 30 days ago.",
                 },
                 end_date: {
                     type: 'string',
-                    description: 'End date (ISO 8601). Defaults to now.',
+                    description:
+                        "End date (YYYY-MM-DD or ISO 8601). A date-only value includes the whole of that day in the user's timezone. Defaults to now.",
                 },
             },
             required: ['uid'],
@@ -313,11 +314,13 @@ function registerHabitTools(server, context, tools) {
                 uid: { type: 'string', description: 'Habit UID' },
                 start_date: {
                     type: 'string',
-                    description: 'Start date (ISO 8601)',
+                    description:
+                        "Start date (YYYY-MM-DD or ISO 8601). A date-only value is the start of that day in the user's timezone.",
                 },
                 end_date: {
                     type: 'string',
-                    description: 'End date (ISO 8601)',
+                    description:
+                        "End date (YYYY-MM-DD or ISO 8601). A date-only value includes the whole of that day in the user's timezone.",
                 },
             },
             required: ['uid'],
