@@ -1,5 +1,6 @@
 'use strict';
 
+const moment = require('moment-timezone');
 const entitlements = require('../../../services/entitlementsService');
 const taskRepository = require('../../tasks/repository');
 const {
@@ -36,6 +37,7 @@ const {
     moveSubtasksWithParent,
 } = require('../../tasks/operations/subtasks');
 const {
+    getSafeTimezone,
     processDueDateForStorage,
     processDeferUntilForStorage,
 } = require('../../../utils/timezone-utils');
@@ -44,7 +46,11 @@ const { resolveTagsForTransaction } = require('./tagResolver');
 const relationsService = require('../../tasks/relations/service');
 const dailyPlanService = require('../../daily-plan/service');
 const {
+    fetchTasksCompletedToday,
+} = require('../../tasks/queries/metrics-queries');
+const {
     computeTaskMetrics,
+    computeWeeklyCompletions,
 } = require('../../tasks/queries/metrics-computation');
 const { filterTasksByParams } = require('../../tasks/queries/query-builders');
 
@@ -1513,22 +1519,16 @@ function registerTaskTools(server, context, tools) {
                 status: 1,
             });
 
-            const startOfDay = new Date();
-            startOfDay.setHours(0, 0, 0, 0);
-            const todayCompletions = await taskRepository.count({
-                user_id: context.userId,
-                status: 2,
-                completed_at: { [Op.gte]: startOfDay },
-            });
-
-            const startOfWeek = new Date();
-            startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay());
-            startOfWeek.setHours(0, 0, 0, 0);
-            const weekCompletions = await taskRepository.count({
-                user_id: context.userId,
-                status: 2,
-                completed_at: { [Op.gte]: startOfWeek },
-            });
+            const userTimezone = getSafeTimezone(context.user.timezone);
+            const [completedToday, weeklyCompletions] = await Promise.all([
+                fetchTasksCompletedToday(context.userId, userTimezone),
+                computeWeeklyCompletions(context.userId, userTimezone),
+            ]);
+            const todayCompletions = completedToday.length;
+            const daysSinceSunday = moment.tz(userTimezone).day();
+            const weekCompletions = weeklyCompletions
+                .slice(-(daysSinceSunday + 1))
+                .reduce((sum, { count }) => sum + count, 0);
 
             const metrics = {
                 open_tasks: openCount,
