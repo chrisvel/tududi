@@ -576,9 +576,17 @@ async function fetchTasksCompletedToday(
         return task;
     });
 
+    // The last occurrence of a series marks the task done and also records a
+    // completion, so leave out the task row when its completion is listed.
+    const recurringTaskIds = new Set(
+        recurringCompletions.map((rc) => rc.task_id)
+    );
+
     // Combine both lists
     const allCompletedTasks = [
-        ...regularCompletedTasks,
+        ...regularCompletedTasks.filter(
+            (task) => !recurringTaskIds.has(task.id)
+        ),
         ...recurringCompletedTasks,
     ];
 
