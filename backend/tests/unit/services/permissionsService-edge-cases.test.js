@@ -64,20 +64,38 @@ describe('permissionsService edge cases', () => {
             expect(await getAccess(ME, 'task', 't1')).toBe(ACCESS.NONE);
         });
 
-        it("gives full access inside the caller's own parent task", async () => {
-            jest.spyOn(Task, 'findOne')
-                .mockResolvedValueOnce({
-                    user_id: 2,
-                    project_id: null,
-                    parent_task_id: 10,
-                })
-                .mockResolvedValueOnce({
+        const parentChain = () => {
+            const rows = {
+                t1: { user_id: 2, project_id: null, parent_task_id: 10 },
+                10: {
+                    uid: 'p1',
                     user_id: ME,
                     project_id: null,
                     parent_task_id: null,
-                });
+                },
+            };
+            rows.p1 = rows[10];
+            jest.spyOn(Task, 'findOne').mockImplementation(
+                async ({ where }) => rows[where.uid ?? where.id] ?? null
+            );
+        };
+
+        it("gives full access inside the caller's own parent task while the subtask's owner can open it", async () => {
+            parentChain();
+            permissionSources.findAcceptedAccessLevel.mockImplementation(
+                async (userId, type, uid) =>
+                    userId === 2 && type === 'task' && uid === 'p1'
+                        ? ACCESS.RW
+                        : null
+            );
 
             expect(await getAccess(ME, 'task', 't1')).toBe(ACCESS.RW);
+        });
+
+        it("gives nothing through the caller's own parent task the subtask's owner cannot open", async () => {
+            parentChain();
+
+            expect(await getAccess(ME, 'task', 't1')).toBe(ACCESS.NONE);
         });
 
         it('gives nothing when the project of the task is gone', async () => {

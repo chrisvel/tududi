@@ -180,10 +180,14 @@ async function getAccess(userId, resourceType, resourceUid) {
         // belong to (#1425).
         let projectId = t.project_id;
         let current = t;
+        const seen = new Set();
         while (!projectId && current.parent_task_id) {
+            if (seen.has(current.parent_task_id)) break;
+            seen.add(current.parent_task_id);
             current = await Task.findOne({
                 where: { id: current.parent_task_id },
                 attributes: [
+                    'uid',
                     'user_id',
                     'project_id',
                     'area_id',
@@ -192,7 +196,17 @@ async function getAccess(userId, resourceType, resourceUid) {
                 raw: true,
             });
             if (!current) break;
-            if (current.user_id === userId) return ACCESS.RW;
+            // Owning a parent task opens someone else's subtask only while
+            // that subtask's owner can still open the parent, as when they
+            // added the subtask to a task shared with them. A task someone
+            // moved under a task of their own gives them nothing.
+            if (
+                current.user_id === userId &&
+                (await getAccess(t.user_id, 'task', current.uid)) !==
+                    ACCESS.NONE
+            ) {
+                return ACCESS.RW;
+            }
             projectId = current.project_id;
         }
 

@@ -40,6 +40,10 @@ const {
     processDeferUntilForStorage,
 } = require('../../../utils/timezone-utils');
 const permissionsService = require('../../../services/permissionsService');
+const {
+    assertOwnerCanFile,
+    leaveParentOnProjectMove,
+} = require('../../../services/placementGuard');
 const { resolveTagsForTransaction } = require('./tagResolver');
 const relationsService = require('../../tasks/relations/service');
 const dailyPlanService = require('../../daily-plan/service');
@@ -822,6 +826,8 @@ function registerTaskTools(server, context, tools) {
                     context.userId
                 );
             }
+            await assertOwnerCanFile(task, context.userId, updates);
+            await leaveParentOnProjectMove(task, updates);
             if (params.assigned_to !== undefined) {
                 updates.assigned_to = await validateAssignee(
                     params.assigned_to,
