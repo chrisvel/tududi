@@ -463,6 +463,25 @@ account's rows go with it when it is erased.
 |---|---|
 | `TUDUDI_VISIT_TRACKING` | `false` stops recording visits and hides the Visits panel. Default on |
 
+## Churn report
+
+`GET /api/churn-report` (`backend/modules/churn-report/`) is a JSON summary for
+a daily check: accounts, trials and paying customers now, and for the last 7
+and 28 complete UTC days, each next to the days before them, signups,
+subscriptions started and canceled, trials that ended unpaid, failed payments,
+deleted accounts, and how many active accounts came back or went quiet. It
+holds totals only: no email, name or id.
+
+It needs `Authorization: Bearer $TUDUDI_CHURN_REPORT_TOKEN`. That token opens
+this report and nothing else, and no user session or API token opens it.
+Without the variable the route answers 404. Use a long random value, such as
+the output of `openssl rand -hex 32`.
+
+Erasing an account removes its billing and visit rows, so on a hosted instance
+the erasure first adds to `churn_counters`: a UTC day, a metric name and a
+number, in the same transaction, with nothing that points at the person.
+Accounts erased before this table existed are not in the report.
+
 ## Deploying on one machine
 
 `docs/examples/docker-compose.hosted.yml` and `docs/examples/Caddyfile` are

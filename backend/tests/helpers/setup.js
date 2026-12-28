@@ -53,6 +53,8 @@ const CLEANUP_TABLES = [
     'calendar_tokens',
     'rate_limits',
     'usage_counters',
+    'site_visits',
+    'churn_counters',
     'email_deliveries',
     'user_recovery_codes',
     'user_mfa',

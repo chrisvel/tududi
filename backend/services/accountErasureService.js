@@ -64,6 +64,7 @@ const { assertAnotherAdminRemains } = require('./rolesService');
 const { getBackupsDirectory } = require('./backupService');
 const { destroyUserSessions } = require('./sessionService');
 const { logError } = require('./logService');
+const { churnReportService } = require('../modules/churn-report');
 
 const config = getConfig();
 
@@ -247,6 +248,8 @@ async function eraseUserAccount(userId, { beforeErase } = {}) {
 
         await handOverTasksInOthersProjects(userId, transaction);
         if (beforeErase) await beforeErase(transaction);
+
+        await churnReportService.recordDeletion(user, transaction);
 
         const tx = { transaction };
         const byUser = { where: { user_id: userId }, ...tx };
