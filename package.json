@@ -1,6 +1,6 @@
 {
   "name": "tududi",
-  "version": "v2.1.11",
+  "version": "v2.1.12",
   "description": "Self-hosted task management with hierarchical organization, multi-language support, and Telegram integration.",
   "directories": {
     "test": "test"
