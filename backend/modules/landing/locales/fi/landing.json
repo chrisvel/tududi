@@ -18,51 +18,34 @@
   },
   "hero": {
     "ctaDemo": "Kokeile live-demoa",
-    "demoNote": "Aito isännöity instanssi esimerkkidatalla, jaettu ja nollataan säännöllisesti",
     "screenshotAlt": "tududin käyttöliittymä, jossa näkyy Tänään-näkymä ja suunnitellut tehtävät",
     "cloudNote": "Ei palvelinta pystytettäväksi. Kuukausittain tai vuosittain, ja voit peruuttaa milloin tahansa.",
     "ctaPrimary": "Aloita nyt",
-    "lede": "Kirjaa kaikki, suunnittele päivä tekoälyllä kalenterisi ympärille ja pidä alueet, tavoitteet, projektit, muistiinpanot ja tavat yhdessä järjestelmässä. Luo Cloud-tili minuutissa.",
-    "titleLine1": "Tuottavuus tehty yksinkertaiseksi",
-    "titleLine2": "",
     "ctaTrial": "Aloita {{days}} päivän ilmainen kokeilu",
-    "cloudNoteTrial": "Ilmainen {{days}} päivää, ei maksukorttia. Sen jälkeen kuukausittain tai vuosittain, peru milloin tahansa.",
-    "badge": "Kiireisille ihmisille, ei mitään asennettavaa"
+    "cloudNoteTrial": "Ilmainen {{days}} päivää, ei maksukorttia. Sen jälkeen kuukausittain tai vuosittain, peru milloin tahansa."
   },
   "proof": {
     "stars": "tähteä GitHubissa",
     "languages": "{{count}} kieltä",
-    "dockerPulls": "Docker-latausta",
     "discord": "Discord-jäsentä",
     "minute": "Käyttövalmis minuutissa",
     "guarantee": "14 päivän rahat takaisin -takuu"
   },
   "press": {
     "featuredIn": "Esillä julkaisuissa",
-    "eyebrow": "Media",
-    "title": "Älä usko pelkkää sanaamme",
-    "sub": "Mitä arvostelijat kirjoittivat kokeiltuaan tududia itse.",
     "readLink": "Lue arvostelu"
   },
   "ai": {
-    "kicker": "Tekoäly & MCP",
     "cards": {
       "capture": {
-        "title": "Kirjaa ja hae keskustelusta",
         "body": "Lisää, löydä ja merkitse tehtäviä valmiiksi poistumatta keskustelusta."
       },
       "dataStays": {
-        "body": "MCP-yhteys menee suoraan omaan tududi-instanssiisi, Cloudissa tai omalla palvelimellasi. Mikään ei kulje kolmannen osapuolen kautta.",
-        "title": "Se puhuu instanssisi kanssa"
-      },
-      "openProtocol": {
-        "title": "Avoin protokolla, ei loukkua",
-        "body": "Rakennettu avoimen Model Context Protocolin päälle. Toimii Clauden ja muiden MCP-asiakasohjelmien kanssa."
+        "body": "MCP-yhteys menee suoraan omaan tududi-instanssiisi, Cloudissa tai omalla palvelimellasi. Mikään ei kulje kolmannen osapuolen kautta."
       }
     },
     "footnoteClients": "Sama toimii Cursorin, Windsurfin, Clinen ja minkä tahansa muun MCP-asiakkaan kanssa.",
     "footnoteDocsLink": "Lue MCP-dokumentaatio →",
-    "assistantTitle": "Tekoälyavustaja",
     "assistantLede": "Erillinen, valinnainen kerros, joka lukee tietosi ja kirjoittaa niistä yhteenvedot selkokielellä. Toimii minkä tahansa OpenAI-yhteensopivan palveluntarjoajan kanssa, myös itse ylläpidettyjen kuten Ollaman.",
     "assistantCards": {
       "task": {
@@ -83,49 +66,12 @@
       }
     },
     "demo": {
-      "answer1Html": "Aloita <strong>Laskutusmigraation julkaisemisesta</strong>. Se erääntyy tänään, ja kolme tehtävää kohteessa <strong>Maksut</strong> odottaa sen jälkeen.",
-      "answer2Html": "Valmis. <strong>Tarkista uudelleensuunnittelun luonnos</strong> erääntyy nyt perjantaina, ja <strong>Poista Maksut-jonon esto</strong> on Maksut-projektissa, erääntyy tänään.",
       "ask1": "Mihin minun kannattaisi keskittyä tänään, ja on jokin myöhässä?",
-      "ask2": "Siirrä uudelleensuunnittelun tarkistus perjantaihin ja lisää tehtävä Maksujen eston poistamiseksi.",
-      "badge": "tududi MCP",
-      "caption": "Esimerkkiistunto. Agenttisi yhdistää suoraan omaan instanssiisi MCP:n kautta.",
-      "composer": "Vastaa Claudelle…",
-      "groupTitle": "Hyvä tietää",
-      "rows": {
-        "habit": {
-          "label": "Sarja vaarassa",
-          "text": "Aamukatsaus, 12 päivää putkeen, ei vielä kirjattu tänään"
-        },
-        "overdue": {
-          "label": "Myöhässä",
-          "text": "2 tehtävää kohteessa Koti, vanhin 6 päivän takaa"
-        },
-        "stalled": {
-          "label": "Pysähtynyt",
-          "text": "Sivuston uudelleensuunnittelu, ei toimintaa 11 päivään"
-        }
-      },
-      "toolLabel": "Käytti tududia",
-      "windowTitle": "Claude Desktop"
+      "caption": "Esimerkkiistunto. Agenttisi yhdistää suoraan omaan instanssiisi MCP:n kautta."
     },
-    "footnoteIncluded": "MCP sisältyy tududi Cloudiin ja kaikkiin itse ylläpidettyihin instansseihin.",
-    "ledeHtml": "tududi sisältää MCP-palvelimen, joka tarjoaa <strong>{{tools}} työkalua</strong> ja kattaa tehtävät, projektit, alueet, tavoitteet, tavat, muistiinpanot, henkilöt, tagit, näkymät, saapuneet, haun ja mittarit. Yhdistä Claude tai mikä tahansa MCP-yhteensopiva agentti suoraan omaan instanssiisi, olipa se Cloud-tilisi tai itse ylläpitämäsi palvelin. Yhteys menee instanssiisi sen sijaan, että se kulkisi välissä olevan releen kautta, rakenteellinen ero, jota Todoist ja Notion eivät voi tarjota, luvatpa ne mitä tahansa.",
-    "titleLine1": "Todellinen järjestelmä",
-    "titleLine2": "jota AI-agenttisi voi oikeasti käyttää"
+    "footnoteIncluded": "MCP sisältyy tududi Cloudiin ja kaikkiin itse ylläpidettyihin instansseihin."
   },
   "features": {
-    "eyebrow": "Ominaisuudet",
-    "title": "Täydellinen järjestelmä järjestäytyneeseen elämään",
-    "showAll": "Näytä kaikki {{count}} ominaisuutta",
-    "preview": "Esikatselu",
-    "closePreview": "Sulje esikatselu",
-    "groups": {
-      "planDay": "Kirjaa & suunnittele",
-      "planFocus": "Suunnittele & keskity",
-      "tasksProjects": "Tehtävät & projektit",
-      "accessAnywhere": "Käytettävissä kaikkialla",
-      "privacyCollab": "Yksityisyys & yhteistyö"
-    },
     "cards": {
       "capture": {
         "title": "Yksi ruutu kaikelle",
@@ -231,22 +177,17 @@
         "title": "Projektiyhteistyö",
         "body": "Jaa projekteja tarkoin käyttöoikeuksin - vain luku tai luku ja kirjoitus."
       }
-    },
-    "sub": "tududi yhdistää tavoitteet, projektit, tehtävät, muistiinpanot ja älykkäät näkymät yhdeksi rauhalliseksi, keskittyneeksi järjestelmäksi. Anna meidän ylläpitää sitä puolestasi, tai ylläpidä se itse, jos haluat."
+    }
   },
   "pricing": {
     "eyebrow": "Hinnat",
-    "title": "Maksa itsestäsi tai tiimistäsi",
-    "mostPopular": "SUOSITUIN",
     "earlyBird": "ENNAKKOHINTA",
     "perYear": "/vuosi per henkilö",
     "plans": {
       "cloud": {
         "name": "Cloud",
-        "soloName": "Pro",
         "or": "tai",
         "launchNote": "Early bird -vuosihinta, sinun niin kauan kuin pysyt tilaajana.",
-        "action": "Aloita →",
         "features": [
           "Käynnissä minuutissa, ei palvelinta pystytettäväksi",
           "Rajattomat tehtävät, projektit ja muistiinpanot, plus liitteet",
@@ -256,12 +197,10 @@
           "Vie kaikki milloin tahansa, poista tilisi itse"
         ],
         "priceNote": "Kaikki mukana. Peruuta milloin tahansa.",
-        "actionTrial": "Kokeile ilmaiseksi →",
         "priceNoteTrial": "{{days}} päivää ilmaiseksi, ei maksukorttia. Peru milloin tahansa.",
         "trialNote": "Kokeilujaksoon sisältyy tekoälyavustaja pienemmällä käyttökiintiöllä ja yksi jäsen, jonka voit lisätä. Julkiset muistiinpanolinkit avautuvat, kun tilaat."
       },
       "team": {
-        "name": "Tiimi",
         "perPersonMonth": "/kk per henkilö",
         "perPersonYear": "/vuosi per henkilö",
         "sizes": "Saatavilla {{sizes}} paikan kokoina, sinä mukaan lukien. 5 hengen tiimi maksaa {{example}} kuukaudessa.",
@@ -319,15 +258,10 @@
     "inputLabel": "Sähköpostiosoite"
   },
   "signup": {
-    "note": "Tallennamme osoitteesi ja sen antamispäivän vain uutisten ja päivitysten lähettämistä varten. Emme koskaan jaa sitä.",
     "joined": "Olet tilannut. Uutiset ja päivitykset tulevat sähköpostiin."
   },
   "langs": {
     "heading": "Saatavilla {{count}} kielellä ympäri maailman"
-  },
-  "community": {
-    "title": "Liity tududi-yhteisöön",
-    "sub": "Keskustele muiden tududin käyttäjien kanssa, saa tukea ja pysy ajan tasalla"
   },
   "footer": {
     "colProduct": "Tuote",
@@ -350,11 +284,6 @@
     "body": "Käytämme evästeitä parantaaksemme kokemustasi tällä sivustolla. Ne asetetaan vain, jos hyväksyt ne.",
     "accept": "Hyväksy",
     "decline": "Hylkää"
-  },
-  "js": {
-    "showFewer": "Näytä vähemmän",
-    "copy": "Kopioi",
-    "copied": "Kopioitu"
   },
   "faq": {
     "items": {
@@ -380,7 +309,7 @@
         "q": "Voinko käyttää tududia töissä tai yrityksessäni?"
       },
       "maintained": {
-        "a": "Kyllä. Sitä kehittää pääosin yksi ylläpitäjä yhteisön panoksilla, ja julkaisuja tulee usein. Kaikki versiot löytyvät GitHubin julkaisusivulta, linkitettynä yllä olevan valikon muutoslokista, joten voit itse arvioida tahdin sen sijaan, että luottaisit sanaamme. Kehitys tapahtuu julkisesti: tikettejä, julkinen etenemissuunnitelma ja Discord, jossa kysymyksiin vastataan.",
+        "a": "Kyllä. Sitä kehittää pääosin yksi ylläpitäjä yhteisön panoksilla, ja julkaisuja tulee usein. Kaikki versiot löytyvät GitHubin julkaisusivulta, joten voit itse arvioida tahdin sen sijaan, että luottaisit sanaamme. Kehitys tapahtuu julkisesti: tikettejä, julkinen etenemissuunnitelma ja Discord, jossa kysymyksiin vastataan.",
         "linkLabel": "Katso kaikki julkaisut",
         "q": "Ylläpidetäänkö tududia aktiivisesti?"
       },
@@ -397,14 +326,7 @@
         "a": "Sinun ei tarvitse uskoa pelkkää sanaamme. tududi on avointa lähdekoodia, joten kuka tahansa voi lukea tarkalleen, miten se käsittelee tietojasi. Cloudissa kaikki, mitä laitat sisään, pysyy omanasi: vie se yhtenä tiedostona milloin tahansa, poista tilisi itse, ja jos se ei lopulta sovi sinulle, on 14 päivän rahat takaisin -takuu."
       }
     },
-    "eyebrow": "FAQ",
-    "groups": {
-      "managed": "AI, MCP & Cloud",
-      "project": "Lisenssi & projekti"
-    },
-    "permalink": "Linkki tähän vastaukseen",
-    "sub": "Lisenssi, AI ja mitä tiedoillesi tapahtuu. Jos jokin puuttuu, kysy Discordissa.",
-    "title": "Kysymyksiä, joihin kannattaa vastata ennen sitoutumista"
+    "sub": "Lisenssi, AI ja mitä tiedoillesi tapahtuu. Jos jokin puuttuu, kysy Discordissa."
   },
   "cloud": {
     "ctaPricing": "Katso hinta",
@@ -460,12 +382,9 @@
     "pricingSubTrial": "Kokeile ilmaiseksi {{days}} päivää, ilman maksukorttia. Sen jälkeen kaikki sisältyy, peru milloin haluat."
   },
   "finalCta": {
-    "primary": "Aloita",
     "secondary": "Katso hinnat",
     "sub": "Me ylläpidämme palvelinta, päivityksiä ja varmuuskopioita. Sinä saat järjestelmän, ja 14 päivän rahat takaisin -takuun, jos se ei sopinut sinulle.",
-    "title": "Järjestäydy minuutissa",
-    "subTrial": "Me ylläpidämme palvelinta, päivityksiä ja varmuuskopioita. Kokeile ilmaiseksi {{days}} päivää, ilman korttia.",
-    "primaryTrial": "Kokeile ilmaiseksi"
+    "subTrial": "Me ylläpidämme palvelinta, päivityksiä ja varmuuskopioita. Kokeile ilmaiseksi {{days}} päivää, ilman korttia."
   },
   "contact": {
     "title": "Ota yhteyttä",
@@ -482,7 +401,6 @@
     "eyebrow": "Suunnittele päivä",
     "title": "Ohimenevästä ajatuksesta valmiiksi päiväksi",
     "sub": "Kirjaa asiat heti kun ne tulevat mieleen, suunnittele päivä tapaamisten ympärille tekoälyn avulla ja etene lohko kerrallaan.",
-    "stepLabel": "Vaihe {{n}}",
     "steps": {
       "capture": {
         "title": "Kirjaa kaikki omin sanoin",
@@ -516,29 +434,143 @@
       }
     }
   },
-  "pains": {
-    "eyebrow": "Mielen kuorma",
-    "title": "Järjestäminen ei ole vaikeaa. Muistaminen on.",
-    "sub": "Useimmat sovellukset antavat sinulle yhden paikan lisää kirjoittaa asioita. Ongelma ei ollut koskaan kirjoittaminen. Se on kaiken kantaminen päässä.",
-    "items": {
-      "oneHead": {
-        "title": "Kaikki asuu päässäsi",
-        "body": "Hammaslääkäri, autovakuutus, lahja, lomake, joka piti palauttaa perjantaina. Kaikki on siellä, eikä mitään koskaan lasketa alas."
-      },
-      "notesApp": {
-        "title": "Muistiinpanosovellus ei ole järjestelmä",
-        "body": "Keskiyöllä kirjoitettua riviä ei lue kukaan, et edes sinä. Se vierii pois ja huoli palaa viikon päästä."
-      },
-      "tooManyApps": {
-        "title": "Sovellus joka nurkkaan",
-        "body": "Kalenteri täällä, lista tuolla, muistutukset puhelimessa, taulukko muuttoa varten. Viisi paikkaa katsottavaksi, eikä tarvitsemasi ole koskaan se, joka on auki."
-      }
-    },
-    "turn": "Kirjoita se kerran. Anna sille paikka. Anna sen lähteä päästäsi."
-  },
   "notFound": {
     "title": "Sivua ei löytynyt",
     "lede": "Tästä osoitteesta ei löydy mitään. Sivu on ehkä siirretty, tai linkissä on kirjoitusvirhe.",
     "home": "Takaisin tududiin"
+  },
+  "home": {
+    "title": "Jokainen projekti, ihminen ja määräaika saman katon alla.",
+    "lede": "Katso sitä projekteittain, viikoittain tai henkilöittäin. Talo on joka kerta sama, asui siinä yritys tai perhe.",
+    "building": {
+      "viewLabel": "Näkymä",
+      "projects": "Projektit",
+      "quarter": "Vuosineljännes",
+      "people": "Ihmiset",
+      "whoLabel": "Kenen talo",
+      "company": "Yritys",
+      "household": "Kotitalous",
+      "weeks": "Kestää viikosta {{from}} viikkoon {{to}}",
+      "noteProjects": "Jokainen kerros on projekti, jossa näkyvät sen ihmiset ja seuraava tehtävä. Esimerkki keksityillä tiedoilla.",
+      "noteQuarter": "Jokainen ikkuna on viikko. Siinä on valo niin kauan kuin projekti kestää, ja kuluvalla viikolla on tumma kehys. tududissa tämä on etenemissuunnitelma. Esimerkki keksityillä tiedoilla.",
+      "notePeople": "Jokaisella on oma sarake riippumatta siitä, mihin projektiin tehtävä kuuluu. Esimerkki keksityillä tiedoilla."
+    },
+    "sample": {
+      "today": "Tänään",
+      "tomorrow": "Huomenna",
+      "overdue": "Myöhässä",
+      "upcoming": "Tulossa",
+      "you": "Sinä",
+      "contact": "Yhteystieto",
+      "calendar": "kalenteri",
+      "inbox": "Saapuneet",
+      "front": "Etuovi",
+      "basement": "Kellari",
+      "unsorted": "Ei vielä lajiteltu",
+      "onlyYou": "Vain sinä",
+      "people2": "2 henkilöä",
+      "people3": "3 henkilöä",
+      "people4": "4 henkilöä",
+      "permits": "Satamakatu, luvat",
+      "tender": "Satamakatu, tarjouskilpailu",
+      "construction": "Jokiranta, rakentaminen",
+      "sales": "Jokiranta, myynti",
+      "office": "Muutto uuteen toimistoon",
+      "fire": "Vastaa paloturvallisuuden huomautuksiin",
+      "windows": "Hyväksy ikkunanäytteet",
+      "priceList": "Toisen vaiheen hinnasto",
+      "meeting": "Työmaakokous",
+      "parking": "Kysy pysäköintipaikoista",
+      "permit": "Lupa myönnetty",
+      "flats": "Ensimmäiset 12 asuntoa",
+      "couple": "Soita takaisin pariskunnalle",
+      "budget": "Maaliskuun budjetti",
+      "drawings": "Korjatut piirustukset",
+      "walk": "Työmaakierros",
+      "crane": "Nosturilupa",
+      "photos": "Kuvat malliasunnosta",
+      "electrician": "Sähköasentaja",
+      "quote": "Tarjous porraskäytävästä",
+      "job": "Työ",
+      "slides": "Kalvot demoa varten",
+      "kitchen": "Keittiöremontti",
+      "chase": "Patista putkimiestä",
+      "family": "Perhe",
+      "form": "Allekirjoita koulun lomake",
+      "dentist": "Hammaslääkäri",
+      "gift": "Lahjaidea: kunnon sateenvarjo",
+      "cook": "Taas ruokaa kotona",
+      "easter": "Pääsiäinen Portossa",
+      "hallway": "Maalaa eteinen",
+      "lessons": "Portugalin tunnit",
+      "oldPhotos": "Järjestä vanhat valokuvat",
+      "plants": "Kastele kasvit",
+      "alcove": "Mittaa syvennys",
+      "books": "Kirjaston kirjat",
+      "dishwasher": "Tyhjennä astianpesukone",
+      "science": "Luonnontiedon projekti",
+      "grandma": "Mummo",
+      "pickup": "Hae Tom",
+      "plumber": "Putkimies",
+      "tap": "Korjaa keittiön hana"
+    },
+    "share": {
+      "title": "Jokainen saa ne kerrokset, joissa työskentelee. Ei koko taloa.",
+      "project": {
+        "title": "Jaa yksi projekti",
+        "body": "Yhdelle ihmiselle tai koko ryhmälle, katsottavaksi tai muokattavaksi. Kaikki muu pysyy yksityisenä."
+      },
+      "task": {
+        "title": "Anna yksi tehtävä",
+        "body": "Kun osoitat tehtävän, henkilö saa siitä tiedon. Hän voi avata sen ja tehdä sen valmiiksi, vaikka ei koskaan näkisi muuta projektia."
+      },
+      "guest": {
+        "title": "Ota mukaan ulkopuolisia",
+        "body": "Vieras työskentelee siinä, minkä jaat hänelle, eikä voi luoda omia projekteja."
+      }
+    },
+    "steps": {
+      "capture": "Kirjaa",
+      "plan": "Suunnittele",
+      "today": "Tänään"
+    },
+    "features": {
+      "title": "Kaikki, mitä taloon kuuluu.",
+      "sub": "Kaikki {{count}} ominaisuutta sisältyvät jokaiseen tilaukseen. Valitse värillisellä reunalla merkitty, niin näet sen.",
+      "capture": "Kirjaa ja suunnittele",
+      "whole": "Näe kokonaisuus",
+      "tasks": "Tehtävät ja projektit",
+      "anywhere": "Missä vain, yksityisesti"
+    },
+    "ai": {
+      "title": "Apua, jos pyydät.",
+      "sub": "Avustaja tududin sisällä tai agentti, jota jo käytät. Molemmat ovat valinnaisia.",
+      "assistant": "Sisäänrakennettu avustaja",
+      "agent": "Oma agenttisi",
+      "agentTitle": "Anna Claudelle tai toiselle agentille avain taloosi.",
+      "agentBody": "tududilla on oma MCP-palvelin, jossa on {{tools}} työkalua tehtäville, projekteille, alueille, tavoitteille, tavoille, muistiinpanoille, ihmisille ja muulle.",
+      "answer1Html": "Aloita tästä: <strong>Hyväksy ikkunanäytteet</strong>. Määräaika on tänään, ja kolme tehtävää projektissa <strong>Jokiranta, rakentaminen</strong> odottaa sitä. Myöhässä: <strong>Korjatut piirustukset</strong>.",
+      "ask2": "Siirrä työmaakierros perjantaille ja anna nosturilupa Nikosille.",
+      "answer2Html": "Valmis. <strong>Työmaakierros</strong>: nyt perjantaina. <strong>Nosturilupa</strong>: Nikosin vastuulla."
+    },
+    "sheet": {
+      "title": "Tuo taulukko, joka sinulla jo on.",
+      "body": "Lataa se, yhdistä sarakkeet ja tarkista jokainen rivi ennen kuin mitään tallennetaan. Jos se oli virhe, peru tuonti 7 päivän kuluessa."
+    },
+    "pricing": {
+      "title": "Yksi hinta per henkilö. Kaikki ominaisuudet mukana.",
+      "team": "Tiimi",
+      "monthly": "Kuukausittain",
+      "yearly": "Vuosittain",
+      "howMany": "Montako henkilöä, sinut mukaan lukien?"
+    },
+    "ask": {
+      "title": "Ennen kuin muutat sisään.",
+      "apps": "Muut sovellukset",
+      "data": "Tietosi",
+      "trial": "Kokeilu ja työkäyttö",
+      "ai": "Tekoäly"
+    },
+    "close": "Avaa ovet maanantaina."
   }
 }

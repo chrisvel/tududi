@@ -6,7 +6,10 @@ const { ipKeyGenerator } = require('express-rate-limit');
 const { getPlans, TEAM_SEATS } = require('../../config/plans');
 const { getConfig } = require('../../config/config');
 const { logError } = require('../../services/logService');
-const { upcomingPrice } = require('../../services/pricingService');
+const {
+    currentPricing,
+    upcomingPrice,
+} = require('../../services/pricingService');
 const { getStats } = require('./stats');
 const waitlist = require('../../services/waitlistService');
 const emailService = require('../../services/emailService');
@@ -313,7 +316,7 @@ function createLandingRouter(landing) {
             {
                 i18n,
                 locales: LOCALES,
-                pricing: landing.pricing,
+                pricing: currentPricing(landing.pricing),
                 // Paid plan only. The free limits in config/plans.js are an
                 // internal account state, not something Cloud is sold on, and
                 // passing them here once led to a homepage advertising a free
@@ -361,7 +364,10 @@ function createLandingRouter(landing) {
         res.setHeader('Cache-Control', 'public, max-age=300');
 
         const stats = getStats();
-        const cacheKey = `${locale}:${stats.githubStars}:${stats.dockerPulls}:${stats.discordMembers}`;
+        const pricing = currentPricing(landing.pricing);
+        // The price is in the key so a render cached before a price rise is
+        // not served after it.
+        const cacheKey = `${locale}:${pricing.monthly}:${pricing.annual}:${stats.githubStars}:${stats.dockerPulls}:${stats.discordMembers}`;
         // A cached render is the page without the thank-you, so the visitor
         // who just left their address must not be served one.
         const cached = req.query.joined ? null : rendered.get(cacheKey);
@@ -376,7 +382,7 @@ function createLandingRouter(landing) {
             {
                 i18n,
                 locales: LOCALES,
-                pricing: landing.pricing,
+                pricing,
                 // Paid plan only. The free limits in config/plans.js are an
                 // internal account state, not something Cloud is sold on, and
                 // passing them here once led to a homepage advertising a free

@@ -1,0 +1,162 @@
+<%#
+    The drawn building at the top of the homepage: one set of sample projects
+    seen as floors, as weeks, or as one column per person, for a company or
+    for a household. All of it is sample data and says so underneath.
+
+    Every version is in the markup and the script at the foot of landing.ejs
+    only shows and hides them, by the data-show pairs.
+
+    Structure and names live here, every other word in home.sample.*. Days and
+    months come from Intl, so they are not in the catalogs.
+
+    Locals: i18n.
+%>
+<%
+    const t = i18n.t;
+    const s = (key) => t('home.sample.' + key);
+    const locale = i18n.locale === 'en' ? 'en-GB' : i18n.locale;
+    const comma = { ar: '، ', ja: '、', zh: '，' }[i18n.locale] || ', ';
+    const join = (...parts) => parts.join(comma);
+    const low = (key) => s(key).toLocaleLowerCase(locale);
+    const date = (month, day, options) =>
+        new Intl.DateTimeFormat(locale, { timeZone: 'UTC', ...options })
+            .format(new Date(Date.UTC(2027, month - 1, day)));
+    const dayMonth = (month, day) => date(month, day, { day: 'numeric', month: 'long' });
+    // 4 January 2027 is a Monday.
+    const weekday = (n) => date(1, 3 + n, { weekday: 'long' });
+    const months = [1, 2, 3].map((m) => date(m, 1, { month: 'long' }));
+
+    const buildings = [
+        {
+            id: 'work',
+            flags: [[s('permit'), dayMonth(1, 30)], [s('flats'), dayMonth(3, 18)]],
+            floors: [
+                { room: 'permits', name: s('permits'), who: s('people3'), next: s('fire'), by: join('Nikos', low('today')) },
+                { room: 'construction', name: s('construction'), who: s('people4'), next: s('windows'), by: join('Marta', low('today')) },
+                { room: 'sales', name: s('sales'), who: s('people2'), next: s('priceList'), by: join('Sofia', low('tomorrow')) },
+                { room: 'front', name: s('today'), who: s('front'), next: s('meeting'), by: join('11:00', s('calendar')) },
+                { room: 'basement', name: s('inbox'), who: s('basement'), next: s('parking'), by: s('unsorted') },
+            ],
+            // First and last lit week, counted from 1.
+            weeks: [
+                [s('permits'), 1, 5],
+                [s('tender'), 5, 9],
+                [s('construction'), 1, 11],
+                [s('sales'), 4, 12],
+                [s('office'), 2, 7],
+            ],
+            people: [
+                { name: s('you'), groups: [['today', [s('windows'), s('couple')]], ['tomorrow', [s('budget')]]] },
+                { name: 'Elena', groups: [['overdue', [s('drawings')]], ['today', [join(s('walk'), '11:00')]]] },
+                { name: 'Nikos', groups: [['today', [s('fire')]], ['upcoming', [join(s('crane'), weekday(3))]]] },
+                { name: 'Sofia', groups: [['tomorrow', [s('priceList')]], ['upcoming', [s('photos')]]] },
+                { name: s('electrician'), contact: true, groups: [['today', [s('quote')]]] },
+            ],
+        },
+        {
+            id: 'home',
+            flags: [[s('cook'), dayMonth(2, 28)], [s('easter'), dayMonth(3, 27)]],
+            floors: [
+                { room: 'permits', name: s('job'), who: s('onlyYou'), next: s('slides'), by: weekday(5) },
+                { room: 'construction', name: s('kitchen'), who: s('people2'), next: s('chase'), by: join(s('you'), low('today')) },
+                { room: 'sales', name: s('family'), who: s('people2'), next: s('form'), by: join('Maria', low('today')) },
+                { room: 'front', name: s('today'), who: s('front'), next: s('dentist'), by: join('12:30', s('calendar')) },
+                { room: 'basement', name: s('inbox'), who: s('basement'), next: s('gift'), by: s('unsorted') },
+            ],
+            weeks: [
+                [s('kitchen'), 1, 9],
+                [s('hallway'), 7, 8],
+                [s('easter'), 3, 13],
+                [s('lessons'), 1, 13],
+                [s('oldPhotos'), 10, 13],
+            ],
+            people: [
+                { name: s('you'), groups: [['today', [s('chase'), s('plants')]], ['tomorrow', [s('alcove')]]] },
+                { name: 'Maria', groups: [['overdue', [s('books')]], ['today', [s('form')]]] },
+                { name: 'Tom', groups: [['today', [s('dishwasher')]], ['upcoming', [join(s('science'), weekday(4))]]] },
+                { name: s('grandma'), groups: [['upcoming', [join(s('pickup'), weekday(5))]]] },
+                { name: s('plumber'), contact: true, groups: [['today', [s('tap')]]] },
+            ],
+        },
+    ];
+    const weekCount = 13;
+    const thisWeek = 3;
+%>
+<% buildings.forEach(function (b, bi) { %>
+<div class="building" data-show="who:<%= b.id %>"<%= bi ? ' hidden' : '' %>>
+    <div class="roof">
+        <svg aria-hidden="true" class="roof-garden" viewBox="0 0 280 104">
+            <path d="M30 104 V70 M74 104 V80" stroke="#17302C" stroke-width="3"/>
+            <circle cx="30" cy="62" r="21" fill="#4F8068"/>
+            <circle cx="74" cy="74" r="15" fill="#4F8068"/>
+            <path d="M120 104 V88 H184 V104" fill="none" stroke="#17302C" stroke-width="4"/>
+            <g transform="translate(214 104)" fill="#B9822B">
+                <circle cy="-44" r="8"/>
+                <path d="M-11 0 V-22 Q-11 -33 0 -33 T11 -22 V0 Z"/>
+            </g>
+            <g transform="translate(240 104)" fill="#17302C">
+                <circle cy="-44" r="8"/>
+                <path d="M-11 0 V-22 Q-11 -33 0 -33 T11 -22 V0 Z"/>
+            </g>
+        </svg>
+        <% b.flags.forEach(function (flag) { %>
+        <span class="roof-flag">
+            <svg aria-hidden="true" width="50" height="84" viewBox="0 0 50 84">
+                <path d="M3 84 V2" stroke="#17302C" stroke-width="4"/>
+                <path d="M5 4 H48 L38 17 L48 30 H5 Z" fill="#B9822B"/>
+            </svg>
+            <span><strong><%= flag[0] %></strong><br><%= flag[1] %></span>
+        </span>
+        <% }); %>
+    </div>
+    <div class="walls">
+        <div data-show="view:projects">
+            <% b.floors.forEach(function (floor, i) { %>
+            <div class="floor<%= i === 1 ? ' is-lit' : '' %><%= floor.room === 'basement' ? ' is-basement' : '' %>">
+                <div class="floor-name"><strong><%= floor.name %></strong><br><%= floor.who %></div>
+                <div class="floor-room"><%- include('room', { room: floor.room, crowd: b.id === 'work' }) %></div>
+                <div class="floor-next"><strong><%= floor.next %></strong><br><span><%= floor.by %></span></div>
+            </div>
+            <% }); %>
+        </div>
+        <div data-show="view:quarter" hidden>
+            <div class="scroller" tabindex="0" role="region" aria-label="<%= t('home.building.quarter') %>">
+                <div class="weeks">
+                    <div class="week-row week-head">
+                        <span></span>
+                        <span class="week-months"><% months.forEach(function (m) { %><span><%= m %></span><% }); %></span>
+                    </div>
+                    <% b.weeks.forEach(function (row) { %>
+                    <div class="week-row">
+                        <strong><%= row[0] %></strong>
+                        <span class="week-windows" role="img" aria-label="<%= t('home.building.weeks', { from: row[1], to: row[2] }) %>">
+                            <% for (let w = 1; w <= weekCount; w += 1) { %><span class="<%= w >= row[1] && w <= row[2] ? 'is-lit' : '' %><%= w === thisWeek ? ' is-now' : '' %>"></span><% } %>
+                        </span>
+                    </div>
+                    <% }); %>
+                </div>
+            </div>
+        </div>
+        <div data-show="view:people" hidden>
+            <div class="scroller" tabindex="0" role="region" aria-label="<%= t('home.building.people') %>">
+                <div class="columns">
+                    <% b.people.forEach(function (person) { %>
+                    <div class="column">
+                        <p class="column-name"><%= person.name %><% if (person.contact) { %><span><%= s('contact') %></span><% } %></p>
+                        <% person.groups.forEach(function (group) { %>
+                        <p class="column-when<%= group[0] === 'overdue' ? ' is-late' : '' %>"><%= s(group[0]) %></p>
+                        <% group[1].forEach(function (task) { %>
+                        <div class="column-task"><%= task %></div>
+                        <% }); %>
+                        <% }); %>
+                    </div>
+                    <% }); %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<% }); %>
+<p class="building-note" data-show="view:projects"><%= t('home.building.noteProjects') %></p>
+<p class="building-note" data-show="view:quarter" hidden><%= t('home.building.noteQuarter') %></p>
+<p class="building-note" data-show="view:people" hidden><%= t('home.building.notePeople') %></p>
