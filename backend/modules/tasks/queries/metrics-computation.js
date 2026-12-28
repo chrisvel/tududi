@@ -190,7 +190,7 @@ async function computeWeeklyCompletions(userId, userTimezone) {
                     [Op.between]: [weekStart, weekEnd],
                 },
             },
-            attributes: ['completed_at'],
+            attributes: ['id', 'completed_at'],
             raw: true,
         }),
         RecurringCompletion.findAll({
@@ -209,24 +209,25 @@ async function computeWeeklyCompletions(userId, userTimezone) {
                 },
                 skipped: false,
             },
-            attributes: ['completed_at'],
+            attributes: ['task_id', 'completed_at'],
             raw: true,
         }),
     ]);
 
+    const toUserDate = (date) =>
+        moment(new Date(date)).tz(userTimezone).format('YYYY-MM-DD');
+
     const dateCountMap = {};
-    weeklyCompletionsRaw.forEach((task) => {
-        const completedDate = new Date(task.completed_at);
-        const dateInUserTz = moment(completedDate)
-            .tz(userTimezone)
-            .format('YYYY-MM-DD');
+    const recurringTaskDays = new Set();
+    recurringCompletionsRaw.forEach((rc) => {
+        const dateInUserTz = toUserDate(rc.completed_at);
+        recurringTaskDays.add(`${rc.task_id}:${dateInUserTz}`);
         dateCountMap[dateInUserTz] = (dateCountMap[dateInUserTz] || 0) + 1;
     });
-    recurringCompletionsRaw.forEach((rc) => {
-        const completedDate = new Date(rc.completed_at);
-        const dateInUserTz = moment(completedDate)
-            .tz(userTimezone)
-            .format('YYYY-MM-DD');
+    weeklyCompletionsRaw.forEach((task) => {
+        const dateInUserTz = toUserDate(task.completed_at);
+        // The last occurrence of a series is already counted above.
+        if (recurringTaskDays.has(`${task.id}:${dateInUserTz}`)) return;
         dateCountMap[dateInUserTz] = (dateCountMap[dateInUserTz] || 0) + 1;
     });
 
