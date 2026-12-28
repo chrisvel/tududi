@@ -277,6 +277,13 @@ const config = {
         enabled: process.env.TUDUDI_VISIT_TRACKING !== 'false',
     },
 
+    // GET /api/churn-report: signup, trial and cancellation totals for a
+    // daily check. The token opens that one read-only report; unset, the
+    // route is a 404.
+    churnReport: {
+        token: (process.env.TUDUDI_CHURN_REPORT_TOKEN || '').trim(),
+    },
+
     // Same object the marketing page uses, so /api/billing can quote the
     // price without the frontend hardcoding numbers of its own.
     pricing: displayPricing(),

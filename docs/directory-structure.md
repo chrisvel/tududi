@@ -146,6 +146,7 @@ tududi/                      # Repository root
 │   ├── admin/            # Admin functions
 │   ├── admin-ai-usage/   # Admin AI usage (hosted mode)
 │   ├── billing/          # Subscriptions and plan limits (hosted mode)
+│   ├── churn-report/     # Sign-up and cancellation totals behind their own token
 │   ├── landing/          # Marketing pages (TUDUDI_LANDING_HOSTS)
 │   ├── demo/             # Public demo sandbox
 │   ├── backup/           # Backup/restore (complex)
@@ -169,7 +170,7 @@ tududi/                      # Repository root
 │   ├── inbox_item.js, notification.js, view.js, backup.js, setting.js, action.js
 │   ├── caldav_*.js, calendar_token.js       # CalDAV
 │   ├── user_project_area.js                 # Per-user area placement of shared projects
-│   ├── billing_account.js, billing_event.js, usage_counter.js, waitlist_subscriber.js  # Hosted mode
+│   ├── billing_account.js, billing_event.js, usage_counter.js, churn_counter.js, waitlist_subscriber.js  # Hosted mode
 │   └── rate_limit.js    # Rate limit store
 │
 ├── migrations/           # Database migrations added since 2.0 (timestamped files)

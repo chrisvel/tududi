@@ -425,6 +425,7 @@ const goalsModule = require('./modules/goals');
 const dailyPlanModule = require('./modules/daily-plan');
 const onboardingModule = require('./modules/onboarding');
 const calendarFeedsModule = require('./modules/calendar-feeds');
+const churnReportModule = require('./modules/churn-report');
 const authModule = require('./modules/auth');
 const backupModule = require('./modules/backup');
 const featureFlagsModule = require('./modules/feature-flags');
@@ -572,6 +573,8 @@ const registerApiRoutes = (basePath) => {
     // Public note links: reachable without signing in
     app.use(basePath, notesModule.publicRoutes);
     app.use(basePath, blogModule.routes);
+    // Totals for a daily check, opened by its own token
+    app.use(basePath, churnReportModule.routes);
 
     app.use(basePath, requireAuth);
     // Instances that sell access close everything past this point until the
