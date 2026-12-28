@@ -18,51 +18,34 @@
   },
   "hero": {
     "ctaDemo": "Preizkusite demo v živo",
-    "demoNote": "Prava gostovana instanca z vzorčnimi podatki, deljena in redno ponastavljena",
     "screenshotAlt": "Vmesnik tududi s pogledom Danes in načrtovanimi opravili",
     "cloudNote": "Brez strežnika za namestitev. Mesečno ali letno, in lahko prekličete kadarkoli.",
     "ctaPrimary": "Začnite zdaj",
-    "lede": "Zapišite vse, z UI načrtujte dan okoli koledarja in imejte področja, cilje, projekte, zapiske in navade v enem sistemu. Račun Cloud ustvarite v minuti.",
-    "titleLine1": "Produktivnost, preprosto narejena",
-    "titleLine2": "",
     "ctaTrial": "Začnite brezplačni {{days}}-dnevni preizkus",
-    "cloudNoteTrial": "Brezplačno {{days}} dni, brez kartice. Nato mesečno ali letno, odpoved kadar koli.",
-    "badge": "Za zaposlene ljudi, nič za namestitev"
+    "cloudNoteTrial": "Brezplačno {{days}} dni, brez kartice. Nato mesečno ali letno, odpoved kadar koli."
   },
   "proof": {
     "stars": "zvezdic na GitHubu",
     "languages": "{{count}} jezikov",
-    "dockerPulls": "prenosov z Dockerja",
     "discord": "članov na Discordu",
     "minute": "Nastavljeno v minuti",
     "guarantee": "14-dnevna garancija vračila denarja"
   },
   "press": {
     "featuredIn": "Pisali so o nas",
-    "eyebrow": "Mediji",
-    "title": "Ne verjemite le nam",
-    "sub": "Kaj so napisali ocenjevalci, potem ko so tududi preizkusili sami.",
     "readLink": "Preberite oceno"
   },
   "ai": {
-    "kicker": "UI in MCP",
     "cards": {
       "capture": {
-        "title": "Zajemajte in iščite iz klepeta",
         "body": "Dodajajte, najdite in dokončajte opravila, ne da bi zapustili pogovor."
       },
       "dataStays": {
-        "body": "Povezava MCP gre neposredno v vašo lastno instanco tududi, v Cloudu ali na vašem lastnem strežniku. Nič ne poteka preko tretje strani.",
-        "title": "Pogovarja se z vašo instanco"
-      },
-      "openProtocol": {
-        "title": "Odprt protokol, brez vezanosti",
-        "body": "Zgrajeno na odprtem Model Context Protocol. Deluje s Claudom in drugimi odjemalci MCP."
+        "body": "Povezava MCP gre neposredno v vašo lastno instanco tududi, v Cloudu ali na vašem lastnem strežniku. Nič ne poteka preko tretje strani."
       }
     },
     "footnoteClients": "Enako deluje s Cursorjem, Windsurfom, Clineom in katerim koli drugim odjemalcem MCP.",
     "footnoteDocsLink": "Preberite dokumentacijo MCP →",
-    "assistantTitle": "Pomočnik UI",
     "assistantLede": "Ločena, izbirna plast, ki prebere vaše podatke in vrne povzetke v razumljivem jeziku. Deluje s katerim koli ponudnikom, združljivim z OpenAI, tudi z lastnim, kot je Ollama.",
     "assistantCards": {
       "task": {
@@ -83,49 +66,12 @@
       }
     },
     "demo": {
-      "answer1Html": "Začnite z <strong>Objavo migracije zaračunavanja</strong>. Rok je danes, in tri naloge v <strong>Plačilih</strong> čakajo za njo.",
-      "answer2Html": "Opravljeno. <strong>Preglej osnutek redizajna</strong> je zdaj rok petek, in <strong>Odblokiraj čakalno vrsto Plačila</strong> je v projektu Plačila, rok danes.",
       "ask1": "Na kaj naj se osredotočim danes, in ali kaj zamuja?",
-      "ask2": "Premakni pregled redizajna na petek in dodaj nalogo za odblokiranje Plačil.",
-      "badge": "tududi MCP",
-      "caption": "Primer seje. Vaš agent se poveže neposredno z vašo lastno instanco prek MCP.",
-      "composer": "Odgovori Claude…",
-      "groupTitle": "Vredno vedeti",
-      "rows": {
-        "habit": {
-          "label": "Niz v nevarnosti",
-          "text": "Jutranji pregled, 12 dni zapored, danes še ni zapisan"
-        },
-        "overdue": {
-          "label": "Zamuja",
-          "text": "2 nalogi v Domu, najstarejša že 6 dni"
-        },
-        "stalled": {
-          "label": "Obstalo",
-          "text": "Redizajn spletne strani, brez aktivnosti 11 dni"
-        }
-      },
-      "toolLabel": "Uporabil tududi",
-      "windowTitle": "Claude Desktop"
+      "caption": "Primer seje. Vaš agent se poveže neposredno z vašo lastno instanco prek MCP."
     },
-    "footnoteIncluded": "MCP je vključen v tududi Cloud in v vsako samostojno gostovano instanco.",
-    "ledeHtml": "tududi vključuje strežnik MCP, ki izpostavlja <strong>{{tools}} orodij</strong>, ki pokrivajo naloge, projekte, področja, cilje, navade, opombe, osebe, oznake, prikaze, prejeto pošto, iskanje in metrike. Povežite Claude ali kateregakoli agenta, združljivega z MCP, neposredno z vašo lastno instanco, naj bo to vaš račun Cloud ali strežnik, ki ga upravljate sami. Povezava gre v vašo instanco namesto preko vmesnega releja, strukturna razlika, ki je Todoist in Notion ne moreta ponuditi, ne glede na to, kaj obljubljata.",
-    "titleLine1": "Resničen sistem",
-    "titleLine2": "ki ga lahko vaš agent AI dejansko uporablja"
+    "footnoteIncluded": "MCP je vključen v tududi Cloud in v vsako samostojno gostovano instanco."
   },
   "features": {
-    "eyebrow": "Funkcije",
-    "title": "Celovit sistem za urejeno življenje",
-    "showAll": "Pokaži vseh {{count}} funkcij",
-    "preview": "Predogled",
-    "closePreview": "Zapri predogled",
-    "groups": {
-      "planDay": "Zapiši in načrtuj",
-      "planFocus": "Načrtovanje in osredotočenost",
-      "tasksProjects": "Opravila in projekti",
-      "accessAnywhere": "Dostop od koder koli",
-      "privacyCollab": "Zasebnost in sodelovanje"
-    },
     "cards": {
       "capture": {
         "title": "Eno polje za vse",
@@ -231,22 +177,17 @@
         "title": "Sodelovanje pri projektih",
         "body": "Delite projekte z natančnimi pravicami - samo branje ali branje in pisanje."
       }
-    },
-    "sub": "tududi združuje cilje, projekte, naloge, opombe in pametne prikaze v en umirjen, osredotočen sistem. Prepustite upravljanje nam, ali upravljajte sami, če to raje."
+    }
   },
   "pricing": {
     "eyebrow": "Cene",
-    "title": "Plačajte zase ali za svojo ekipo",
-    "mostPopular": "NAJPOGOSTEJŠA",
     "earlyBird": "UVAJALNA CENA",
     "perYear": "/leto na osebo",
     "plans": {
       "cloud": {
         "name": "Cloud",
-        "soloName": "Pro",
         "or": "ali",
         "launchNote": "Letna cena early bird, vaša, dokler ostanete naročeni.",
-        "action": "Začni →",
         "features": [
           "Deluje v minuti, brez strežnika za namestitev",
           "Neomejene naloge, projekti in opombe, plus priloge",
@@ -256,12 +197,10 @@
           "Izvozite vse kadarkoli, izbrišite svoj račun sami"
         ],
         "priceNote": "Vse vključeno. Prekličite kadarkoli.",
-        "actionTrial": "Preizkusite brezplačno →",
         "priceNoteTrial": "{{days}} dni brezplačno, brez kartice. Odpoved kadar koli.",
         "trialNote": "Preizkus vključuje pomočnika AI z manjšo količino uporabe in enega člana, ki ga lahko dodate. Javne povezave do zapiskov se odprejo, ko se naročite."
       },
       "team": {
-        "name": "Ekipa",
         "perPersonMonth": "/mesec na osebo",
         "perPersonYear": "/leto na osebo",
         "sizes": "Na voljo v velikostih {{sizes}} mest, vključno z vami. Ekipa 5 oseb stane {{example}} na mesec.",
@@ -319,15 +258,10 @@
     "inputLabel": "E-poštni naslov"
   },
   "signup": {
-    "note": "Vaš naslov in datum, ko ste ga podali, hranimo le za pošiljanje novic in posodobitev. Nikoli ga ne delimo.",
     "joined": "Naročeni ste. Novice in posodobitve bodo prispele po e-pošti."
   },
   "langs": {
     "heading": "Na voljo v {{count}} jezikih po vsem svetu"
-  },
-  "community": {
-    "title": "Pridružite se skupnosti tududi",
-    "sub": "Povežite se z drugimi uporabniki tududi, poiščite pomoč in ostanite na tekočem"
   },
   "footer": {
     "colProduct": "Izdelek",
@@ -350,11 +284,6 @@
     "body": "Piškotke uporabljamo za boljšo izkušnjo na tem spletnem mestu. Nastavijo se le, če jih sprejmete.",
     "accept": "Sprejmi",
     "decline": "Zavrni"
-  },
-  "js": {
-    "showFewer": "Pokaži manj",
-    "copy": "Kopiraj",
-    "copied": "Kopirano"
   },
   "faq": {
     "items": {
@@ -380,7 +309,7 @@
         "q": "Lahko uporabljam tududi na delu, ali v svojem podjetju?"
       },
       "maintained": {
-        "a": "Da. Razvija ga predvsem en vzdrževalec, s prispevki skupnosti, in pogosto izdaja različice. Vsaka različica je navedena na strani izdaj GitHub, povezani iz dnevnika sprememb v meniju zgoraj, tako da lahko sami presodite tempo, namesto da nam verjamete na besedo. Razvoj poteka javno: težave, javni časovni načrt, in Discord, kjer se odgovarja na vprašanja.",
+        "a": "Da. Razvija ga predvsem en vzdrževalec, s prispevki skupnosti, in pogosto izdaja različice. Vsaka različica je navedena na strani izdaj GitHub, tako da lahko sami presodite tempo, namesto da nam verjamete na besedo. Razvoj poteka javno: težave, javni časovni načrt, in Discord, kjer se odgovarja na vprašanja.",
         "linkLabel": "Poglej vse izdaje",
         "q": "Se tududi aktivno vzdržuje?"
       },
@@ -397,14 +326,7 @@
         "a": "Ni nam treba verjeti na besedo. tududi je odprtokoden, zato lahko vsakdo prebere, kako natanko ravna s tvojimi podatki. V Cloudu ostane vse, kar vneseš, tvoje: kadar koli izvozi kot eno datoteko, sam izbriši svoj račun, in če se izkaže, da ti ne ustreza, velja 14-dnevna garancija vračila denarja."
       }
     },
-    "eyebrow": "FAQ",
-    "groups": {
-      "managed": "AI, MCP in Cloud",
-      "project": "Licenca in projekt"
-    },
-    "permalink": "Povezava do tega odgovora",
-    "sub": "Licenca, AI, in kaj se zgodi z vašimi podatki. Če kaj manjka, vprašajte na Discordu.",
-    "title": "Vprašanja, na katera se je vredno odgovoriti, preden se zavežete"
+    "sub": "Licenca, AI, in kaj se zgodi z vašimi podatki. Če kaj manjka, vprašajte na Discordu."
   },
   "cloud": {
     "ctaPricing": "Poglej ceno",
@@ -460,12 +382,9 @@
     "pricingSubTrial": "Preizkusite brezplačno {{days}} dni, brez kartice. Nato je vse vključeno, odpoved kadar želite."
   },
   "finalCta": {
-    "primary": "Začni",
     "secondary": "Poglej cene",
     "sub": "Mi upravljamo strežnik, posodobitve in varnostne kopije. Vi dobite sistem, in 14-dnevno garancijo vračila denarja, če ni za vas.",
-    "title": "Organizirajte se v minuti",
-    "subTrial": "Mi skrbimo za strežnik, posodobitve in varnostne kopije. Preizkusite brezplačno {{days}} dni, brez kartice.",
-    "primaryTrial": "Preizkusite brezplačno"
+    "subTrial": "Mi skrbimo za strežnik, posodobitve in varnostne kopije. Preizkusite brezplačno {{days}} dni, brez kartice."
   },
   "contact": {
     "title": "Pišite nam",
@@ -482,7 +401,6 @@
     "eyebrow": "Načrtuj dan",
     "title": "Od bežne misli do zaključenega dneva",
     "sub": "Zapišite stvari takoj, ko se pojavijo, z UI načrtujte dan okoli sestankov in ga opravite blok za blokom.",
-    "stepLabel": "Korak {{n}}",
     "steps": {
       "capture": {
         "title": "Zapišite vse, z običajnimi besedami",
@@ -516,29 +434,143 @@
       }
     }
   },
-  "pains": {
-    "eyebrow": "Miselna obremenitev",
-    "title": "Organizirati se ni težko. Spomniti se je.",
-    "sub": "Večina aplikacij ti da še en prostor, kamor tipkaš stvari. Težava nikoli ni bila v tipkanju. Težava je, da vse nosiš v glavi.",
-    "items": {
-      "oneHead": {
-        "title": "Vse živi v tvoji glavi",
-        "body": "Zobozdravnik, avtomobilsko zavarovanje, darilo, obrazec, ki bi moral biti oddan v petek. Vse je tam notri in nič se nikoli ne odloži."
-      },
-      "notesApp": {
-        "title": "Aplikacija za zapiske ni sistem",
-        "body": "Vrstice, natipkane ob polnoči, ne prebere nihče, tudi ti ne. Zdrsne navzdol in skrb se vrne teden pozneje."
-      },
-      "tooManyApps": {
-        "title": "Aplikacija za vsak kotiček",
-        "body": "Koledar tukaj, seznam tam, opomniki na telefonu, preglednica za selitev. Pet mest za pogled, in tisto, ki ga potrebuješ, ni nikoli odprto."
-      }
-    },
-    "turn": "Zapiši enkrat. Daj temu mesto. Pusti, da zapusti tvojo glavo."
-  },
   "notFound": {
     "title": "Strani ni mogoče najti",
     "lede": "Na tem naslovu ni ničesar. Morda je bila premaknjena ali pa je v povezavi tipkarska napaka.",
     "home": "Nazaj na tududi"
+  },
+  "home": {
+    "title": "Vsak projekt, človek in rok pod eno streho.",
+    "lede": "Poglejte po projektih, po tednih ali po ljudeh. Vsakič je ista stavba, naj bo v njej podjetje ali družina.",
+    "building": {
+      "viewLabel": "Prikaži po",
+      "projects": "Projekti",
+      "quarter": "Četrtletje",
+      "people": "Ljudje",
+      "whoLabel": "Čigava stavba",
+      "company": "Podjetje",
+      "household": "Gospodinjstvo",
+      "weeks": "Traja od {{from}}. do {{to}}. tedna",
+      "noteProjects": "Vsako nadstropje je projekt, z ljudmi, ki delajo na njem, in naslednjo stvarjo, ki jo je treba narediti. Primer z izmišljenimi podatki.",
+      "noteQuarter": "Vsako okno je teden. Sveti, dokler projekt teče, trenutni teden pa ima temen okvir. V tududi je to časovni načrt. Primer z izmišljenimi podatki.",
+      "notePeople": "Vsak ima svoj stolpec, ne glede na to, kateremu projektu pripada naloga. Primer z izmišljenimi podatki."
+    },
+    "sample": {
+      "today": "Danes",
+      "tomorrow": "Jutri",
+      "overdue": "Zamujeno",
+      "upcoming": "Prihajajoče",
+      "you": "Vi",
+      "contact": "Stik",
+      "calendar": "koledar",
+      "inbox": "Prejeto",
+      "front": "Vhodna vrata",
+      "basement": "Klet",
+      "unsorted": "Še ni razvrščeno",
+      "onlyYou": "Samo vi",
+      "people2": "2 osebi",
+      "people3": "3 osebe",
+      "people4": "4 osebe",
+      "permits": "Pristaniška ulica, dovoljenja",
+      "tender": "Pristaniška ulica, razpis",
+      "construction": "Nabrežje, gradnja",
+      "sales": "Nabrežje, prodaja",
+      "office": "Selitev v novo pisarno",
+      "fire": "Odgovoriti na pripombe o požarni varnosti",
+      "windows": "Potrditi vzorce oken",
+      "priceList": "Cenik druge faze",
+      "meeting": "Sestanek na gradbišču",
+      "parking": "Vprašati za parkirna mesta",
+      "permit": "Dovoljenje izdano",
+      "flats": "Prvih 12 stanovanj",
+      "couple": "Poklicati par nazaj",
+      "budget": "Proračun za marec",
+      "drawings": "Popravljeni načrti",
+      "walk": "Ogled gradbišča",
+      "crane": "Dovoljenje za žerjav",
+      "photos": "Fotografije vzorčnega stanovanja",
+      "electrician": "Električar",
+      "quote": "Ponudba za stopnišče",
+      "job": "Služba",
+      "slides": "Prosojnice za predstavitev",
+      "kitchen": "Prenova kuhinje",
+      "chase": "Spomniti vodovodarja",
+      "family": "Družina",
+      "form": "Podpisati šolski obrazec",
+      "dentist": "Zobozdravnik",
+      "gift": "Ideja za darilo: pošten dežnik",
+      "cook": "Spet kuhati doma",
+      "easter": "Velika noč v Portu",
+      "hallway": "Prebarvati hodnik",
+      "lessons": "Ure portugalščine",
+      "oldPhotos": "Razvrstiti stare fotografije",
+      "plants": "Zaliti rastline",
+      "alcove": "Izmeriti nišo",
+      "books": "Knjige iz knjižnice",
+      "dishwasher": "Izprazniti pomivalni stroj",
+      "science": "Projekt iz naravoslovja",
+      "grandma": "Babica",
+      "pickup": "Iti po Toma",
+      "plumber": "Vodovodar",
+      "tap": "Popraviti kuhinjsko pipo"
+    },
+    "share": {
+      "title": "Vsak dobi nadstropja, na katerih dela. Ne cele stavbe.",
+      "project": {
+        "title": "Delite en projekt",
+        "body": "Z eno osebo ali s celo skupino, za ogled ali za urejanje. Vse drugo ostane zasebno."
+      },
+      "task": {
+        "title": "Predajte eno nalogo",
+        "body": "Dodelite jo in oseba bo obveščena. Lahko jo odpre in dokonča, tudi če nikoli ne vidi preostalega projekta."
+      },
+      "guest": {
+        "title": "Povabite zunanje ljudi",
+        "body": "Gost dela v tem, kar delite z njim, in ne more ustvarjati svojih projektov."
+      }
+    },
+    "steps": {
+      "capture": "Zajemi",
+      "plan": "Načrtuj",
+      "today": "Danes"
+    },
+    "features": {
+      "title": "Vse, kar pride s stavbo.",
+      "sub": "Vse funkcije ({{count}}) so v vsakem paketu. Izberite eno z barvnim robom, da jo vidite.",
+      "capture": "Zajem in načrtovanje",
+      "whole": "Celotna slika",
+      "tasks": "Naloge in projekti",
+      "anywhere": "Povsod in zasebno"
+    },
+    "ai": {
+      "title": "Pomoč, če jo želite.",
+      "sub": "Pomočnik v tududi ali agent, ki ga že uporabljate. Oboje je neobvezno.",
+      "assistant": "Vgrajeni pomočnik",
+      "agent": "Vaš lastni agent",
+      "agentTitle": "Dajte Claudu ali drugemu agentu ključ svoje stavbe.",
+      "agentBody": "tududi ima lasten strežnik MCP, orodij v njem je {{tools}}: za naloge, projekte, področja, cilje, navade, zapiske, ljudi in drugo.",
+      "answer1Html": "Začnite z nalogo <strong>Potrditi vzorce oken</strong>. Rok je danes, nanjo pa čakajo tri naloge v projektu <strong>Nabrežje, gradnja</strong>. Zamujeno: <strong>Popravljeni načrti</strong>.",
+      "ask2": "Prestavi ogled gradbišča na petek in dovoljenje za žerjav predaj Nikosu.",
+      "answer2Html": "Končano. <strong>Ogled gradbišča</strong>: zdaj v petek. <strong>Dovoljenje za žerjav</strong>: dodeljeno Nikosu."
+    },
+    "sheet": {
+      "title": "Prinesite preglednico, ki jo že imate.",
+      "body": "Naložite jo, povežite stolpce in preverite vsako vrstico, preden se kaj shrani. Če je bila napaka, razveljavite v 7 dneh."
+    },
+    "pricing": {
+      "title": "Ena cena na osebo. Z vsemi funkcijami.",
+      "team": "Ekipa",
+      "monthly": "Mesečno",
+      "yearly": "Letno",
+      "howMany": "Koliko ljudi, skupaj z vami?"
+    },
+    "ask": {
+      "title": "Preden se vselite.",
+      "apps": "Druge aplikacije",
+      "data": "Vaši podatki",
+      "trial": "Preizkus in uporaba v službi",
+      "ai": "UI"
+    },
+    "close": "V ponedeljek odprite vrata."
   }
 }

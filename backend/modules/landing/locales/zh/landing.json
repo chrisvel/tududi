@@ -18,51 +18,34 @@
   },
   "hero": {
     "ctaDemo": "试用在线演示",
-    "demoNote": "一个真实的托管实例，内含示例数据，共享使用并定期重置",
     "screenshotAlt": "tududi 的界面，显示「今天」视图和已规划的任务",
     "cloudNote": "没有服务器需要搭建。按月或按年，随时可以取消。",
     "ctaPrimary": "立即开始",
-    "lede": "随手记录一切，用 AI 围绕日历规划一天，把领域、目标、项目、笔记和习惯放进一个系统。一分钟创建 Cloud 账户。",
-    "titleLine1": "让生产力变得简单",
-    "titleLine2": "",
     "ctaTrial": "开始 {{days}} 天免费试用",
-    "cloudNoteTrial": "免费 {{days}} 天，无需银行卡。之后按月或按年付费，随时取消。",
-    "badge": "为忙碌的人而生，无需安装"
+    "cloudNoteTrial": "免费 {{days}} 天，无需银行卡。之后按月或按年付费，随时取消。"
   },
   "proof": {
     "stars": "GitHub 星标",
     "languages": "{{count}} 种语言",
-    "dockerPulls": "次 Docker 拉取",
     "discord": "位 Discord 成员",
     "minute": "一分钟内完成设置",
     "guarantee": "14 天退款保证"
   },
   "press": {
     "featuredIn": "媒体报道",
-    "eyebrow": "媒体",
-    "title": "不要只听我们说",
-    "sub": "评测者亲自运行 tududi 后写下的评价。",
     "readLink": "阅读评测"
   },
   "ai": {
-    "kicker": "AI 与 MCP",
     "cards": {
       "capture": {
-        "title": "在对话里记录和搜索",
         "body": "不用离开对话，就能添加、查找和完成任务。"
       },
       "dataStays": {
-        "body": "MCP 连接直接通向您自己的 tududi 实例，无论是在 Cloud 上还是您自己的服务器上。没有任何内容经过第三方。",
-        "title": "它与您的实例对话"
-      },
-      "openProtocol": {
-        "title": "开放协议，不被锁定",
-        "body": "基于开放的 Model Context Protocol 构建，可配合 Claude 及其他 MCP 客户端使用。"
+        "body": "MCP 连接直接通向您自己的 tududi 实例，无论是在 Cloud 上还是您自己的服务器上。没有任何内容经过第三方。"
       }
     },
     "footnoteClients": "Cursor、Windsurf、Cline 以及其他任何 MCP 客户端都同样适用。",
     "footnoteDocsLink": "阅读 MCP 文档 →",
-    "assistantTitle": "AI 助手",
     "assistantLede": "一层独立且可选的能力，读取你的数据并用平实的语言写回摘要。支持任何兼容 OpenAI 的服务商，也包括 Ollama 这类自托管方案。",
     "assistantCards": {
       "task": {
@@ -83,49 +66,12 @@
       }
     },
     "demo": {
-      "answer1Html": "从<strong>发布账单迁移</strong>开始。它今天到期，<strong>付款</strong>中还有三项任务排在它后面。",
-      "answer2Html": "完成了。<strong>审查重新设计草稿</strong>现在的到期日是星期五，<strong>解除付款队列的阻塞</strong>在付款项目中，今天到期。",
       "ask1": "今天我应该专注于什么，有什么事情正在延误吗？",
-      "ask2": "把重新设计审查移到星期五，并添加一项解除付款阻塞的任务。",
-      "badge": "tududi MCP",
-      "caption": "一个示例会话。您的代理通过 MCP 直接连接到您自己的实例。",
-      "composer": "回复 Claude…",
-      "groupTitle": "值得了解",
-      "rows": {
-        "habit": {
-          "label": "连续记录有风险",
-          "text": "晨间回顾，连续 12 天，今天还未记录"
-        },
-        "overdue": {
-          "label": "已逾期",
-          "text": "家务中有 2 项任务，最早的已过去 6 天"
-        },
-        "stalled": {
-          "label": "已停滞",
-          "text": "网站重新设计，11 天没有任何进展"
-        }
-      },
-      "toolLabel": "已使用 tududi",
-      "windowTitle": "Claude Desktop"
+      "caption": "一个示例会话。您的代理通过 MCP 直接连接到您自己的实例。"
     },
-    "footnoteIncluded": "MCP 随 tududi Cloud 提供，也随每个自托管实例提供。",
-    "ledeHtml": "tududi 提供一个暴露 <strong>{{tools}} 个工具</strong>的 MCP 服务器，涵盖任务、项目、领域、目标、习惯、笔记、人员、标签、视图、收件箱、搜索和指标。将 Claude 或任何兼容 MCP 的代理直接连接到您自己的实例，无论是您的 Cloud 账户还是您自己运营的服务器。连接直接通向您的实例，而不是经过中间的中继，这是 Todoist 和 Notion 无论如何承诺都无法提供的结构性差异。",
-    "titleLine1": "一个真正的系统",
-    "titleLine2": "您的 AI 代理真正可以使用的系统"
+    "footnoteIncluded": "MCP 随 tududi Cloud 提供，也随每个自托管实例提供。"
   },
   "features": {
-    "eyebrow": "功能",
-    "title": "让生活井然有序的完整系统",
-    "showAll": "显示全部 {{count}} 项功能",
-    "preview": "预览",
-    "closePreview": "关闭预览",
-    "groups": {
-      "planDay": "记录与规划",
-      "planFocus": "规划与专注",
-      "tasksProjects": "任务与项目",
-      "accessAnywhere": "随处可用",
-      "privacyCollab": "隐私与协作"
-    },
     "cards": {
       "capture": {
         "title": "一个框搞定一切",
@@ -231,22 +177,17 @@
         "title": "项目协作",
         "body": "以细粒度权限共享项目——只读，或可读可写。"
       }
-    },
-    "sub": "tududi 将目标、项目、任务、笔记和智能视图整合到一个平静、专注的系统中。让我们为您运营它，或者如果您更愿意，也可以自己运营。"
+    }
   },
   "pricing": {
     "eyebrow": "价格",
-    "title": "为自己付费，或为团队付费",
-    "mostPopular": "最多人选",
     "earlyBird": "早鸟价",
     "perYear": "/人/年",
     "plans": {
       "cloud": {
         "name": "Cloud",
-        "soloName": "Pro",
         "or": "或",
         "launchNote": "早鸟年付价格，只要保持订阅就一直有效。",
-        "action": "开始使用 →",
         "features": [
           "一分钟内运行起来，无需搭建服务器",
           "无限任务、项目和笔记，加上附件",
@@ -256,12 +197,10 @@
           "随时导出所有内容，自行删除您的账户"
         ],
         "priceNote": "一切都已包含。随时可以取消。",
-        "actionTrial": "免费试用 →",
         "priceNoteTrial": "{{days}} 天免费，无需银行卡。随时取消。",
         "trialNote": "试用期包含额度较小的 AI 助手，以及一位可添加的成员。公开笔记链接在订阅后开放。"
       },
       "team": {
-        "name": "团队",
         "perPersonMonth": "/人/月",
         "perPersonYear": "/人/年",
         "sizes": "按 {{sizes}} 个席位的规模出售，含你自己。5 人团队每月 {{example}}。",
@@ -319,15 +258,10 @@
     "inputLabel": "电子邮箱地址"
   },
   "signup": {
-    "note": "我们只为发送新闻与更新而保存您的地址及提交日期，绝不与他人共享。",
     "joined": "订阅成功。新闻与更新将通过邮件送达。"
   },
   "langs": {
     "heading": "在全球提供 {{count}} 种语言"
-  },
-  "community": {
-    "title": "加入 tududi 社区",
-    "sub": "与其他 tududi 用户交流，获取支持，随时了解最新动态"
   },
   "footer": {
     "colProduct": "产品",
@@ -350,11 +284,6 @@
     "body": "我们使用 Cookie 来改善你在本网站的体验。只有在你接受后才会设置 Cookie。",
     "accept": "接受",
     "decline": "拒绝"
-  },
-  "js": {
-    "showFewer": "收起",
-    "copy": "复制",
-    "copied": "已复制"
   },
   "faq": {
     "items": {
@@ -380,7 +309,7 @@
         "q": "我可以在工作中，或在我的公司里使用 tududi 吗？"
       },
       "maintained": {
-        "a": "是的。它主要由一位维护者开发，并接受社区的贡献，发布频繁。每个版本都列在 GitHub 的发布页面上，从上方菜单的更新日志中可以链接到那里，这样您可以自己判断发布节奏，而不是只听我们的一面之词。开发是公开进行的：问题追踪、公开路线图，还有一个会回答问题的 Discord。",
+        "a": "是的。它主要由一位维护者开发，并接受社区的贡献，发布频繁。每个版本都列在 GitHub 的发布页面上，这样您可以自己判断发布节奏，而不是只听我们的一面之词。开发是公开进行的：问题追踪、公开路线图，还有一个会回答问题的 Discord。",
         "linkLabel": "查看所有发布",
         "q": "tududi 是否在积极维护？"
       },
@@ -397,14 +326,7 @@
         "a": "你不必只听我们说。tududi 是开源的，任何人都可以确切地看到它如何处理你的数据。在 Cloud 上，你放进去的一切都属于你：随时导出为一个文件，自己删除账户，如果不合适，还有 14 天退款保证。"
       }
     },
-    "eyebrow": "常见问题",
-    "groups": {
-      "managed": "AI、MCP 与 Cloud",
-      "project": "许可与项目"
-    },
-    "permalink": "指向此答案的链接",
-    "sub": "许可、AI，以及您的数据会发生什么。如果缺少什么，请在 Discord 上提问。",
-    "title": "在做出决定之前值得先弄清楚的问题"
+    "sub": "许可、AI，以及您的数据会发生什么。如果缺少什么，请在 Discord 上提问。"
   },
   "cloud": {
     "ctaPricing": "查看价格",
@@ -460,12 +382,9 @@
     "pricingSubTrial": "免费试用 {{days}} 天，无需银行卡。之后包含全部功能，随时取消。"
   },
   "finalCta": {
-    "primary": "开始使用",
     "secondary": "查看价格",
     "sub": "我们运营服务器、更新和备份。您获得这套系统，如果不适合您，还有 14 天退款保证。",
-    "title": "一分钟内整理妥当",
-    "subTrial": "服务器、更新和备份由我们负责。免费试用 {{days}} 天，无需绑定银行卡。",
-    "primaryTrial": "免费试用"
+    "subTrial": "服务器、更新和备份由我们负责。免费试用 {{days}} 天，无需绑定银行卡。"
   },
   "contact": {
     "title": "联系我们",
@@ -482,7 +401,6 @@
     "eyebrow": "规划一天",
     "title": "从一闪而过的念头，到完成的一天",
     "sub": "想到就记下，用 AI 围绕会议规划一天，然后一块一块地完成。",
-    "stepLabel": "第 {{n}} 步",
     "steps": {
       "capture": {
         "title": "用平常的话记下一切",
@@ -516,29 +434,143 @@
       }
     }
   },
-  "pains": {
-    "eyebrow": "心理负担",
-    "title": "难的不是整理，而是记住。",
-    "sub": "大多数应用只是多给你一个输入的地方。问题从来不在于输入，而在于把所有事都装在脑子里。",
-    "items": {
-      "oneHead": {
-        "title": "所有事都在你脑子里",
-        "body": "牙医、车险、礼物、周五就该交的表格。全都在脑子里，却从来没有一件被放下。"
-      },
-      "notesApp": {
-        "title": "笔记应用不是一套系统",
-        "body": "半夜打下的一行字没有人会读，包括你自己。它被滚到下面，一周后担忧又回来了。"
-      },
-      "tooManyApps": {
-        "title": "每个角落一个应用",
-        "body": "日历在这里，清单在那里，提醒在手机上，搬家用表格。要看五个地方，而你需要的那个永远不是打开的那个。"
-      }
-    },
-    "turn": "写一次。给它一个位置。让它离开你的脑子。"
-  },
   "notFound": {
     "title": "找不到页面",
     "lede": "这个地址没有内容。页面可能已移动，或者链接有拼写错误。",
     "home": "返回 tududi"
+  },
+  "home": {
+    "title": "每个项目、每个人、每个截止日期，都在同一屋檐下。",
+    "lede": "按项目、按周或按人查看。无论里面是一家公司还是一个家庭，始终是同一栋楼。",
+    "building": {
+      "viewLabel": "查看方式",
+      "projects": "项目",
+      "quarter": "本季度",
+      "people": "人员",
+      "whoLabel": "谁的楼",
+      "company": "一家公司",
+      "household": "一个家庭",
+      "weeks": "从第 {{from}} 周到第 {{to}} 周",
+      "noteProjects": "每一层是一个项目，能看到参与的人和下一步要做的事。示例数据，仅供演示。",
+      "noteQuarter": "每扇窗是一周。项目进行时灯亮着，本周有深色边框。在 tududi 中，这就是路线图。示例数据，仅供演示。",
+      "notePeople": "无论任务属于哪个项目，每个人都有自己的一列。示例数据，仅供演示。"
+    },
+    "sample": {
+      "today": "今天",
+      "tomorrow": "明天",
+      "overdue": "已逾期",
+      "upcoming": "即将到来",
+      "you": "您",
+      "contact": "联系人",
+      "calendar": "日历",
+      "inbox": "收件箱",
+      "front": "正门",
+      "basement": "地下室",
+      "unsorted": "尚未整理",
+      "onlyYou": "仅您一人",
+      "people2": "2 人",
+      "people3": "3 人",
+      "people4": "4 人",
+      "permits": "港口街，许可",
+      "tender": "港口街，招标",
+      "construction": "河畔，施工",
+      "sales": "河畔，销售",
+      "office": "搬到新办公室",
+      "fire": "回复消防安全意见",
+      "windows": "批准窗户样品",
+      "priceList": "二期价目表",
+      "meeting": "工地会议",
+      "parking": "询问停车位",
+      "permit": "许可已批准",
+      "flats": "首批 12 套公寓",
+      "couple": "给那对夫妇回电话",
+      "budget": "三月预算",
+      "drawings": "修改后的图纸",
+      "walk": "工地巡查",
+      "crane": "起重机许可",
+      "photos": "样板房照片",
+      "electrician": "电工",
+      "quote": "楼梯间报价",
+      "job": "工作",
+      "slides": "演示用的幻灯片",
+      "kitchen": "厨房翻新",
+      "chase": "催一下水管工",
+      "family": "家庭",
+      "form": "签学校的表格",
+      "dentist": "牙医",
+      "gift": "礼物想法：一把好伞",
+      "cook": "重新在家做饭",
+      "easter": "在波尔图过复活节",
+      "hallway": "粉刷走廊",
+      "lessons": "葡萄牙语课",
+      "oldPhotos": "整理旧照片",
+      "plants": "给植物浇水",
+      "alcove": "量一下壁龛",
+      "books": "图书馆的书",
+      "dishwasher": "清空洗碗机",
+      "science": "科学作业",
+      "grandma": "奶奶",
+      "pickup": "接汤姆",
+      "plumber": "水管工",
+      "tap": "修厨房水龙头"
+    },
+    "share": {
+      "title": "每个人只拿到自己工作的楼层，而不是整栋楼。",
+      "project": {
+        "title": "共享一个项目",
+        "body": "与一个人或整个群组共享，可以只查看，也可以编辑。其他内容都保持私密。"
+      },
+      "task": {
+        "title": "交出一个任务",
+        "body": "分配后对方会收到通知。即使看不到项目的其余部分，也能打开并完成它。"
+      },
+      "guest": {
+        "title": "邀请外部人员",
+        "body": "访客只在您共享的内容中工作，不能创建自己的项目。"
+      }
+    },
+    "steps": {
+      "capture": "记录",
+      "plan": "规划",
+      "today": "今天"
+    },
+    "features": {
+      "title": "这栋楼自带的一切。",
+      "sub": "全部 {{count}} 项功能都包含在每个方案中。选择带彩色边的一项即可查看。",
+      "capture": "记录与规划",
+      "whole": "纵观全局",
+      "tasks": "任务与项目",
+      "anywhere": "随处可用，且私密"
+    },
+    "ai": {
+      "title": "需要时，才来帮忙。",
+      "sub": "tududi 内置的助手，或您已在使用的智能体。两者都是可选的。",
+      "assistant": "内置助手",
+      "agent": "您自己的智能体",
+      "agentTitle": "把楼的钥匙交给 Claude 或其他智能体。",
+      "agentBody": "tududi 有自己的 MCP 服务器，提供 {{tools}} 个工具，涵盖任务、项目、领域、目标、习惯、笔记、人员等。",
+      "answer1Html": "先做“<strong>批准窗户样品</strong>”。今天到期，“<strong>河畔，施工</strong>”中有三个任务在等它。“<strong>修改后的图纸</strong>”已逾期。",
+      "ask2": "把工地巡查改到星期五，并把起重机许可交给 Nikos。",
+      "answer2Html": "已完成。“<strong>工地巡查</strong>”改到了星期五，“<strong>起重机许可</strong>”已分配给 Nikos。"
+    },
+    "sheet": {
+      "title": "带上您已有的电子表格。",
+      "body": "上传文件，匹配各列，并在保存之前检查每一行。如果弄错了，可在 7 天内撤销。"
+    },
+    "pricing": {
+      "title": "每人一个价格，包含所有功能。",
+      "team": "一个团队",
+      "monthly": "按月",
+      "yearly": "按年",
+      "howMany": "包括您在内有多少人？"
+    },
+    "ask": {
+      "title": "入住之前。",
+      "apps": "其他应用",
+      "data": "您的数据",
+      "trial": "试用与工作使用",
+      "ai": "AI"
+    },
+    "close": "星期一，开门入住。"
   }
 }

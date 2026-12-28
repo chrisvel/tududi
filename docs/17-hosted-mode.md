@@ -89,7 +89,10 @@ someone who signed up only to misuse them.
 - **Price rises are announced.** While `pricing.next` in `config/config.js`
   (or `TUDUDI_PRICING_JSON`) names a later day, the marketing page, the
   subscription page and the reminder emails all quote the new price and that
-  subscribing first keeps today's (`services/pricingService.js`).
+  subscribing first keeps today's (`services/pricingService.js`). From that
+  day, midnight UTC, the marketing page, the blog and the subscription page
+  show the new price by themselves (`currentPricing`), with no deploy or
+  restart. What Paddle charges is set in Paddle and does not follow.
 - **Then read-only.** With `TUDUDI_REQUIRE_SUBSCRIPTION`, an ended, never-paid
   trial can still `GET` everything (and export) for
   `TUDUDI_TRIAL_READ_ONLY_DAYS`; writes answer `402 TRIAL_ENDED`.
@@ -392,6 +395,14 @@ other path answers `301` to the same path on `FRONTEND_URL`, so product
 pages exist on exactly one hostname. On any other host the middleware is a
 no-op. The Free plan limits printed on the page come from the plan catalog,
 so `TUDUDI_PLANS_JSON` changes the copy too.
+
+The homepage (`views/landing.ejs`, `views/partials/home/`) is built from
+switches: a button with `data-set="group:value"` shows the elements whose
+`data-show` lists that pair, and everything is in the HTML from the start. The
+building at the top is sample data, written once per company and household in
+`partials/home/building.ejs` with its words under `home.sample` in each
+catalog. It has its own stylesheet, `partials/home/styles.ejs`; `/cloud`,
+`/contact` and the legal pages use `partials/styles.ejs`.
 
 The page carries its own `Content-Security-Policy` (Google Fonts, Font
 Awesome from cdnjs, Google Analytics, the GitHub API for the star count).

@@ -1,0 +1,72 @@
+<%#
+    Pricing on the homepage: for one person or a team, by the month or by the
+    year. Every price is formatted here and carried on the switch buttons'
+    panels, so the script only shows and hides and never does money maths.
+
+    Paid, with no free tier; the trial is mentioned only when
+    TUDUDI_TRIAL_DAYS turns it on (trialDays). No crossed-out "was" price
+    either: nothing higher has ever been charged, and an invented prior price
+    is exactly what the EU price-indication rules are about.
+
+    Locals: the page's own, plus faqVars.
+%>
+<%
+    const t = i18n.t;
+    const perSeatYear = pricing.launchActive ? pricing.annual : pricing.standard;
+    const teamSizes = plans.teamSeats;
+    const firstTeam = teamSizes.includes(5) ? 5 : teamSizes[0];
+    const maxSeats = teamSizes[teamSizes.length - 1];
+    const intervals = [
+        { id: 'month', price: pricing.monthly, per: t('pricing.perMonth'), other: perSeatYear, otherPer: t('pricing.perYear'), perPerson: t('pricing.plans.team.perPersonMonth') },
+        { id: 'year', price: perSeatYear, per: t('pricing.perYear'), other: pricing.monthly, otherPer: t('pricing.perMonth'), perPerson: t('pricing.plans.team.perPersonYear') },
+    ];
+    // One panel per price: who and interval, and the size for a team.
+    const amounts = [1].concat(teamSizes).flatMap((n) => intervals.map((every) => ({ n, every })));
+%>
+<div class="price-switches">
+    <%- include('switch', { group: 'plan', label: t('pricing.plans.picker.label'), options: [['solo', t('pricing.plans.picker.solo')], ['team', t('home.pricing.team')]] }) %>
+    <%- include('switch', { group: 'every', label: t('pricing.eyebrow'), options: [['month', t('home.pricing.monthly')], ['year', t('home.pricing.yearly')]] }) %>
+</div>
+<div class="price-card">
+    <div>
+        <div class="price-sizes" data-show="plan:team" hidden>
+            <p><%= t('home.pricing.howMany') %></p>
+            <%- include('switch', { group: 'size', label: t('home.pricing.howMany'), picked: firstTeam, options: teamSizes.map((n) => [n, n]) }) %>
+        </div>
+        <div aria-live="polite">
+            <% amounts.forEach(function (a) {
+                const solo = a.n === 1;
+                const shown = solo && a.every.id === 'month';
+                const show = (solo ? 'plan:solo' : 'plan:team size:' + a.n) + ' every:' + a.every.id;
+            %>
+            <div data-show="<%= show %>"<%= shown ? '' : ' hidden' %>>
+                <p class="price-amount"><strong><%= money(a.every.price * a.n) %></strong><span><%= a.every.per %></span></p>
+                <p class="price-other"><% if (!solo) { %><%= t('pricing.plans.picker.team', { n: a.n }) %>: <%= money(a.every.price) %><%= a.every.perPerson %>, <% } %><%= t('pricing.plans.cloud.or') %> <%= money(a.every.other * a.n) %><%= a.every.otherPer %></p>
+            </div>
+            <% }); %>
+            <% if (pricing.launchActive) { %>
+            <p class="price-early" data-show="every:year" hidden><strong><%= t('pricing.earlyBird') %></strong> <%= t('pricing.plans.cloud.launchNote') %></p>
+            <% } %>
+        </div>
+        <a href="<%= appUrl %>/register" class="btn"><%= trialDays > 0 ? t('hero.ctaTrial', faqVars) : t('hero.ctaPrimary') %></a>
+        <p class="price-under"><%= trialDays > 0 ? t('pricing.plans.cloud.priceNoteTrial', faqVars) : t('pricing.plans.cloud.priceNote') %></p>
+        <p class="price-under" data-show="plan:team" hidden><%= t('pricing.plans.team.moreThan', { max: maxSeats }) %> <a href="/contact"><%= t('pricing.plans.team.contact') %></a></p>
+    </div>
+    <div>
+        <ul class="ticks" data-show="plan:solo">
+            <% i18n.tList('pricing.plans.cloud.features', faqVars).forEach(function (f) { %><li><%= f %></li><% }); %>
+        </ul>
+        <ul class="ticks" data-show="plan:team" hidden>
+            <% i18n.tList('pricing.plans.team.features').forEach(function (f) { %><li><%= f %></li><% }); %>
+        </ul>
+    </div>
+</div>
+<div class="fineprint">
+    <% if (nextPrice) { %>
+    <p class="plan-next-price"><%= t('pricing.nextPrice', nextPrice) %></p>
+    <% } %>
+    <% if (trialDays > 0) { %>
+    <p><%= t('pricing.plans.cloud.trialNote') %></p>
+    <% } %>
+    <p><%= t('pricing.fineprint') %></p>
+</div>

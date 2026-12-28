@@ -18,51 +18,34 @@
   },
   "hero": {
     "ctaDemo": "Coba demo langsung",
-    "demoNote": "Instance terkelola sungguhan dengan data contoh, dipakai bersama dan direset secara berkala",
     "screenshotAlt": "Antarmuka tududi, menampilkan tampilan Hari Ini dengan tugas yang direncanakan",
     "cloudNote": "Tidak ada server yang perlu disiapkan. Bulanan atau tahunan, dan Anda bisa membatalkan kapan saja.",
     "ctaPrimary": "Mulai sekarang",
-    "lede": "Catat apa saja, rencanakan hari dengan AI di sekitar kalender, dan simpan area, tujuan, proyek, catatan, dan kebiasaan dalam satu sistem. Buat akun Cloud dalam semenit.",
-    "titleLine1": "Produktivitas dibuat sederhana",
-    "titleLine2": "",
     "ctaTrial": "Mulai uji coba gratis {{days}} hari",
-    "cloudNoteTrial": "Gratis selama {{days}} hari, tanpa kartu. Setelah itu bulanan atau tahunan, batalkan kapan saja.",
-    "badge": "Untuk orang sibuk, tidak perlu instalasi"
+    "cloudNoteTrial": "Gratis selama {{days}} hari, tanpa kartu. Setelah itu bulanan atau tahunan, batalkan kapan saja."
   },
   "proof": {
     "stars": "bintang di GitHub",
     "languages": "{{count}} bahasa",
-    "dockerPulls": "unduhan Docker",
     "discord": "anggota Discord",
     "minute": "Disiapkan dalam satu menit",
     "guarantee": "Garansi uang kembali 14 hari"
   },
   "press": {
     "featuredIn": "Diliput oleh",
-    "eyebrow": "Pers",
-    "title": "Jangan hanya percaya kata kami",
-    "sub": "Yang ditulis para pengulas setelah mencoba tududi sendiri.",
     "readLink": "Baca ulasannya"
   },
   "ai": {
-    "kicker": "AI & MCP",
     "cards": {
       "capture": {
-        "title": "Catat dan cari dari percakapan",
         "body": "Tambah, temukan, dan selesaikan tugas tanpa keluar dari percakapan."
       },
       "dataStays": {
-        "body": "Koneksi MCP langsung menuju instans tududi Anda sendiri, di Cloud atau di server Anda sendiri. Tidak ada yang melewati pihak ketiga.",
-        "title": "Ia berbicara dengan instans Anda"
-      },
-      "openProtocol": {
-        "title": "Protokol terbuka, tanpa terkunci",
-        "body": "Dibangun di atas Model Context Protocol yang terbuka. Bekerja dengan Claude dan klien MCP lainnya."
+        "body": "Koneksi MCP langsung menuju instans tududi Anda sendiri, di Cloud atau di server Anda sendiri. Tidak ada yang melewati pihak ketiga."
       }
     },
     "footnoteClients": "Hal yang sama berlaku untuk Cursor, Windsurf, Cline, dan klien MCP lainnya.",
     "footnoteDocsLink": "Baca dokumentasi MCP →",
-    "assistantTitle": "Asisten AI",
     "assistantLede": "Lapisan terpisah dan opsional yang membaca data Anda lalu mengembalikan ringkasan dalam bahasa sehari-hari. Bekerja dengan penyedia apa pun yang kompatibel dengan OpenAI, termasuk yang Anda hosting sendiri seperti Ollama.",
     "assistantCards": {
       "task": {
@@ -83,49 +66,12 @@
       }
     },
     "demo": {
-      "answer1Html": "Mulailah dengan <strong>Rilis migrasi penagihan</strong>. Ini jatuh tempo hari ini, dan tiga tugas di <strong>Pembayaran</strong> menunggu di belakangnya.",
-      "answer2Html": "Selesai. <strong>Tinjau draf desain ulang</strong> sekarang jatuh tempo Jumat, dan <strong>Buka blokir antrean Pembayaran</strong> ada di proyek Pembayaran, jatuh tempo hari ini.",
       "ask1": "Apa yang harus saya fokuskan hari ini, dan adakah sesuatu yang terlambat?",
-      "ask2": "Pindahkan tinjauan desain ulang ke Jumat dan tambahkan tugas untuk membuka blokir Pembayaran.",
-      "badge": "tududi MCP",
-      "caption": "Sesi contoh. Agen Anda terhubung langsung ke instans Anda sendiri melalui MCP.",
-      "composer": "Balas Claude…",
-      "groupTitle": "Perlu diketahui",
-      "rows": {
-        "habit": {
-          "label": "Rangkaian berisiko",
-          "text": "Tinjauan pagi, 12 hari berturut-turut, belum tercatat hari ini"
-        },
-        "overdue": {
-          "label": "Terlambat",
-          "text": "2 tugas di Rumah, yang tertua sudah 6 hari"
-        },
-        "stalled": {
-          "label": "Terhenti",
-          "text": "Desain ulang situs web, tidak ada aktivitas selama 11 hari"
-        }
-      },
-      "toolLabel": "tududi digunakan",
-      "windowTitle": "Claude Desktop"
+      "caption": "Sesi contoh. Agen Anda terhubung langsung ke instans Anda sendiri melalui MCP."
     },
-    "footnoteIncluded": "MCP disertakan dengan tududi Cloud, dan dengan setiap instans yang dihosting sendiri.",
-    "ledeHtml": "tududi menyediakan server MCP yang mengekspos <strong>{{tools}} alat</strong>, mencakup tugas, proyek, area, tujuan, kebiasaan, catatan, orang, tag, tampilan, kotak masuk, pencarian, dan metrik. Hubungkan Claude atau agen apa pun yang kompatibel dengan MCP langsung ke instans Anda sendiri, baik itu akun Cloud Anda maupun server yang Anda jalankan sendiri. Koneksi langsung menuju instans Anda daripada melewati relai perantara, sebuah perbedaan struktural yang tidak dapat ditawarkan Todoist dan Notion, apa pun yang mereka janjikan.",
-    "titleLine1": "Sistem yang nyata",
-    "titleLine2": "yang benar-benar dapat digunakan agen AI Anda"
+    "footnoteIncluded": "MCP disertakan dengan tududi Cloud, dan dengan setiap instans yang dihosting sendiri."
   },
   "features": {
-    "eyebrow": "Fitur",
-    "title": "Sistem lengkap untuk hidup yang tertata",
-    "showAll": "Tampilkan semua {{count}} fitur",
-    "preview": "Pratinjau",
-    "closePreview": "Tutup pratinjau",
-    "groups": {
-      "planDay": "Catat & rencanakan",
-      "planFocus": "Merencanakan & fokus",
-      "tasksProjects": "Tugas & proyek",
-      "accessAnywhere": "Akses di mana saja",
-      "privacyCollab": "Privasi & kolaborasi"
-    },
     "cards": {
       "capture": {
         "title": "Satu kotak untuk semua",
@@ -231,22 +177,17 @@
         "title": "Kolaborasi proyek",
         "body": "Bagikan proyek dengan hak akses terperinci - hanya baca atau baca dan tulis."
       }
-    },
-    "sub": "tududi menggabungkan tujuan, proyek, tugas, catatan, dan tampilan cerdas ke dalam satu sistem yang tenang dan terfokus. Biarkan kami menjalankannya untuk Anda, atau jalankan sendiri jika Anda lebih suka."
+    }
   },
   "pricing": {
     "eyebrow": "Harga",
-    "title": "Bayar untuk diri sendiri, atau untuk tim Anda",
-    "mostPopular": "PALING DIPILIH",
     "earlyBird": "HARGA PERDANA",
     "perYear": "/tahun per orang",
     "plans": {
       "cloud": {
         "name": "Cloud",
-        "soloName": "Pro",
         "or": "atau",
         "launchNote": "Harga tahunan early bird, tetap milik Anda selama berlangganan.",
-        "action": "Mulai →",
         "features": [
           "Berjalan dalam satu menit, tanpa server yang perlu disiapkan",
           "Tugas, proyek, dan catatan tak terbatas, plus lampiran",
@@ -256,12 +197,10 @@
           "Ekspor semuanya kapan saja, hapus akun Anda sendiri"
         ],
         "priceNote": "Semuanya termasuk. Batalkan kapan saja.",
-        "actionTrial": "Coba gratis →",
         "priceNoteTrial": "{{days}} hari gratis, tanpa kartu. Batalkan kapan saja.",
         "trialNote": "Uji coba mencakup asisten AI dengan kuota lebih kecil dan satu anggota yang bisa Anda tambahkan. Tautan catatan publik terbuka setelah Anda berlangganan."
       },
       "team": {
-        "name": "Tim",
         "perPersonMonth": "/bulan per orang",
         "perPersonYear": "/tahun per orang",
         "sizes": "Tersedia dalam ukuran {{sizes}} kursi, termasuk Anda. Tim berisi 5 orang seharga {{example}} per bulan.",
@@ -319,15 +258,10 @@
     "inputLabel": "Alamat email"
   },
   "signup": {
-    "note": "Kami menyimpan alamat Anda dan tanggal Anda memberikannya, hanya untuk mengirim berita dan pembaruan. Kami tidak pernah membagikannya.",
     "joined": "Anda sudah berlangganan. Berita dan pembaruan akan dikirim lewat email."
   },
   "langs": {
     "heading": "Tersedia dalam {{count}} bahasa di seluruh dunia"
-  },
-  "community": {
-    "title": "Bergabunglah dengan komunitas tududi",
-    "sub": "Terhubung dengan pengguna tududi lain, dapatkan bantuan, dan ikuti perkembangannya"
   },
   "footer": {
     "colProduct": "Produk",
@@ -350,11 +284,6 @@
     "body": "Kami menggunakan cookie untuk meningkatkan pengalaman Anda di situs ini. Cookie hanya dipasang jika Anda menerimanya.",
     "accept": "Terima",
     "decline": "Tolak"
-  },
-  "js": {
-    "showFewer": "Tampilkan lebih sedikit",
-    "copy": "Salin",
-    "copied": "Tersalin"
   },
   "faq": {
     "items": {
@@ -380,7 +309,7 @@
         "q": "Bisakah saya menggunakan tududi di tempat kerja, atau di perusahaan saya?"
       },
       "maintained": {
-        "a": "Ya. Ini dikembangkan terutama oleh satu maintainer, dengan kontribusi dari komunitas, dan sering merilis versi baru. Setiap versi terdaftar di halaman rilis GitHub, yang tertaut dari Changelog di menu di atas, sehingga Anda dapat menilai sendiri kecepatannya daripada hanya mempercayai kata-kata kami. Pengembangan dilakukan secara terbuka: isu, peta jalan publik, dan Discord tempat pertanyaan dijawab.",
+        "a": "Ya. Ini dikembangkan terutama oleh satu maintainer, dengan kontribusi dari komunitas, dan sering merilis versi baru. Setiap versi terdaftar di halaman rilis GitHub, sehingga Anda dapat menilai sendiri kecepatannya daripada hanya mempercayai kata-kata kami. Pengembangan dilakukan secara terbuka: isu, peta jalan publik, dan Discord tempat pertanyaan dijawab.",
         "linkLabel": "Lihat semua rilis",
         "q": "Apakah tududi dirawat secara aktif?"
       },
@@ -397,14 +326,7 @@
         "a": "Anda tidak harus percaya begitu saja. tududi bersifat open source, sehingga siapa pun dapat membaca persis bagaimana ia menangani data Anda. Di Cloud, semua yang Anda masukkan tetap milik Anda: ekspor sebagai satu berkas kapan saja, hapus akun Anda sendiri, dan ada garansi uang kembali 14 hari jika ternyata tidak cocok."
       }
     },
-    "eyebrow": "FAQ",
-    "groups": {
-      "managed": "AI, MCP & Cloud",
-      "project": "Lisensi & proyek"
-    },
-    "permalink": "Tautan ke jawaban ini",
-    "sub": "Lisensi, AI, dan apa yang terjadi pada data Anda. Jika ada yang kurang, tanyakan di Discord.",
-    "title": "Pertanyaan yang layak dijawab sebelum Anda berkomitmen"
+    "sub": "Lisensi, AI, dan apa yang terjadi pada data Anda. Jika ada yang kurang, tanyakan di Discord."
   },
   "cloud": {
     "ctaPricing": "Lihat harganya",
@@ -460,12 +382,9 @@
     "pricingSubTrial": "Coba gratis selama {{days}} hari, tanpa kartu. Setelah itu semua sudah termasuk, batalkan kapan pun."
   },
   "finalCta": {
-    "primary": "Mulai",
     "secondary": "Lihat harga",
     "sub": "Kami menjalankan server, pembaruan, dan cadangan. Anda mendapatkan sistemnya, dan garansi uang kembali 14 hari jika tidak cocok untuk Anda.",
-    "title": "Terorganisir dalam satu menit",
-    "subTrial": "Kami menjalankan server, pembaruan, dan cadangan. Coba gratis selama {{days}} hari, tanpa kartu.",
-    "primaryTrial": "Coba gratis"
+    "subTrial": "Kami menjalankan server, pembaruan, dan cadangan. Coba gratis selama {{days}} hari, tanpa kartu."
   },
   "contact": {
     "title": "Hubungi kami",
@@ -482,7 +401,6 @@
     "eyebrow": "Rencanakan harimu",
     "title": "Dari pikiran sekilas menjadi hari yang tuntas",
     "sub": "Catat hal begitu muncul, rencanakan hari di sekitar rapat dengan AI, lalu jalani satu blok demi satu blok.",
-    "stepLabel": "Langkah {{n}}",
     "steps": {
       "capture": {
         "title": "Catat apa saja, dengan kata-kata biasa",
@@ -516,29 +434,143 @@
       }
     }
   },
-  "pains": {
-    "eyebrow": "Beban mental",
-    "title": "Mengatur bukan bagian yang sulit. Mengingat yang sulit.",
-    "sub": "Kebanyakan aplikasi hanya memberi satu tempat lagi untuk mengetik. Masalahnya tidak pernah soal mengetik. Masalahnya adalah membawa semuanya di kepala.",
-    "items": {
-      "oneHead": {
-        "title": "Semuanya hidup di kepala Anda",
-        "body": "Dokter gigi, asuransi mobil, hadiah, formulir yang harus dikirim hari Jumat. Semuanya ada di sana, dan tidak satu pun pernah diletakkan."
-      },
-      "notesApp": {
-        "title": "Aplikasi catatan bukan sebuah sistem",
-        "body": "Satu baris yang diketik tengah malam tidak dibaca siapa pun, termasuk Anda. Ia tergulir ke bawah dan kekhawatiran kembali seminggu kemudian."
-      },
-      "tooManyApps": {
-        "title": "Satu aplikasi untuk setiap sudut",
-        "body": "Kalender di sini, daftar di sana, pengingat di ponsel, spreadsheet untuk pindahan. Lima tempat untuk dilihat, dan yang Anda butuhkan tidak pernah yang sedang terbuka."
-      }
-    },
-    "turn": "Tulis sekali. Beri tempat. Biarkan ia keluar dari kepala Anda."
-  },
   "notFound": {
     "title": "Halaman tidak ditemukan",
     "lede": "Tidak ada apa pun di alamat ini. Mungkin sudah dipindahkan, atau tautannya salah ketik.",
     "home": "Kembali ke tududi"
+  },
+  "home": {
+    "title": "Setiap proyek, orang, dan tenggat di bawah satu atap.",
+    "lede": "Lihat per proyek, per minggu, atau per orang. Gedungnya selalu sama, baik dihuni perusahaan maupun keluarga.",
+    "building": {
+      "viewLabel": "Lihat menurut",
+      "projects": "Proyek",
+      "quarter": "Kuartal",
+      "people": "Orang",
+      "whoLabel": "Gedung siapa",
+      "company": "Perusahaan",
+      "household": "Rumah tangga",
+      "weeks": "Berjalan dari minggu {{from}} sampai minggu {{to}}",
+      "noteProjects": "Setiap lantai adalah proyek, dengan orang yang mengerjakannya dan hal berikutnya yang harus dilakukan. Contoh dengan data fiktif.",
+      "noteQuarter": "Setiap jendela adalah satu minggu. Lampunya menyala selama proyek berjalan, dan minggu ini berbingkai gelap. Di tududi, ini adalah peta jalan. Contoh dengan data fiktif.",
+      "notePeople": "Setiap orang punya kolom, dari proyek mana pun tugasnya. Contoh dengan data fiktif."
+    },
+    "sample": {
+      "today": "Hari Ini",
+      "tomorrow": "Besok",
+      "overdue": "Terlambat",
+      "upcoming": "Mendatang",
+      "you": "Anda",
+      "contact": "Kontak",
+      "calendar": "kalender",
+      "inbox": "Kotak Masuk",
+      "front": "Pintu depan",
+      "basement": "Ruang bawah tanah",
+      "unsorted": "Belum dipilah",
+      "onlyYou": "Hanya Anda",
+      "people2": "2 orang",
+      "people3": "3 orang",
+      "people4": "4 orang",
+      "permits": "Jalan Pelabuhan, perizinan",
+      "tender": "Jalan Pelabuhan, tender",
+      "construction": "Tepi Sungai, konstruksi",
+      "sales": "Tepi Sungai, penjualan",
+      "office": "Pindah ke kantor baru",
+      "fire": "Jawab catatan keselamatan kebakaran",
+      "windows": "Setujui contoh jendela",
+      "priceList": "Daftar harga tahap dua",
+      "meeting": "Rapat di lokasi",
+      "parking": "Tanyakan soal tempat parkir",
+      "permit": "Izin terbit",
+      "flats": "12 unit pertama",
+      "couple": "Telepon balik pasangan itu",
+      "budget": "Anggaran Maret",
+      "drawings": "Gambar yang direvisi",
+      "walk": "Keliling lokasi",
+      "crane": "Izin derek",
+      "photos": "Foto unit contoh",
+      "electrician": "Tukang listrik",
+      "quote": "Penawaran untuk tangga",
+      "job": "Pekerjaan",
+      "slides": "Slide untuk demo",
+      "kitchen": "Renovasi dapur",
+      "chase": "Tagih tukang ledeng",
+      "family": "Keluarga",
+      "form": "Tanda tangani formulir sekolah",
+      "dentist": "Dokter gigi",
+      "gift": "Ide kado: payung yang bagus",
+      "cook": "Masak di rumah lagi",
+      "easter": "Paskah di Porto",
+      "hallway": "Cat lorong",
+      "lessons": "Les bahasa Portugis",
+      "oldPhotos": "Pilah foto lama",
+      "plants": "Siram tanaman",
+      "alcove": "Ukur ceruk dinding",
+      "books": "Buku perpustakaan",
+      "dishwasher": "Kosongkan mesin cuci piring",
+      "science": "Proyek sains",
+      "grandma": "Nenek",
+      "pickup": "Jemput Tom",
+      "plumber": "Tukang ledeng",
+      "tap": "Perbaiki keran dapur"
+    },
+    "share": {
+      "title": "Setiap orang mendapat lantai tempat ia bekerja. Bukan seluruh gedung.",
+      "project": {
+        "title": "Bagikan satu proyek",
+        "body": "Dengan satu orang atau seluruh grup, untuk dilihat atau diubah. Yang lain tetap pribadi."
+      },
+      "task": {
+        "title": "Serahkan satu tugas",
+        "body": "Tugaskan, dan orang itu diberi tahu. Ia bisa membuka dan menyelesaikannya, meski tidak pernah melihat sisa proyeknya."
+      },
+      "guest": {
+        "title": "Libatkan orang luar",
+        "body": "Tamu bekerja di dalam hal yang Anda bagikan dan tidak bisa membuat proyek sendiri."
+      }
+    },
+    "steps": {
+      "capture": "Catat",
+      "plan": "Rencanakan",
+      "today": "Hari Ini"
+    },
+    "features": {
+      "title": "Semua yang ada di gedung ini.",
+      "sub": "Semua {{count}} fitur ada di setiap paket. Pilih yang bertepi warna untuk melihatnya.",
+      "capture": "Catat dan rencanakan",
+      "whole": "Lihat keseluruhan",
+      "tasks": "Tugas dan proyek",
+      "anywhere": "Di mana saja, dan pribadi"
+    },
+    "ai": {
+      "title": "Bantuan, kalau Anda memintanya.",
+      "sub": "Asisten di dalam tududi, atau agen yang sudah Anda pakai. Keduanya opsional.",
+      "assistant": "Asisten bawaan",
+      "agent": "Agen Anda sendiri",
+      "agentTitle": "Beri Claude, atau agen lain, kunci ke gedung Anda.",
+      "agentBody": "tududi punya server MCP sendiri dengan {{tools}} alat untuk tugas, proyek, area, tujuan, kebiasaan, catatan, orang, dan lainnya.",
+      "answer1Html": "Mulai dengan <strong>Setujui contoh jendela</strong>. Tenggatnya hari ini, dan tiga tugas di <strong>Tepi Sungai, konstruksi</strong> menunggunya. Terlambat: <strong>Gambar yang direvisi</strong>.",
+      "ask2": "Pindahkan keliling lokasi ke hari Jumat dan berikan izin derek ke Nikos.",
+      "answer2Html": "Selesai. <strong>Keliling lokasi</strong>: sekarang hari Jumat. <strong>Izin derek</strong>: ditugaskan ke Nikos."
+    },
+    "sheet": {
+      "title": "Bawa spreadsheet yang sudah Anda punya.",
+      "body": "Unggah, cocokkan kolomnya, dan periksa setiap baris sebelum ada yang disimpan. Kalau ternyata keliru, batalkan dalam 7 hari."
+    },
+    "pricing": {
+      "title": "Satu harga per orang. Semua fitur termasuk.",
+      "team": "Tim",
+      "monthly": "Bulanan",
+      "yearly": "Tahunan",
+      "howMany": "Berapa orang, termasuk Anda?"
+    },
+    "ask": {
+      "title": "Sebelum Anda pindah masuk.",
+      "apps": "Aplikasi lain",
+      "data": "Data Anda",
+      "trial": "Uji coba dan pemakaian kerja",
+      "ai": "AI"
+    },
+    "close": "Buka pintunya hari Senin."
   }
 }

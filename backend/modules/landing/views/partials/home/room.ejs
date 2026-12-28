@@ -1,0 +1,123 @@
+<%# One room of the drawn building. Decorative, so hidden from screen readers.
+    Locals: room (permits, construction, sales, front, basement) and crowd,
+    false in the household version, which has fewer people in it. %>
+<svg aria-hidden="true" viewBox="0 0 570 100" class="room">
+    <% if (room === 'permits') { %>
+    <path d="M150 0 V16" stroke="#17302C" stroke-width="2"/>
+    <path d="M136 26 Q138 15 150 15 T164 26 Z" fill="#B9822B"/>
+    <path d="M400 0 V16" stroke="#17302C" stroke-width="2"/>
+    <path d="M386 26 Q388 15 400 15 T414 26 Z" fill="#B9822B"/>
+    <path d="M40 74 H114" stroke="#17302C" stroke-width="4"/>
+    <path d="M48 76 V100 M106 76 V100" stroke="#17302C" stroke-width="3"/>
+    <rect x="62" y="48" width="34" height="21" rx="2" fill="#FBFCFA" stroke="#17302C" stroke-width="3"/>
+    <path d="M79 69 V74" stroke="#17302C" stroke-width="3"/>
+    <g transform="translate(130 100)">
+    <circle cx="0" cy="-44" r="8" fill="#17302C"/>
+    <path d="M-11 0 V-22 Q-11 -33 0 -33 T11 -22 V0 Z" fill="#17302C"/>
+    </g>
+    <path d="M170 74 H244" stroke="#17302C" stroke-width="4"/>
+    <path d="M178 76 V100 M236 76 V100" stroke="#17302C" stroke-width="3"/>
+    <rect x="192" y="48" width="34" height="21" rx="2" fill="#FBFCFA" stroke="#17302C" stroke-width="3"/>
+    <path d="M209 69 V74" stroke="#17302C" stroke-width="3"/>
+    <% if (crowd) { %>
+    <g transform="translate(262 100)">
+    <circle cx="0" cy="-44" r="8" fill="#4F8068"/>
+    <path d="M-11 0 V-22 Q-11 -33 0 -33 T11 -22 V0 Z" fill="#4F8068"/>
+    </g>
+    <% } %>
+    <rect x="320" y="26" width="130" height="50" fill="#FBFCFA" stroke="#17302C" stroke-width="3"/>
+    <path d="M334 64 V46 H362 V36 H398 V64 M362 64 V46 M410 40 H438 M410 50 H430" fill="none" stroke="#17302C" stroke-width="2.5"/>
+    <% if (crowd) { %>
+    <g transform="translate(474 100)">
+    <circle cx="0" cy="-44" r="8" fill="#B9822B"/>
+    <path d="M-11 0 V-22 Q-11 -33 0 -33 T11 -22 V0 Z" fill="#B9822B"/>
+    </g>
+    <% } %>
+    <path d="M536 86 q-14 -22 -5 -30 q10 6 5 30 q14 -18 16 -26 q-14 0 -16 26" fill="#4F8068"/>
+    <path d="M527 86 h18 l-3 14 h-12 z" fill="#B9822B"/>
+    <% } else if (room === 'construction') { %>
+    <path d="M125 0 V16" stroke="#17302C" stroke-width="2"/>
+    <path d="M111 26 Q113 15 125 15 T139 26 Z" fill="#B9822B"/>
+    <path d="M210 0 V16" stroke="#17302C" stroke-width="2"/>
+    <path d="M196 26 Q198 15 210 15 T224 26 Z" fill="#B9822B"/>
+    <path d="M295 0 V16" stroke="#17302C" stroke-width="2"/>
+    <path d="M281 26 Q283 15 295 15 T309 26 Z" fill="#B9822B"/>
+    <path d="M96 72 H330" stroke="#17302C" stroke-width="6" stroke-linecap="round"/>
+    <path d="M150 74 L138 100 M276 74 L288 100" stroke="#17302C" stroke-width="4"/>
+    <g transform="translate(80 100)">
+    <circle cx="0" cy="-44" r="8" fill="#B9822B"/>
+    <path d="M-11 0 V-22 Q-11 -33 0 -33 T11 -22 V0 Z" fill="#B9822B"/>
+    </g>
+    <% if (crowd) { %>
+    <g transform="translate(170 68) scale(0.8)">
+    <circle cx="0" cy="-44" r="8" fill="#17302C"/>
+    <path d="M-11 0 V-22 Q-11 -33 0 -33 T11 -22 V0 Z" fill="#17302C"/>
+    </g>
+    <g transform="translate(250 68) scale(0.8)">
+    <circle cx="0" cy="-44" r="8" fill="#4F8068"/>
+    <path d="M-11 0 V-22 Q-11 -33 0 -33 T11 -22 V0 Z" fill="#4F8068"/>
+    </g>
+    <% } %>
+    <g transform="translate(348 100)">
+    <circle cx="0" cy="-44" r="8" fill="#17302C"/>
+    <path d="M-11 0 V-22 Q-11 -33 0 -33 T11 -22 V0 Z" fill="#17302C"/>
+    </g>
+    <path d="M404 0 V100" stroke="#17302C" stroke-width="3"/>
+    <rect x="430" y="58" width="96" height="42" fill="#FBFCFA" stroke="#17302C" stroke-width="3"/>
+    <path d="M430 72 H526 M430 86 H526" stroke="#17302C" stroke-width="2"/>
+    <path d="M446 58 V38 H466 V58 M470 58 V28 H488 V58 M492 58 V44 H510 V58" fill="#D9B06B" stroke="#17302C" stroke-width="2.5"/>
+    <% } else if (room === 'sales') { %>
+    <path d="M330 0 V16" stroke="#17302C" stroke-width="2"/>
+    <path d="M316 26 Q318 15 330 15 T344 26 Z" fill="#B9822B"/>
+    <rect x="36" y="22" width="60" height="40" fill="#FBFCFA" stroke="#17302C" stroke-width="3"/>
+    <path d="M42 58 L58 40 L70 50 L80 36 L92 58" fill="none" stroke="#4F8068" stroke-width="3"/>
+    <path d="M40 74 Q40 68 48 68 H146 Q154 68 154 74 V94 H40 Z" fill="#4F8068"/>
+    <path d="M48 94 V100 M146 94 V100" stroke="#17302C" stroke-width="4"/>
+    <path d="M196 86 q-14 -22 -5 -30 q10 6 5 30 q14 -18 16 -26 q-14 0 -16 26" fill="#4F8068"/>
+    <path d="M187 86 h18 l-3 14 h-12 z" fill="#B9822B"/>
+    <g transform="translate(240 100)">
+    <circle cx="0" cy="-44" r="8" fill="#17302C"/>
+    <path d="M-11 0 V-22 Q-11 -33 0 -33 T11 -22 V0 Z" fill="#17302C"/>
+    </g>
+    <path d="M290 74 H364" stroke="#17302C" stroke-width="4"/>
+    <path d="M298 76 V100 M356 76 V100" stroke="#17302C" stroke-width="3"/>
+    <rect x="312" y="48" width="34" height="21" rx="2" fill="#FBFCFA" stroke="#17302C" stroke-width="3"/>
+    <path d="M329 69 V74" stroke="#17302C" stroke-width="3"/>
+    <g transform="translate(392 100)">
+    <circle cx="0" cy="-44" r="8" fill="#B9822B"/>
+    <path d="M-11 0 V-22 Q-11 -33 0 -33 T11 -22 V0 Z" fill="#B9822B"/>
+    </g>
+    <path d="M444 24 H532 V100 H444 Z M444 49 H532 M444 74 H532" fill="none" stroke="#17302C" stroke-width="3"/>
+    <path d="M452 49 V32 h8 v17 M464 49 V30 h9 v19 M490 74 V56 h26 v18 M456 100 V82 h28 v18" fill="#B9822B"/>
+    <% } else if (room === 'front') { %>
+    <path d="M34 100 V20 H118 V100 M76 20 V100" fill="#CFE0DC" stroke="#17302C" stroke-width="4"/>
+    <path d="M70 58 V70 M82 58 V70" stroke="#B9822B" stroke-width="4"/>
+    <g transform="translate(158 100)">
+    <circle cx="0" cy="-44" r="8" fill="#B9822B"/>
+    <path d="M-11 0 V-22 Q-11 -33 0 -33 T11 -22 V0 Z" fill="#B9822B"/>
+    </g>
+    <path d="M230 100 V66 H344 V100 Z" fill="#4F8068"/>
+    <path d="M222 64 H352" stroke="#17302C" stroke-width="5"/>
+    <g transform="translate(288 64) scale(0.85)">
+    <circle cx="0" cy="-44" r="8" fill="#17302C"/>
+    <path d="M-11 0 V-22 Q-11 -33 0 -33 T11 -22 V0 Z" fill="#17302C"/>
+    </g>
+    <circle cx="396" cy="38" r="17" fill="#FBFCFA" stroke="#17302C" stroke-width="3"/>
+    <path d="M396 38 V27 M396 38 H404" stroke="#17302C" stroke-width="3" stroke-linecap="round"/>
+    <path d="M446 86 q-14 -22 -5 -30 q10 6 5 30 q14 -18 16 -26 q-14 0 -16 26" fill="#4F8068"/>
+    <path d="M437 86 h18 l-3 14 h-12 z" fill="#B9822B"/>
+    <path d="M486 100 V28 H536 V100" fill="none" stroke="#17302C" stroke-width="4"/>
+    <path d="M511 28 V100" stroke="#17302C" stroke-width="2.5"/>
+    <% } else if (room === 'basement') { %>
+    <path d="M40 100 V62 H92 V100 Z M98 100 V74 H138 V100 Z M52 60 V34 H88 V60 Z" fill="#D9B06B" stroke="#17302C" stroke-width="3"/>
+    <path d="M66 62 V74 M118 74 V84 M70 34 V44" stroke="#17302C" stroke-width="3"/>
+    <g transform="translate(190 100)">
+    <circle cx="0" cy="-44" r="8" fill="#17302C"/>
+    <path d="M-11 0 V-22 Q-11 -33 0 -33 T11 -22 V0 Z" fill="#17302C"/>
+    </g>
+    <path d="M214 96 H262 M214 96 V44" stroke="#17302C" stroke-width="4"/>
+    <rect x="220" y="64" width="38" height="29" fill="#D9B06B" stroke="#17302C" stroke-width="3"/>
+    <path d="M330 30 H530 M330 66 H530 M334 24 V100 M526 24 V100" stroke="#17302C" stroke-width="4"/>
+    <path d="M346 66 V44 H380 V66 M388 66 V50 H414 V66 M440 66 V40 H480 V66 M352 100 V78 H398 V100 M420 100 V84 H450 V100 M462 100 V76 H508 V100" fill="#D9B06B" stroke="#17302C" stroke-width="2.5"/>
+    <% } %>
+</svg>

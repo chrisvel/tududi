@@ -17,84 +17,40 @@
     "blog": "Blog"
   },
   "hero": {
-    "starsLoading": "Načítava sa počet hviezdičiek",
-    "titleLine1": "Produktivita jednoducho",
-    "titleLine2": "",
-    "lede": "Zachyťte čokoľvek, naplánujte si deň s AI podľa svojho kalendára a majte oblasti, ciele, projekty, poznámky a návyky v jednom systéme. Účet v Cloude si založíte za minútu.",
     "ctaPrimary": "Začnite v tududi Cloud",
     "ctaDemo": "Vyskúšajte živé demo",
-    "demoNote": "Skutočná hostovaná inštancia s ukážkovými dátami, zdieľaná a pravidelne obnovovaná",
     "screenshotAlt": "Rozhranie tududi so zobrazením Dnes a naplánovanými úlohami",
     "cloudNote": "Žiadny server na nastavovanie. Mesačne alebo ročne a zrušiť môžete kedykoľvek.",
     "cloudNoteTrial": "{{days}} dní zadarmo, bez platobnej karty. Potom mesačne alebo ročne, zrušiť môžete kedykoľvek.",
-    "ctaTrial": "Vyskúšajte {{days}} dní zadarmo",
-    "badge": "Pre zaneprázdnených ľudí, nič netreba inštalovať"
+    "ctaTrial": "Vyskúšajte {{days}} dní zadarmo"
   },
   "proof": {
     "stars": "hviezdičiek na GitHube",
     "languages": "{{count}} jazykov",
-    "dockerPulls": "stiahnutí z Dockeru",
     "discord": "členov na Discorde",
-    "discordAlt": "Discord: {{count}} členov",
     "minute": "Nastavené za minútu",
     "guarantee": "14-dňová záruka vrátenia peňazí"
   },
   "press": {
     "featuredIn": "Písali o nás",
-    "eyebrow": "Médiá",
-    "title": "Neverte len nám",
-    "sub": "Čo napísali recenzenti, keď si tududi sami vyskúšali.",
     "readLink": "Prečítať recenziu"
   },
   "ai": {
-    "kicker": "AI a MCP",
-    "titleLine1": "Skutočný systém,",
-    "titleLine2": "s ktorým váš AI agent naozaj dokáže pracovať",
-    "ledeHtml": "tududi obsahuje MCP server so <strong>{{tools}} nástrojmi</strong> pre úlohy, projekty, oblasti, ciele, návyky, poznámky, ľudí, štítky, zobrazenia, Schránku, vyhľadávanie a metriky. Pripojte Claude alebo akéhokoľvek agenta kompatibilného s MCP priamo k vlastnej inštancii, či už je to váš účet v Cloude, alebo server, ktorý prevádzkujete sami. Spojenie vedie do vašej inštancie, nie cez sprostredkovateľa medzi tým, a to je štrukturálny rozdiel, ktorý Todoist ani Notion ponúknuť nemôžu, nech sľubujú čokoľvek.",
     "demo": {
-      "windowTitle": "Claude Desktop",
-      "badge": "tududi MCP",
-      "toolLabel": "Použité tududi",
-      "composer": "Odpovedať Claudovi…",
       "ask1": "Na čo sa mám dnes sústrediť a nezaostáva niečo?",
-      "answer1Html": "Začnite úlohou <strong>Dokončiť migráciu fakturácie</strong>. Termín je dnes a v projekte <strong>Platby</strong> na ňu čakajú tri úlohy.",
-      "groupTitle": "Na vedomie",
-      "rows": {
-        "overdue": {
-          "label": "Po termíne",
-          "text": "2 úlohy v projekte Domácnosť, najstaršia 6 dní"
-        },
-        "stalled": {
-          "label": "Zaseknuté",
-          "text": "Redizajn webu, 11 dní bez aktivity"
-        },
-        "habit": {
-          "label": "Séria v ohrození",
-          "text": "Ranná revízia, 12 dní za sebou, dnes ešte nezaznamenaná"
-        }
-      },
-      "ask2": "Presuň revíziu redizajnu na piatok a pridaj úlohu na odblokovanie Platieb.",
-      "answer2Html": "Hotovo. <strong>Revízia návrhu redizajnu</strong> má teraz termín v piatok a úloha <strong>Odblokovať frontu Platieb</strong> je v projekte Platby s termínom dnes.",
       "caption": "Ukážková relácia. Váš agent sa cez MCP pripája priamo k vašej vlastnej inštancii."
     },
     "cards": {
       "capture": {
-        "title": "Zachytávanie a vyhľadávanie z chatu",
         "body": "Pridávajte, hľadajte a dokončujte úlohy bez opustenia konverzácie."
       },
       "dataStays": {
-        "title": "Komunikuje s vašou inštanciou",
         "body": "MCP spojenie vedie priamo do vášho vlastného tududi, v Cloude alebo na vašom serveri. Nič neprechádza cez tretiu stranu."
-      },
-      "openProtocol": {
-        "title": "Otvorený protokol, žiadna závislosť",
-        "body": "Postavené na otvorenom protokole Model Context Protocol. Funguje s Claude a ďalšími MCP klientmi."
       }
     },
     "footnoteClients": "Rovnako to funguje s Cursorom, Windsurfom, Clineom a akýmkoľvek iným MCP klientom.",
     "footnoteDocsLink": "Prečítajte si dokumentáciu MCP →",
     "footnoteIncluded": "MCP je súčasťou tududi Cloud aj každej inštancie na vlastnom serveri.",
-    "assistantTitle": "AI asistent",
     "assistantLede": "Samostatná, voliteľná vrstva, ktorá číta vaše dáta a vracia zhrnutia v bežnom jazyku. Funguje s akýmkoľvek poskytovateľom kompatibilným s OpenAI vrátane lokálne hostovaných, ako je Ollama.",
     "assistantCards": {
       "task": {
@@ -116,19 +72,6 @@
     }
   },
   "features": {
-    "eyebrow": "Funkcie",
-    "title": "Kompletný systém pre usporiadaný život",
-    "sub": "tududi spája ciele, projekty, úlohy, poznámky a inteligentné zobrazenia do jedného pokojného a sústredeného systému. Nechajte prevádzku na nás, alebo si ho spustite sami, ak chcete.",
-    "showAll": "Zobraziť všetkých {{count}} funkcií",
-    "preview": "Ukážka",
-    "closePreview": "Zavrieť ukážku",
-    "groups": {
-      "planDay": "Zachytávanie a plánovanie",
-      "planFocus": "Plánovanie a sústredenie",
-      "tasksProjects": "Úlohy a projekty",
-      "accessAnywhere": "Prístup odkiaľkoľvek",
-      "privacyCollab": "Súkromie a spolupráca"
-    },
     "cards": {
       "capture": {
         "title": "Jedno pole na všetko",
@@ -238,15 +181,12 @@
   },
   "pricing": {
     "eyebrow": "Cenník",
-    "title": "Plaťte za seba alebo za svoj tím",
     "sub": "Každý plán má všetky funkcie. Pro je pre jednu osobu, plán Tím má pevnú veľkosť a pridávate ľudí až do nej.",
-    "mostPopular": "NAJOBĽÚBENEJŠÍ",
     "earlyBird": "ZAVÁDZACIA CENA",
     "perYear": "/rok",
     "plans": {
       "cloud": {
         "name": "Cloud",
-        "soloName": "Pro",
         "or": "alebo",
         "launchNote": "Zavádzacia ročná cena, ktorá vám zostane, kým budete predplatiteľom.",
         "priceNote": "Všetko v cene. Zrušiť môžete kedykoľvek.",
@@ -259,12 +199,9 @@
           "Plánovanie dňa s AI, MCP, kalendárové feedy, CalDAV a Telegram bot",
           "Aktualizácie a denné zálohy za vás, s úložiskom {{proStorageGb}} GB",
           "Všetko kedykoľvek exportujete a účet si zrušíte sami"
-        ],
-        "action": "Začať →",
-        "actionTrial": "Vyskúšať zadarmo →"
+        ]
       },
       "team": {
-        "name": "Tím",
         "perPersonMonth": "/osoba mesačne",
         "perPersonYear": "/osoba ročne",
         "sizes": "Predáva sa vo veľkostiach {{sizes}} miest, vrátane vás. Tím s 5 ľuďmi stojí {{example}} mesačne.",
@@ -317,14 +254,7 @@
     }
   },
   "faq": {
-    "eyebrow": "FAQ",
-    "title": "Otázky, na ktoré stojí za to poznať odpoveď vopred",
     "sub": "Licencia, AI a čo sa deje s vašimi dátami. Ak tu niečo chýba, opýtajte sa na Discorde.",
-    "permalink": "Odkaz na túto odpoveď",
-    "groups": {
-      "project": "Licencia a projekt",
-      "managed": "AI, MCP a Cloud"
-    },
     "items": {
       "commercialUse": {
         "q": "Môžem tududi používať v práci alebo vo svojej firme?",
@@ -332,7 +262,7 @@
       },
       "maintained": {
         "q": "Je tududi aktívne udržiavané?",
-        "a": "Áno. Vyvíja ho predovšetkým jeden správca s príspevkami komunity a nové verzie vychádzajú často. Každé vydanie je uvedené na stránke vydaní na GitHube, na ktorú vedie Changelog v menu vyššie, takže tempo môžete posúdiť sami a nemusíte sa spoliehať na naše slovo. Vývoj prebieha otvorene: issues, verejná roadmapa a Discord, kde dostanete odpovede na otázky.",
+        "a": "Áno. Vyvíja ho predovšetkým jeden správca s príspevkami komunity a nové verzie vychádzajú často. Každé vydanie je uvedené na stránke vydaní na GitHube, takže tempo môžete posúdiť sami a nemusíte sa spoliehať na naše slovo. Vývoj prebieha otvorene: issues, verejná roadmapa a Discord, kde dostanete odpovede na otázky.",
         "linkLabel": "Pozrieť všetky vydania"
       },
       "shutdown": {
@@ -371,15 +301,10 @@
     "inputLabel": "E-mailová adresa"
   },
   "signup": {
-    "note": "Uchovávame vašu adresu a dátum, kedy ste nám ju poskytli, iba na zasielanie noviniek a aktualizácií. Nikdy ju s nikým nezdieľame.",
     "joined": "Ste prihlásený na odber. Novinky a aktualizácie vám budú chodiť e-mailom."
   },
   "langs": {
     "heading": "Aplikácia tududi je dostupná v {{count}} jazykoch po celom svete"
-  },
-  "community": {
-    "title": "Pridajte sa ku komunite tududi",
-    "sub": "Spojte sa s ďalšími používateľmi tududi, získajte podporu a buďte v obraze"
   },
   "footer": {
     "tagline": "Pokojný a kompletný systém na organizáciu života a práce.",
@@ -396,11 +321,6 @@
     "linkRefunds": "Vrátenie peňazí",
     "linkContact": "Kontakt",
     "linkCookies": "Nastavenia cookies"
-  },
-  "js": {
-    "showFewer": "Zobraziť menej",
-    "copy": "Kopírovať",
-    "copied": "Skopírované"
   },
   "cloud": {
     "metaTitle": "tududi Cloud: hostované tududi, ktoré prevádzkujeme za vás",
@@ -456,11 +376,8 @@
     "ctaTrial": "Vyskúšať zadarmo"
   },
   "finalCta": {
-    "title": "Usporiadajte si to za minútu",
     "sub": "Server, aktualizácie a zálohy prevádzkujeme my. Vy dostanete systém a 14-dňovú záruku vrátenia peňazí, ak vám nebude vyhovovať.",
     "subTrial": "Server, aktualizácie a zálohy prevádzkujeme my. Vyskúšajte {{days}} dní zadarmo, bez platobnej karty.",
-    "primary": "Začať",
-    "primaryTrial": "Vyskúšať zadarmo",
     "secondary": "Pozrieť cenník"
   },
   "contact": {
@@ -478,7 +395,6 @@
     "eyebrow": "Naplánujte si deň",
     "title": "Od letmej myšlienky k dokončenému dňu",
     "sub": "Zachyťte veci hneď, ako vás napadnú, naplánujte si deň okolo stretnutí s AI a potom ho zvládajte blok po bloku.",
-    "stepLabel": "Krok {{n}}",
     "steps": {
       "capture": {
         "title": "Zachyťte čokoľvek, bežnými slovami",
@@ -518,29 +434,143 @@
     "accept": "Prijať",
     "decline": "Odmietnuť"
   },
-  "pains": {
-    "eyebrow": "Mentálna záťaž",
-    "title": "Zorganizovať sa nie je ťažké. Pamätať si áno.",
-    "sub": "Väčšina aplikácií vám dá ďalšie miesto, kam písať. Problém nikdy nebol v písaní. Je v tom, že to všetko nosíte v hlave.",
-    "items": {
-      "oneHead": {
-        "title": "Všetko žije vo vašej hlave",
-        "body": "Zubár, poistka na auto, darček, formulár, ktorý mal byť odovzdaný v piatok. Všetko je tam a nič sa nikdy neodloží."
-      },
-      "notesApp": {
-        "title": "Aplikácia na poznámky nie je systém",
-        "body": "Riadok napísaný o polnoci nečíta nikto, ani vy. Odroluje sa a obava sa vráti o týždeň."
-      },
-      "tooManyApps": {
-        "title": "Aplikácia na každý kút",
-        "body": "Kalendár tu, zoznam tam, pripomienky v telefóne, tabuľka na sťahovanie. Päť miest, kam pozerať, a to, ktoré potrebujete, nie je nikdy otvorené."
-      }
-    },
-    "turn": "Napíšte to raz. Dajte tomu miesto. Nechajte to odísť z hlavy."
-  },
   "notFound": {
     "title": "Stránka sa nenašla",
     "lede": "Na tejto adrese nič nie je. Možno bola presunutá alebo je v odkaze preklep.",
     "home": "Späť na tududi"
+  },
+  "home": {
+    "title": "Každý projekt, človek a termín pod jednou strechou.",
+    "lede": "Pozerajte sa podľa projektu, týždňa alebo osoby. Je to vždy tá istá budova, či v nej sídli firma alebo rodina.",
+    "building": {
+      "viewLabel": "Zobraziť podľa",
+      "projects": "Projekty",
+      "quarter": "Štvrťrok",
+      "people": "Ľudia",
+      "whoLabel": "Čia budova",
+      "company": "Firma",
+      "household": "Domácnosť",
+      "weeks": "Trvá od týždňa {{from}} do týždňa {{to}}",
+      "noteProjects": "Každé poschodie je projekt s ľuďmi, ktorí na ňom pracujú, a s ďalšou vecou, ktorú treba urobiť. Príklad s vymyslenými údajmi.",
+      "noteQuarter": "Každé okno je týždeň. Svieti, kým projekt beží, a aktuálny týždeň má tmavý rám. V tududi je to plán projektov. Príklad s vymyslenými údajmi.",
+      "notePeople": "Každý má svoj stĺpec bez ohľadu na to, do ktorého projektu úloha patrí. Príklad s vymyslenými údajmi."
+    },
+    "sample": {
+      "today": "Dnes",
+      "tomorrow": "Zajtra",
+      "overdue": "Po termíne",
+      "upcoming": "Nadchádzajúce",
+      "you": "Vy",
+      "contact": "Kontakt",
+      "calendar": "kalendár",
+      "inbox": "Schránka",
+      "front": "Hlavný vchod",
+      "basement": "Pivnica",
+      "unsorted": "Zatiaľ nezaradené",
+      "onlyYou": "Iba vy",
+      "people2": "2 ľudia",
+      "people3": "3 ľudia",
+      "people4": "4 ľudia",
+      "permits": "Prístavná ulica, povolenia",
+      "tender": "Prístavná ulica, tender",
+      "construction": "Nábrežie, výstavba",
+      "sales": "Nábrežie, predaj",
+      "office": "Sťahovanie do novej kancelárie",
+      "fire": "Odpovedať na pripomienky k požiarnej ochrane",
+      "windows": "Schváliť vzorky okien",
+      "priceList": "Cenník druhej etapy",
+      "meeting": "Stretnutie na stavbe",
+      "parking": "Opýtať sa na parkovacie miesta",
+      "permit": "Povolenie vydané",
+      "flats": "Prvých 12 bytov",
+      "couple": "Zavolať späť páru",
+      "budget": "Rozpočet na marec",
+      "drawings": "Upravené výkresy",
+      "walk": "Obhliadka stavby",
+      "crane": "Povolenie na žeriav",
+      "photos": "Fotky vzorového bytu",
+      "electrician": "Elektrikár",
+      "quote": "Ponuka na schodisko",
+      "job": "Práca",
+      "slides": "Snímky na ukážku",
+      "kitchen": "Rekonštrukcia kuchyne",
+      "chase": "Naháňať inštalatéra",
+      "family": "Rodina",
+      "form": "Podpísať školský formulár",
+      "dentist": "Zubár",
+      "gift": "Nápad na darček: poriadny dáždnik",
+      "cook": "Znova variť doma",
+      "easter": "Veľká noc v Porte",
+      "hallway": "Vymaľovať chodbu",
+      "lessons": "Hodiny portugalčiny",
+      "oldPhotos": "Pretriediť staré fotky",
+      "plants": "Poliať rastliny",
+      "alcove": "Zmerať výklenok",
+      "books": "Knihy z knižnice",
+      "dishwasher": "Vyložiť umývačku riadu",
+      "science": "Projekt z prírodovedy",
+      "grandma": "Babka",
+      "pickup": "Vyzdvihnúť Toma",
+      "plumber": "Inštalatér",
+      "tap": "Opraviť kuchynský kohútik"
+    },
+    "share": {
+      "title": "Každý dostane poschodia, na ktorých pracuje. Nie celú budovu.",
+      "project": {
+        "title": "Zdieľajte jeden projekt",
+        "body": "S jedným človekom alebo celou skupinou, na prezeranie alebo na úpravy. Všetko ostatné zostáva súkromné."
+      },
+      "task": {
+        "title": "Odovzdajte jednu úlohu",
+        "body": "Priraďte ju a daný človek sa o tom dozvie. Môže ju otvoriť a dokončiť, aj keď nikdy neuvidí zvyšok projektu."
+      },
+      "guest": {
+        "title": "Prizvite ľudí zvonka",
+        "body": "Hosť pracuje v tom, čo s ním zdieľate, a nemôže vytvárať vlastné projekty."
+      }
+    },
+    "steps": {
+      "capture": "Zachytiť",
+      "plan": "Naplánovať",
+      "today": "Dnes"
+    },
+    "features": {
+      "title": "Všetko, čo k budove patrí.",
+      "sub": "Všetky funkcie ({{count}}) sú v každom pláne. Vyberte si niektorú s farebným okrajom a uvidíte ju.",
+      "capture": "Zachytiť a naplánovať",
+      "whole": "Vidieť celok",
+      "tasks": "Úlohy a projekty",
+      "anywhere": "Všade a súkromne"
+    },
+    "ai": {
+      "title": "Pomoc, ak o ňu požiadate.",
+      "sub": "Asistent v tududi alebo agent, ktorého už používate. Oboje je voliteľné.",
+      "assistant": "Vstavaný asistent",
+      "agent": "Váš vlastný agent",
+      "agentTitle": "Dajte Claudovi alebo inému agentovi kľúč od svojej budovy.",
+      "agentBody": "tududi má vlastný MCP server, nástrojov v ňom je {{tools}}: na úlohy, projekty, oblasti, ciele, návyky, poznámky, ľudí a ďalšie.",
+      "answer1Html": "Začnite úlohou <strong>Schváliť vzorky okien</strong>. Termín je dnes a čakajú na ňu tri úlohy v projekte <strong>Nábrežie, výstavba</strong>. Po termíne: <strong>Upravené výkresy</strong>.",
+      "ask2": "Presuň obhliadku stavby na piatok a povolenie na žeriav daj Nikosovi.",
+      "answer2Html": "Hotovo. <strong>Obhliadka stavby</strong>: teraz v piatok. <strong>Povolenie na žeriav</strong>: priradené Nikosovi."
+    },
+    "sheet": {
+      "title": "Prineste si tabuľku, ktorú už máte.",
+      "body": "Nahrajte ju, priraďte stĺpce a skontrolujte každý riadok, kým sa čokoľvek uloží. Ak to bol omyl, vráťte to späť do 7 dní."
+    },
+    "pricing": {
+      "title": "Jedna cena na osobu. So všetkými funkciami.",
+      "team": "Tím",
+      "monthly": "Mesačne",
+      "yearly": "Ročne",
+      "howMany": "Koľko ľudí vrátane vás?"
+    },
+    "ask": {
+      "title": "Skôr než sa nasťahujete.",
+      "apps": "Iné aplikácie",
+      "data": "Vaše údaje",
+      "trial": "Skúšobné obdobie a práca",
+      "ai": "AI"
+    },
+    "close": "Otvorte dvere v pondelok."
   }
 }

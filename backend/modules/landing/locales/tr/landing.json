@@ -18,51 +18,34 @@
   },
   "hero": {
     "ctaDemo": "Canlı demoyu deneyin",
-    "demoNote": "Örnek verilerle dolu gerçek bir barındırılan örnek; paylaşılır ve düzenli olarak sıfırlanır",
     "screenshotAlt": "tududi arayüzü; Bugün görünümü ve planlanmış görevler",
     "cloudNote": "Kurulacak sunucu yok. Aylık veya yıllık, ve istediğiniz zaman iptal edebilirsiniz.",
     "ctaPrimary": "Hemen başlayın",
-    "lede": "Her şeyi yakala, günü yapay zekâyla takviminin etrafında planla; alanlar, hedefler, projeler, notlar ve alışkanlıklar tek sistemde. Bir dakikada Cloud hesabı aç.",
-    "titleLine1": "Basitleştirilmiş verimlilik",
-    "titleLine2": "",
     "ctaTrial": "{{days}} günlük ücretsiz denemeni başlat",
-    "cloudNoteTrial": "{{days}} gün ücretsiz, kart gerekmez. Sonra aylık ya da yıllık, istediğin zaman iptal et.",
-    "badge": "Yoğun insanlar için, kurulum gerekmez"
+    "cloudNoteTrial": "{{days}} gün ücretsiz, kart gerekmez. Sonra aylık ya da yıllık, istediğin zaman iptal et."
   },
   "proof": {
     "stars": "GitHub yıldızı",
     "languages": "{{count}} dil",
-    "dockerPulls": "Docker indirmesi",
     "discord": "Discord üyesi",
     "minute": "Bir dakikada kuruldu",
     "guarantee": "14 gün para iade garantisi"
   },
   "press": {
     "featuredIn": "Hakkımızda yazanlar",
-    "eyebrow": "Basın",
-    "title": "Sadece bize güvenmeyin",
-    "sub": "İncelemeciler tududi'yi kendileri kullandıktan sonra ne yazdı.",
     "readLink": "İncelemeyi oku"
   },
   "ai": {
-    "kicker": "Yapay zekâ ve MCP",
     "cards": {
       "capture": {
-        "title": "Sohbetten kaydedin ve arayın",
         "body": "Konuşmadan çıkmadan görev ekleyin, bulun ve tamamlayın."
       },
       "dataStays": {
-        "body": "MCP bağlantısı doğrudan kendi tududi örneğinize gider, Cloud'da veya kendi sunucunuzda. Hiçbir şey üçüncü bir tarafın üzerinden geçmez.",
-        "title": "Örneğinizle konuşur"
-      },
-      "openProtocol": {
-        "title": "Açık protokol, bağımlılık yok",
-        "body": "Açık Model Context Protocol üzerine kurulu. Claude ve diğer MCP istemcileriyle çalışır."
+        "body": "MCP bağlantısı doğrudan kendi tududi örneğinize gider, Cloud'da veya kendi sunucunuzda. Hiçbir şey üçüncü bir tarafın üzerinden geçmez."
       }
     },
     "footnoteClients": "Aynısı Cursor, Windsurf, Cline ve diğer tüm MCP istemcileriyle de geçerli.",
     "footnoteDocsLink": "MCP belgelerini okuyun →",
-    "assistantTitle": "Yapay zekâ asistanı",
     "assistantLede": "Verilerinizi okuyup sade bir dille özet döndüren, ayrı ve isteğe bağlı bir katman. Ollama gibi kendi sunucunuzda çalışanlar dahil, OpenAI uyumlu her sağlayıcıyla çalışır.",
     "assistantCards": {
       "task": {
@@ -83,49 +66,12 @@
       }
     },
     "demo": {
-      "answer1Html": "<strong>Faturalama geçişini yayınla</strong> ile başlayın. Bugün son tarih, ve <strong>Ödemeler</strong>'de üç görev onun ardından bekliyor.",
-      "answer2Html": "Tamamlandı. <strong>Yeniden tasarım taslağını gözden geçir</strong> artık Cuma günü son tarihte, ve <strong>Ödemeler kuyruğunun engelini kaldır</strong> Ödemeler projesinde, bugün son tarihte.",
       "ask1": "Bugün neye odaklanmalıyım, ve gecikeni bir şey var mı?",
-      "ask2": "Yeniden tasarım incelemesini Cuma'ya taşı ve Ödemelerin engelini kaldırmak için bir görev ekle.",
-      "badge": "tududi MCP",
-      "caption": "Bir örnek oturum. Aracınız MCP üzerinden doğrudan kendi örneğinize bağlanır.",
-      "composer": "Claude'a yanıt ver…",
-      "groupTitle": "Bilmekte fayda var",
-      "rows": {
-        "habit": {
-          "label": "Seri risk altında",
-          "text": "Sabah incelemesi, 12 gün üst üste, bugün henüz kaydedilmedi"
-        },
-        "overdue": {
-          "label": "Süresi geçmiş",
-          "text": "Ev'de 2 görev, en eskisi 6 gündür"
-        },
-        "stalled": {
-          "label": "Durmuş",
-          "text": "Web sitesi yeniden tasarımı, 11 gündür etkinlik yok"
-        }
-      },
-      "toolLabel": "tududi kullanıldı",
-      "windowTitle": "Claude Desktop"
+      "caption": "Bir örnek oturum. Aracınız MCP üzerinden doğrudan kendi örneğinize bağlanır."
     },
-    "footnoteIncluded": "MCP, tududi Cloud ile ve her kendi barındırılan örnekle birlikte gelir.",
-    "ledeHtml": "tududi, görevleri, projeleri, alanları, hedefleri, alışkanlıkları, notları, kişileri, etiketleri, görünümleri, gelen kutusunu, aramayı ve metrikleri kapsayan <strong>{{tools}} araç</strong> sunan bir MCP sunucusuyla gelir. Claude'u veya MCP ile uyumlu herhangi bir aracıyı doğrudan kendi örneğinize bağlayın, bu ister Cloud hesabınız olsun ister kendinizin yönettiği bir sunucu olsun. Bağlantı, aradaki bir röle üzerinden geçmek yerine örneğinize gider, bu Todoist ve Notion'ın ne söz verseler de sunamayacağı yapısal bir farktır.",
-    "titleLine1": "Gerçek bir sistem",
-    "titleLine2": "AI aracınızın gerçekten kullanabileceği"
+    "footnoteIncluded": "MCP, tududi Cloud ile ve her kendi barındırılan örnekle birlikte gelir."
   },
   "features": {
-    "eyebrow": "Özellikler",
-    "title": "Düzenli bir yaşam için eksiksiz bir sistem",
-    "showAll": "{{count}} özelliğin tamamını göster",
-    "preview": "Önizle",
-    "closePreview": "Önizlemeyi kapat",
-    "groups": {
-      "planDay": "Yakala ve planla",
-      "planFocus": "Planla ve odaklan",
-      "tasksProjects": "Görevler ve projeler",
-      "accessAnywhere": "Her yerden erişim",
-      "privacyCollab": "Gizlilik ve iş birliği"
-    },
     "cards": {
       "capture": {
         "title": "Her şey için tek kutu",
@@ -231,22 +177,17 @@
         "title": "Projelerde iş birliği",
         "body": "Projeleri ayrıntılı erişim izinleriyle paylaşın - yalnızca okuma ya da okuma ve yazma."
       }
-    },
-    "sub": "tududi, hedefleri, projeleri, görevleri, notları ve akıllı görünümleri sakin, odaklı bir sistemde birleştirir. Bunu sizin için işletmemize izin verin, veya tercih ederseniz kendiniz işletin."
+    }
   },
   "pricing": {
     "eyebrow": "Fiyatlar",
-    "title": "Kendiniz için ya da ekibiniz için ödeyin",
-    "mostPopular": "EN ÇOK SEÇİLEN",
     "earlyBird": "ERKEN KAYIT",
     "perYear": "/yıl, kişi başı",
     "plans": {
       "cloud": {
         "name": "Cloud",
-        "soloName": "Pro",
         "or": "veya",
         "launchNote": "Erken kayıt yıllık fiyatı, abone kaldığınız sürece sizin.",
-        "action": "Başlayın →",
         "features": [
           "Kurulacak sunucu olmadan bir dakikada çalışır",
           "Sınırsız görev, proje ve not, ayrıca ekler",
@@ -256,12 +197,10 @@
           "Her şeyi istediğiniz zaman dışa aktarın, hesabınızı kendiniz silin"
         ],
         "priceNote": "Her şey dahil. İstediğiniz zaman iptal edin.",
-        "actionTrial": "Ücretsiz dene →",
         "priceNoteTrial": "{{days}} gün ücretsiz, kart gerekmez. İstediğin zaman iptal et.",
         "trialNote": "Deneme süresi, daha küçük bir kullanım hakkıyla AI asistanını ve ekleyebileceğin bir üyeyi içerir. Herkese açık not bağlantıları abone olunca açılır."
       },
       "team": {
-        "name": "Ekip",
         "perPersonMonth": "/ay, kişi başı",
         "perPersonYear": "/yıl, kişi başı",
         "sizes": "Siz dahil {{sizes}} koltukluk büyüklüklerde satılır. 5 kişilik bir ekip aylık {{example}}.",
@@ -319,15 +258,10 @@
     "inputLabel": "E-posta adresi"
   },
   "signup": {
-    "note": "Adresini ve verdiğin tarihi yalnızca haber ve güncelleme göndermek için saklıyoruz. Asla paylaşmıyoruz.",
     "joined": "Abone oldun. Haberler ve güncellemeler e-postayla gelecek."
   },
   "langs": {
     "heading": "Dünya genelinde {{count}} dilde kullanılabilir"
-  },
-  "community": {
-    "title": "tududi topluluğuna katılın",
-    "sub": "Diğer tududi kullanıcılarıyla tanışın, destek alın ve gelişmeleri takip edin"
   },
   "footer": {
     "colProduct": "Ürün",
@@ -350,11 +284,6 @@
     "body": "Bu web sitesindeki deneyimini iyileştirmek için çerez kullanıyoruz. Çerezler yalnızca kabul edersen yerleştirilir.",
     "accept": "Kabul et",
     "decline": "Reddet"
-  },
-  "js": {
-    "showFewer": "Daha az göster",
-    "copy": "Kopyala",
-    "copied": "Kopyalandı"
   },
   "faq": {
     "items": {
@@ -380,7 +309,7 @@
         "q": "tududi'yi işte, veya şirketimde kullanabilir miyim?"
       },
       "maintained": {
-        "a": "Evet. Ağırlıklı olarak bir bakımcı tarafından, topluluk katkılarıyla geliştirilir, ve sık sık yayınlanır. Her sürüm, yukarıdaki menüdeki Değişiklik Günlüğü'nden bağlanan GitHub sürümler sayfasında listelenir, dolayısıyla sözümüze güvenmek yerine hızı kendiniz değerlendirebilirsiniz. Geliştirme açıkça yapılır: sorunlar, herkese açık bir yol haritası, ve soruların yanıtlandığı bir Discord.",
+        "a": "Evet. Ağırlıklı olarak bir bakımcı tarafından, topluluk katkılarıyla geliştirilir, ve sık sık yayınlanır. Her sürüm, GitHub sürümler sayfasında listelenir, dolayısıyla sözümüze güvenmek yerine hızı kendiniz değerlendirebilirsiniz. Geliştirme açıkça yapılır: sorunlar, herkese açık bir yol haritası, ve soruların yanıtlandığı bir Discord.",
         "linkLabel": "Tüm sürümleri gör",
         "q": "tududi aktif olarak bakımı yapılıyor mu?"
       },
@@ -397,14 +326,7 @@
         "a": "Sözümüze inanmak zorunda değilsiniz. tududi açık kaynaklıdır, bu yüzden herkes verilerinizi tam olarak nasıl işlediğini okuyabilir. Cloud'da girdiğiniz her şey sizin kalır: istediğiniz zaman tek dosya olarak dışa aktarın, hesabınızı kendiniz silin ve size uymadığı anlaşılırsa 14 gün para iade garantisi var."
       }
     },
-    "eyebrow": "FAQ",
-    "groups": {
-      "managed": "AI, MCP ve Cloud",
-      "project": "Lisans ve proje"
-    },
-    "permalink": "Bu yanıtın bağlantısı",
-    "sub": "Lisans, AI, ve verilerinize ne olduğu. Eksik bir şey varsa, Discord'da sorun.",
-    "title": "Taahhüt etmeden önce yanıtlanmaya değer sorular"
+    "sub": "Lisans, AI, ve verilerinize ne olduğu. Eksik bir şey varsa, Discord'da sorun."
   },
   "cloud": {
     "ctaPricing": "Fiyata bakın",
@@ -460,12 +382,9 @@
     "pricingSubTrial": "{{days}} gün ücretsiz dene, kart gerekmez. Sonrasında her şey dahil, istediğin zaman iptal et."
   },
   "finalCta": {
-    "primary": "Başlayın",
     "secondary": "Fiyatlara bakın",
     "sub": "Sunucuyu, güncellemeleri ve yedeklemeleri biz işletiriz. Siz sistemi alırsınız, ve size uymuyorsa 14 günlük para geri garantisi.",
-    "title": "Bir dakikada organize olun",
-    "subTrial": "Sunucuyu, güncellemeleri ve yedeklemeleri biz yönetiyoruz. {{days}} gün ücretsiz deneyin, kart gerekmez.",
-    "primaryTrial": "Ücretsiz dene"
+    "subTrial": "Sunucuyu, güncellemeleri ve yedeklemeleri biz yönetiyoruz. {{days}} gün ücretsiz deneyin, kart gerekmez."
   },
   "contact": {
     "title": "Bize ulaşın",
@@ -482,7 +401,6 @@
     "eyebrow": "Gününü planla",
     "title": "Aklından geçen bir fikirden bitmiş bir güne",
     "sub": "Aklına geldiği anda not al, günü toplantılarının etrafında yapay zekâyla planla, sonra blok blok ilerle.",
-    "stepLabel": "Adım {{n}}",
     "steps": {
       "capture": {
         "title": "Her şeyi kendi kelimelerinle yakala",
@@ -516,29 +434,143 @@
       }
     }
   },
-  "pains": {
-    "eyebrow": "Zihinsel yük",
-    "title": "Zor olan düzenlemek değil. Hatırlamak.",
-    "sub": "Çoğu uygulama size bir şeyler yazabileceğiniz bir yer daha verir. Sorun hiçbir zaman yazmak olmadı. Hepsini kafanızda taşımak.",
-    "items": {
-      "oneHead": {
-        "title": "Her şey kafanızda yaşıyor",
-        "body": "Diş hekimi, araba sigortası, hediye, cuma günü teslim edilmesi gereken form. Hepsi orada ve hiçbiri asla yere konmuyor."
-      },
-      "notesApp": {
-        "title": "Bir not uygulaması bir sistem değildir",
-        "body": "Gece yarısı yazılan bir satırı siz dahil kimse okumaz. Aşağı kayar ve endişe bir hafta sonra geri gelir."
-      },
-      "tooManyApps": {
-        "title": "Her köşe için bir uygulama",
-        "body": "Burada bir takvim, orada bir liste, telefonda hatırlatıcılar, taşınma için bir tablo. Bakılacak beş yer ve ihtiyacınız olan asla açık olan değil."
-      }
-    },
-    "turn": "Bir kez yazın. Ona bir yer verin. Kafanızdan çıkmasına izin verin."
-  },
   "notFound": {
     "title": "Sayfa bulunamadı",
     "lede": "Bu adreste hiçbir şey yok. Taşınmış olabilir ya da bağlantıda bir yazım hatası olabilir.",
     "home": "tududi'ye dön"
+  },
+  "home": {
+    "title": "Her proje, kişi ve son tarih tek çatı altında.",
+    "lede": "Projeye, haftaya ya da kişiye göre bakın. İçinde bir şirket de olsa bir aile de olsa, bina hep aynı bina.",
+    "building": {
+      "viewLabel": "Görünüm",
+      "projects": "Projeler",
+      "quarter": "Çeyrek",
+      "people": "Kişiler",
+      "whoLabel": "Kimin binası",
+      "company": "Bir şirket",
+      "household": "Bir ev",
+      "weeks": "{{from}}. haftadan {{to}}. haftaya kadar sürer",
+      "noteProjects": "Her kat bir projedir: üzerinde çalışan kişiler ve sıradaki iş. Örnek verilerle hazırlanmıştır.",
+      "noteQuarter": "Her pencere bir haftadır. Proje sürdükçe ışığı yanar, bu haftanın çerçevesi koyudur. tududi'de bunun adı yol haritasıdır. Örnek verilerle hazırlanmıştır.",
+      "notePeople": "Görev hangi projede olursa olsun herkesin bir sütunu vardır. Örnek verilerle hazırlanmıştır."
+    },
+    "sample": {
+      "today": "Bugün",
+      "tomorrow": "Yarın",
+      "overdue": "Gecikmiş",
+      "upcoming": "Yaklaşan",
+      "you": "Siz",
+      "contact": "Kişi",
+      "calendar": "takvim",
+      "inbox": "Gelen Kutusu",
+      "front": "Ön kapı",
+      "basement": "Bodrum",
+      "unsorted": "Henüz ayrılmadı",
+      "onlyYou": "Yalnızca siz",
+      "people2": "2 kişi",
+      "people3": "3 kişi",
+      "people4": "4 kişi",
+      "permits": "Liman Caddesi, izinler",
+      "tender": "Liman Caddesi, ihale",
+      "construction": "Nehir Kıyısı, inşaat",
+      "sales": "Nehir Kıyısı, satış",
+      "office": "Yeni ofise taşınma",
+      "fire": "Yangın güvenliği yorumlarını yanıtla",
+      "windows": "Pencere numunelerini onayla",
+      "priceList": "İkinci etap fiyat listesi",
+      "meeting": "Şantiye toplantısı",
+      "parking": "Otopark yerlerini sor",
+      "permit": "İzin çıktı",
+      "flats": "İlk 12 daire",
+      "couple": "Çifti geri ara",
+      "budget": "Mart bütçesi",
+      "drawings": "Düzeltilmiş çizimler",
+      "walk": "Şantiye turu",
+      "crane": "Vinç izni",
+      "photos": "Örnek dairenin fotoğrafları",
+      "electrician": "Elektrikçi",
+      "quote": "Merdiven boşluğu için teklif",
+      "job": "İş",
+      "slides": "Demo slaytları",
+      "kitchen": "Mutfak tadilatı",
+      "chase": "Tesisatçıyı ara",
+      "family": "Aile",
+      "form": "Okul formunu imzala",
+      "dentist": "Diş hekimi",
+      "gift": "Hediye fikri: sağlam bir şemsiye",
+      "cook": "Yeniden evde yemek",
+      "easter": "Porto'da Paskalya",
+      "hallway": "Koridoru boya",
+      "lessons": "Portekizce dersleri",
+      "oldPhotos": "Eski fotoğrafları ayıkla",
+      "plants": "Bitkileri sula",
+      "alcove": "Nişi ölç",
+      "books": "Kütüphane kitapları",
+      "dishwasher": "Bulaşık makinesini boşalt",
+      "science": "Fen projesi",
+      "grandma": "Büyükanne",
+      "pickup": "Tom'u al",
+      "plumber": "Tesisatçı",
+      "tap": "Mutfak musluğunu onar"
+    },
+    "share": {
+      "title": "Herkes çalıştığı katları görür. Binanın tamamını değil.",
+      "project": {
+        "title": "Tek bir projeyi paylaşın",
+        "body": "Bir kişiyle ya da bütün bir grupla, görüntülemek veya değiştirmek için. Geri kalan her şey özel kalır."
+      },
+      "task": {
+        "title": "Tek bir görevi devredin",
+        "body": "Atayın, kişiye haber verilir. Projenin geri kalanını hiç görmese bile görevi açıp tamamlayabilir."
+      },
+      "guest": {
+        "title": "Dışarıdan kişileri dahil edin",
+        "body": "Misafir yalnızca onunla paylaştıklarınızda çalışır ve kendi projesini oluşturamaz."
+      }
+    },
+    "steps": {
+      "capture": "Yakala",
+      "plan": "Planla",
+      "today": "Bugün"
+    },
+    "features": {
+      "title": "Binayla birlikte gelen her şey.",
+      "sub": "{{count}} özelliğin tamamı her planda var. Görmek için renkli kenarlı birini seçin.",
+      "capture": "Yakala ve planla",
+      "whole": "Bütünü gör",
+      "tasks": "Görevler ve projeler",
+      "anywhere": "Her yerde ve özel"
+    },
+    "ai": {
+      "title": "İsterseniz yardım.",
+      "sub": "tududi içindeki bir asistan ya da zaten kullandığınız ajan. İkisi de isteğe bağlı.",
+      "assistant": "Yerleşik asistan",
+      "agent": "Kendi ajanınız",
+      "agentTitle": "Claude'a ya da başka bir ajana binanızın anahtarını verin.",
+      "agentBody": "tududi'nin görevler, projeler, alanlar, hedefler, alışkanlıklar, notlar, kişiler ve daha fazlası için {{tools}} araçlı kendi MCP sunucusu var.",
+      "answer1Html": "Önce şu: <strong>Pencere numunelerini onayla</strong>. Bugün bitmesi gerekiyor ve <strong>Nehir Kıyısı, inşaat</strong> projesinde üç görev onu bekliyor. Gecikmiş: <strong>Düzeltilmiş çizimler</strong>.",
+      "ask2": "Şantiye turunu cumaya al ve vinç iznini Nikos'a ver.",
+      "answer2Html": "Tamam. <strong>Şantiye turu</strong>: artık cuma günü. <strong>Vinç izni</strong>: Nikos'a atandı."
+    },
+    "sheet": {
+      "title": "Elinizdeki hesap tablosunu getirin.",
+      "body": "Yükleyin, sütunları eşleştirin ve hiçbir şey kaydedilmeden önce her satırı kontrol edin. Yanlışlık olduysa 7 gün içinde geri alın."
+    },
+    "pricing": {
+      "title": "Kişi başı tek fiyat. Bütün özellikler dahil.",
+      "team": "Bir ekip",
+      "monthly": "Aylık",
+      "yearly": "Yıllık",
+      "howMany": "Siz dahil kaç kişi?"
+    },
+    "ask": {
+      "title": "Taşınmadan önce.",
+      "apps": "Diğer uygulamalar",
+      "data": "Verileriniz",
+      "trial": "Deneme ve iş kullanımı",
+      "ai": "Yapay zekâ"
+    },
+    "close": "Kapıları pazartesi açın."
   }
 }
