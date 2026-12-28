@@ -450,7 +450,8 @@ describe('Landing page', () => {
 
     it('gives every switch button a panel and opens on one of them', async () => {
         const res = await request(app).get('/').set('Host', 'tududi.com');
-        const markup = res.text.replace(/<script[\s\S]*?<\/script>/g, '');
+        // The page's own script, after the footer, has data-set in a comment.
+        const markup = res.text.slice(0, res.text.indexOf('<footer'));
         const shows = [...markup.matchAll(/data-show="([^"]+)"/g)].flatMap(
             (m) => m[1].split(' ')
         );
