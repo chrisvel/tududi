@@ -33,7 +33,7 @@ function registerPeopleTools(server, context, tools) {
             const people = await peopleRepository.findAllByUser(
                 context.userId,
                 {
-                    archived: params.archived || false,
+                    archived: params.archived ? null : false,
                     sort: params.sort || 'name',
                     relationship_type: params.relationship_type,
                 }
