@@ -2,9 +2,6 @@ import type { KeyboardShortcutsConfig } from '../../utils/keyboardShortcutsServi
 
 export interface ProfileSettingsProps {
     currentUser: { uid: string; email: string; is_admin?: boolean };
-    isDarkMode?: boolean;
-    toggleDarkMode?: () => void;
-    setAppearance?: (theme: 'light' | 'dark' | 'system') => void;
 }
 
 export interface Features {
@@ -15,26 +12,6 @@ export interface Features {
     habits_enabled: boolean;
     calendar_enabled: boolean;
     templates_enabled: boolean;
-}
-
-export interface UiSettingsAppearance {
-    theme?: 'light' | 'dark' | 'system';
-    contentBackground?: string | null;
-}
-
-export interface UiSettings {
-    appearance?: UiSettingsAppearance;
-    project?: {
-        details?: {
-            showMetrics?: boolean;
-        };
-    };
-    focus?: {
-        area_uid?: string | null;
-        project_uid?: string | null;
-        tags?: string[];
-    } | null;
-    [key: string]: unknown;
 }
 
 export interface SidebarVisibleSections {
@@ -133,7 +110,6 @@ export interface Profile {
     email: string;
     name?: string;
     surname?: string;
-    appearance: 'light' | 'dark' | 'system';
     language: string;
     timezone: string;
     first_day_of_week: number;
@@ -145,7 +121,6 @@ export interface Profile {
     task_summary_enabled: boolean;
     task_summary_frequency: string;
     features: Features;
-    ui_settings?: UiSettings | null;
     sidebar_settings?: SidebarSettings | null;
     notification_preferences?: NotificationPreferences | null;
     keyboard_shortcuts?: KeyboardShortcutsConfig | null;

@@ -667,6 +667,7 @@
     "aiProfileLabel": "Sobre ti",
     "aiProfileDescription": "Contexto opcional para la IA: tu rol, tu área o lo que ayude a personalizar los resúmenes (p. ej. «Investigadora centrada en plazos de becas y periodos de evaluación»).",
     "aiProfilePlaceholder": "p. ej. Investigadora. Mi trabajo gira en torno a plazos de becas, revisiones de artículos y ciclos docentes, no a sprints ni despliegues.",
+    "colorMode": "Modo",
     "systemMode": "Sistema",
     "connected": {
       "loadError": "No se pudieron cargar las cuentas conectadas",

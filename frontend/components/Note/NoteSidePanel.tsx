@@ -149,7 +149,7 @@ const NoteSidePanel: React.FC<NoteSidePanelProps> = ({
                     shown ? 'translate-x-0' : 'translate-x-full'
                 } ${
                     color ? '' : 'bg-white dark:bg-gray-900'
-                } ${photo ? 'bg-cover bg-center [--note-tint:rgb(255_255_255/0.75)] dark:[--note-tint:rgb(17_24_39/0.75)]' : ''}`}
+                } ${photo ? 'bg-cover bg-center [--note-tint:rgb(255_255_255/0.75)] dark:[--note-tint:rgb(var(--tt-gray-900)/0.75)]' : ''}`}
                 style={panelStyle}
                 role="dialog"
                 aria-label={draft.title || t('notes.untitled', 'Untitled')}

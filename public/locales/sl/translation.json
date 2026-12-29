@@ -844,6 +844,7 @@
     "sidebarNoCollaborators": "Ni sodelavcev",
     "sidebarSectionDescription": "Prikaži razdelek {{name}} v stranski vrstici.",
     "sidebarShowItem": "Prikaži: {{name}}",
+    "colorMode": "Način",
     "systemMode": "Sistemska",
     "telegram": {
       "botName": "Ime bota:"

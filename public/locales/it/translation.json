@@ -757,6 +757,7 @@
     "aiProfileLabel": "Su di te",
     "aiProfileDescription": "Contesto facoltativo per l'IA: il tuo ruolo, il tuo campo o ciò che rende più personali riepiloghi e analisi (es. «Ricercatrice attenta alle scadenze dei bandi e ai periodi d'esame»).",
     "aiProfilePlaceholder": "es. Ricercatrice. Il mio lavoro ruota attorno a scadenze dei bandi, revisioni di articoli e cicli didattici, non a sprint o rilasci.",
+    "colorMode": "Modalità",
     "systemMode": "Sistema",
     "connected": {
       "loadError": "Impossibile caricare gli account collegati",

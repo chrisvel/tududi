@@ -844,6 +844,7 @@
     "sidebarNoCollaborators": "Ei yhteistyökumppaneita",
     "sidebarSectionDescription": "Näytä {{name}}-osio sivupalkissa.",
     "sidebarShowItem": "Näytä: {{name}}",
+    "colorMode": "Tila",
     "systemMode": "Järjestelmä",
     "telegram": {
       "botName": "Botin nimi:"

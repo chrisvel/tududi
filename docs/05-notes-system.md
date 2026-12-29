@@ -246,7 +246,7 @@ Hover the left edge of a paragraph, heading, list item, quote, code block or tab
 - Persists across sessions
 - Visible in note preview (full panel uses color)
 
-**Background photo:** under the colors, the ⋮ menu also offers **Background**: the same photos as Profile > Appearance, or none. The photo fills the open note behind a translucent tint of the note's color (white or dark gray when it has none), with the photographer credit in the corner. Stored in `notes.background` as the photo id.
+**Background photo:** under the colors, the ⋮ menu also offers **Background**: the same photos as the Appearance page, or none. The photo fills the open note behind a translucent tint of the note's color (white or dark gray when it has none), with the photographer credit in the corner. Stored in `notes.background` as the photo id.
 
 **Accessibility:**
 - Luminance calculation ensures readable text contrast

@@ -844,6 +844,7 @@
     "sidebarNoCollaborators": "Inga medarbetare",
     "sidebarSectionDescription": "Visa sektionen {{name}} i sidofältet.",
     "sidebarShowItem": "Visa {{name}}",
+    "colorMode": "Läge",
     "systemMode": "System",
     "telegram": {
       "botName": "Botnamn:"

@@ -844,6 +844,7 @@
     "sidebarNoCollaborators": "没有协作者",
     "sidebarSectionDescription": "在侧边栏显示 {{name}} 板块。",
     "sidebarShowItem": "显示 {{name}}",
+    "colorMode": "模式",
     "systemMode": "跟随系统",
     "telegram": {
       "botName": "机器人名称:"

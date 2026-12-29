@@ -844,6 +844,7 @@
     "sidebarNoCollaborators": "Tidak ada kolaborator",
     "sidebarSectionDescription": "Tampilkan bagian {{name}} di bilah sisi.",
     "sidebarShowItem": "Tampilkan {{name}}",
+    "colorMode": "Mode",
     "systemMode": "Sistem",
     "telegram": {
       "botName": "Nama bot:"

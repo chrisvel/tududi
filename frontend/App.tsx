@@ -36,6 +36,7 @@ import Views from './components/Views';
 import ViewDetail from './components/ViewDetail';
 import Notes from './components/Notes';
 import Calendar from './components/Calendar';
+import AppearancePage from './components/Appearance/AppearancePage';
 import ProfileSettings from './components/Profile/ProfileSettings';
 import About from './components/About';
 import BackupRestore from './components/Backup/BackupRestore';
@@ -69,6 +70,7 @@ import { setCurrentUser as setUserInStorage } from './utils/userUtils';
 import type { StarterResult } from './utils/onboardingService';
 import { getApiPath, getLocalesPath } from './config/paths';
 import { useStore } from './store/useStore';
+import { applyColorTheme } from './utils/colorTheme';
 import { sanitizeFocus } from './utils/focus';
 import { invalidateProfileCache } from './utils/profileService';
 import { notifySwSession, notifySwClearCache } from './utils/swUtils';
@@ -178,6 +180,7 @@ const App: React.FC = () => {
                         data.user.ui_settings?.appearance?.contentBackground ??
                             null
                     );
+                applyColorTheme(data.user.ui_settings?.appearance?.colorTheme);
                 useStore
                     .getState()
                     .userSettingsStore.setSidebarVisibleSections(
@@ -627,10 +630,22 @@ const App: React.FC = () => {
                             <Route
                                 path="/profile"
                                 element={
-                                    <ProfileSettings
-                                        currentUser={currentUser}
+                                    new URLSearchParams(location.search).get(
+                                        'section'
+                                    ) === 'appearance' ? (
+                                        <Navigate to="/appearance" replace />
+                                    ) : (
+                                        <ProfileSettings
+                                            currentUser={currentUser}
+                                        />
+                                    )
+                                }
+                            />
+                            <Route
+                                path="/appearance"
+                                element={
+                                    <AppearancePage
                                         isDarkMode={isDarkMode}
-                                        toggleDarkMode={toggleDarkMode}
                                         setAppearance={setAppearance}
                                     />
                                 }

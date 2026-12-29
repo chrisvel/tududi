@@ -844,6 +844,7 @@
     "sidebarNoCollaborators": "Brak współpracowników",
     "sidebarSectionDescription": "Pokaż sekcję {{name}} na pasku bocznym.",
     "sidebarShowItem": "Pokaż: {{name}}",
+    "colorMode": "Tryb",
     "systemMode": "Systemowy",
     "telegram": {
       "botName": "Nazwa bota:"

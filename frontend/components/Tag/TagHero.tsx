@@ -1,4 +1,5 @@
 import React from 'react';
+import { ACCENT_COLOR } from '../../constants/colorThemes';
 import { TFunction } from 'i18next';
 import {
     MagnifyingGlassIcon,
@@ -39,7 +40,7 @@ const TagHero: React.FC<TagHeroProps> = ({
     onDeleteClick,
 }) => {
     const isSystem = tag.tag_type === 'system';
-    const tint = tag.color || '#3b82f6';
+    const tint = tag.color || ACCENT_COLOR;
     const percent =
         totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
     const actionClass =

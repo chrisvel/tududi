@@ -844,6 +844,7 @@
     "sidebarNoCollaborators": "Няма сътрудници",
     "sidebarSectionDescription": "Показвай раздела {{name}} в страничната лента.",
     "sidebarShowItem": "Показвай: {{name}}",
+    "colorMode": "Режим",
     "systemMode": "Системна",
     "telegram": {
       "botName": "Име на бота:"

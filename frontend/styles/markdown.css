@@ -146,7 +146,7 @@
 .dark .markdown-content .markdown-table-wrapper {
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.7);
-  background: rgba(17, 24, 39, 0.9);
+  background: theme('colors.gray.900 / 90%');
 }
 
 .markdown-content .markdown-table-wrapper .markdown-table {
@@ -155,14 +155,14 @@
 }
 
 .markdown-content .markdown-table thead th {
-  background: rgba(243, 244, 246, 0.95);
-  color: #111827;
+  background: theme('colors.gray.100 / 95%');
+  color: theme('colors.gray.900');
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 .dark .markdown-content .markdown-table thead th {
-  background: rgba(31, 41, 55, 0.85);
-  color: #f9fafb;
+  background: theme('colors.gray.800 / 85%');
+  color: theme('colors.gray.50');
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -200,11 +200,11 @@
 
 .markdown-content blockquote {
   border-radius: 0.25rem;
-  background-color: rgba(243, 244, 246, 0.5);
+  background-color: theme('colors.gray.100 / 50%');
 }
 
 .dark .markdown-content blockquote {
-  background-color: rgba(31, 41, 55, 0.5);
+  background-color: theme('colors.gray.800 / 50%');
 }
 
 /* Task list styles */
@@ -299,15 +299,15 @@
 
 /* Dark mode: light text unless the note sets its own color */
 .dark .cm-editor-wrapper .cm-content {
-  color: #e5e7eb; /* gray-200 */
+  color: theme('colors.gray.200');
 }
 
 /* Selection highlight */
 .cm-editor-wrapper .cm-selectionBackground {
-  background-color: rgba(59, 130, 246, 0.2) !important;
+  background-color: theme('colors.blue.500 / 20%') !important;
 }
 .cm-editor-wrapper .cm-focused .cm-selectionBackground {
-  background-color: rgba(59, 130, 246, 0.3) !important;
+  background-color: theme('colors.blue.500 / 30%') !important;
 }
 
 /* Cursor */

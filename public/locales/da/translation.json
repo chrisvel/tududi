@@ -844,6 +844,7 @@
     "sidebarNoCollaborators": "Ingen samarbejdspartnere",
     "sidebarSectionDescription": "Vis sektionen {{name}} i sidepanelet.",
     "sidebarShowItem": "Vis {{name}}",
+    "colorMode": "Tilstand",
     "systemMode": "System",
     "telegram": {
       "botName": "Botnavn:"

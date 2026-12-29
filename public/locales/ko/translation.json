@@ -844,6 +844,7 @@
     "sidebarNoCollaborators": "공동 작업자 없음",
     "sidebarSectionDescription": "사이드바에 {{name}} 섹션을 표시합니다.",
     "sidebarShowItem": "{{name}} 표시",
+    "colorMode": "모드",
     "systemMode": "시스템",
     "telegram": {
       "botName": "봇 이름:"
