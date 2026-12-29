@@ -844,6 +844,7 @@
     "sidebarNoCollaborators": "Sem colaboradores",
     "sidebarSectionDescription": "Mostrar a secção {{name}} na barra lateral.",
     "sidebarShowItem": "Mostrar {{name}}",
+    "colorMode": "Modo",
     "systemMode": "Sistema",
     "telegram": {
       "botName": "Nome do bot:"

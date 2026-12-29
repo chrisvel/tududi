@@ -32,7 +32,7 @@ const SidebarBoards: React.FC<SidebarBoardsProps> = ({ handleNavClick, location 
 
     const isActive = (path: string) =>
         location.pathname === path
-            ? 'bg-gray-100 dark:bg-[oklch(24%_0.015_250)] text-gray-500 dark:text-[oklch(82%_0.006_95)]'
+            ? 'bg-gray-100 dark:bg-[oklch(24%_0.015_var(--tt-nav-hue))] text-gray-500 dark:text-[oklch(82%_0.006_95)]'
             : 'text-gray-500 dark:text-[oklch(82%_0.006_95)]';
 
     const boards = [
@@ -71,7 +71,7 @@ const SidebarBoards: React.FC<SidebarBoardsProps> = ({ handleNavClick, location 
                         {boards.map((board) => (
                             <div
                                 key={board.path}
-                                className={`flex items-center gap-[4px] rounded-[8px] px-[10px] py-[4px] max-sm:min-h-[44px] text-[13.5px] max-sm:text-[16px] cursor-pointer hover:bg-gray-100 dark:hover:bg-[oklch(24%_0.015_250)] ${isActive(board.path)}`}
+                                className={`flex items-center gap-[4px] rounded-[8px] px-[10px] py-[4px] max-sm:min-h-[44px] text-[13.5px] max-sm:text-[16px] cursor-pointer hover:bg-gray-100 dark:hover:bg-[oklch(24%_0.015_var(--tt-nav-hue))] ${isActive(board.path)}`}
                                 onClick={() => handleNavClick(board.path, board.title, board.icon)}
                             >
                                 {board.icon}

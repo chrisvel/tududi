@@ -844,6 +844,7 @@
     "sidebarNoCollaborators": "لا يوجد متعاونون",
     "sidebarSectionDescription": "إظهار قسم {{name}} في الشريط الجانبي.",
     "sidebarShowItem": "إظهار {{name}}",
+    "colorMode": "الوضع",
     "systemMode": "النظام",
     "telegram": {
       "botName": "اسم البوت:"

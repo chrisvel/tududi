@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { ACCENT_COLOR } from '../../constants/colorThemes';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { differenceInCalendarDays, format, Locale } from 'date-fns';
@@ -270,7 +271,7 @@ const HistoryRow: React.FC<HistoryRowProps> = ({
             : null;
     const area = project.area || (project as any).Area;
     const tasks = project.task_status;
-    const tint = project.color || '#3b82f6';
+    const tint = project.color || ACCENT_COLOR;
 
     const details = [
         area?.name,

@@ -844,6 +844,7 @@
     "sidebarNoCollaborators": "Geen medewerkers",
     "sidebarSectionDescription": "De sectie {{name}} tonen in de zijbalk.",
     "sidebarShowItem": "{{name}} tonen",
+    "colorMode": "Modus",
     "systemMode": "Systeem",
     "telegram": {
       "botName": "Botnaam:"

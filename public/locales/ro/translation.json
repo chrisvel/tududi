@@ -846,6 +846,7 @@
     "sidebarNoCollaborators": "Fără colaboratori",
     "sidebarSectionDescription": "Afișează secțiunea {{name}} în bara laterală.",
     "sidebarShowItem": "Afișează {{name}}",
+    "colorMode": "Mod",
     "systemMode": "Sistem",
     "telegram": {
       "botName": "Numele botului:"

@@ -778,6 +778,7 @@
         "aiProfileLabel": "O vás",
         "aiProfileDescription": "Voliteľný kontext pre výzvy AI: vaša rola, odbor alebo čokoľvek, čo pomôže prispôsobiť prehľady (napr. „Akademický výskumník zameraný na termíny grantov a cykly hodnotenia“).",
         "aiProfilePlaceholder": "napr. Akademický výskumník. Moja práca sa točí okolo termínov grantov, recenzií článkov a výučbových cyklov, nie okolo šprintov či nasadení.",
+        "colorMode": "Režim",
         "systemMode": "Systém",
         "tasks": "Úlohy",
         "taskItem": "Položka úlohy",

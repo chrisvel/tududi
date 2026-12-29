@@ -782,6 +782,7 @@
     "aiProfileLabel": "About You",
     "aiProfileDescription": "Optional context fed into the AI prompts: your role, field, or anything that helps personalise the briefs and insights (e.g. \"Academic researcher focused on grant deadlines and grading cycles\").",
     "aiProfilePlaceholder": "e.g. Academic researcher. My work revolves around grant deadlines, paper reviews, and teaching cycles, not sprints or deploys.",
+    "colorMode": "Mode",
     "systemMode": "System",
     "contentBackground": "Background",
     "contentBackgroundDescription": "Show a photo behind the main content area. Photos come from Unsplash and are credited to their photographers.",

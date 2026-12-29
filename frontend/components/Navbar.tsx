@@ -6,6 +6,7 @@ import {
     MagnifyingGlassIcon,
     Cog6ToothIcon,
     ShieldCheckIcon,
+    SwatchIcon,
     CircleStackIcon,
     InformationCircleIcon,
     ArrowRightStartOnRectangleIcon,
@@ -46,6 +47,7 @@ interface NavbarProps {
     setIsSidebarOpen: React.Dispatch<React.SetStateAction<boolean>>;
     // Tints the bar instead of hiding the page background photo behind it
     transparent?: boolean;
+    onDarkPhoto?: boolean;
 }
 
 const Navbar: React.FC<NavbarProps> = ({
@@ -55,6 +57,7 @@ const Navbar: React.FC<NavbarProps> = ({
     setIsSidebarOpen,
     isDarkMode,
     transparent = false,
+    onDarkPhoto = false,
 }) => {
     const { t } = useTranslation();
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -197,7 +200,7 @@ const Navbar: React.FC<NavbarProps> = ({
         <nav
             className={`relative z-30 has-[[data-testid=universal-search][data-state=open]]:z-50 flex-shrink-0 text-gray-900 dark:text-white ${
                 transparent
-                    ? 'bg-gray-100/40 dark:bg-gray-800/40 backdrop-blur-md'
+                    ? `${onDarkPhoto ? 'bg-gray-900/30' : 'bg-gray-100/40'} dark:bg-gray-800/40 backdrop-blur-md`
                     : 'bg-gray-100 dark:bg-gray-800'
             }`}
         >
@@ -333,6 +336,14 @@ const Navbar: React.FC<NavbarProps> = ({
                                         'navigation.profileSettings',
                                         'Profile Settings'
                                     )}
+                                </Link>
+                                <Link
+                                    to="/appearance"
+                                    className="flex items-center px-4 py-2 max-md:min-h-12 max-md:text-[17px] text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                                    onClick={() => setIsDropdownOpen(false)}
+                                >
+                                    <SwatchIcon className="h-4 w-4 max-md:h-5 max-md:w-5 mr-2 shrink-0" />
+                                    {t('profile.appearance', 'Appearance')}
                                 </Link>
                                 <Link
                                     to="/backup"

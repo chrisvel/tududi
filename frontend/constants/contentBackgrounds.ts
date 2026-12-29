@@ -1,6 +1,6 @@
 import { getAssetPath } from '../config/paths';
 
-// Backgrounds a user can pick for the main content area (Profile > Appearance).
+// Backgrounds a user can pick for the main content area (the Appearance page).
 // Unsplash photos, served from public/backgrounds rather than the Unsplash CDN
 // so showing one sends the viewer's address to nobody else. Every one is
 // credited to its photographer wherever it is shown. Each has a 1920px file
@@ -12,6 +12,8 @@ export interface ContentBackground {
     photo: string;
     photographer: string;
     username: string;
+    // Mostly dark, so text straight on it has to be light in light mode too.
+    dark?: boolean;
 }
 
 export const CONTENT_BACKGROUNDS: ContentBackground[] = [
@@ -21,6 +23,7 @@ export const CONTENT_BACKGROUNDS: ContentBackground[] = [
         photo: '1604871000636-074fa5117945',
         photographer: 'Pawel Czerwinski',
         username: 'pawel_czerwinski',
+        dark: true,
     },
     {
         id: 'aurora-gradient',
@@ -35,6 +38,7 @@ export const CONTENT_BACKGROUNDS: ContentBackground[] = [
         photo: '1635776062127-d379bfcba9f8',
         photographer: 'MagicPattern',
         username: 'magicpattern',
+        dark: true,
     },
     {
         id: 'painted-color',
@@ -77,6 +81,7 @@ export const CONTENT_BACKGROUNDS: ContentBackground[] = [
         photo: '1561344640-2453889cde5b',
         photographer: 'cheng feng',
         username: 'chengfengrecord',
+        dark: true,
     },
     {
         id: 'rainy-tokyo',
@@ -84,6 +89,7 @@ export const CONTENT_BACKGROUNDS: ContentBackground[] = [
         photo: '1601042879364-f3947d3f9c16',
         photographer: 'Valentin BEAUVAIS',
         username: 'valentinbvs',
+        dark: true,
     },
     {
         id: 'misty-forest',
@@ -98,6 +104,7 @@ export const CONTENT_BACKGROUNDS: ContentBackground[] = [
         photo: '1552394459-917cbbffbc84',
         photographer: 'Fabrizio Conti',
         username: 'conti_photos',
+        dark: true,
     },
     {
         id: 'dusk-sky',
@@ -112,6 +119,7 @@ export const CONTENT_BACKGROUNDS: ContentBackground[] = [
         photo: '1576092762791-dd9e2220abd1',
         photographer: 'Nathan Dumlao',
         username: 'nate_dumlao',
+        dark: true,
     },
     {
         id: 'typewriter',
@@ -119,6 +127,7 @@ export const CONTENT_BACKGROUNDS: ContentBackground[] = [
         photo: '1505682634904-d7c8d95cdc50',
         photographer: 'Patrick Fore',
         username: 'patrickian4',
+        dark: true,
     },
     {
         id: 'vintage-camera',
@@ -126,12 +135,15 @@ export const CONTENT_BACKGROUNDS: ContentBackground[] = [
         photo: '1469355331083-1f22d5a747ae',
         photographer: 'Glenn Carstens-Peters',
         username: 'glenncarstenspeters',
+        dark: true,
     },
 ];
 
 // Tint laid over the photo so text that sits straight on the content area
 // (headings, task rows) stays readable in both themes.
-export const CONTENT_BACKGROUND_OVERLAY = 'bg-gray-300/30 dark:bg-gray-900/50';
+export const CONTENT_BACKGROUND_OVERLAY = 'bg-gray-100/50 dark:bg-gray-900/50';
+// A dark photo stays dark in light mode; the page's text turns light instead.
+export const DARK_PHOTO_OVERLAY = 'bg-gray-900/45 dark:bg-gray-900/50';
 
 const UTM = 'utm_source=tududi&utm_medium=referral';
 

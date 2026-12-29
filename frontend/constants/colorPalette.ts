@@ -84,7 +84,7 @@ export const ACCENT = {
     // Tints of the card surface (SURFACE.card), for "done" states. In dark
     // mode the tint is mixed into the lifted gray so warm hues stay clean.
     surface:
-        'bg-[color:color-mix(in_srgb,var(--accent-light)_7%,white)] dark:bg-[color:color-mix(in_srgb,var(--accent-dark)_6%,rgb(55_65_81))]',
+        'bg-[color:color-mix(in_srgb,var(--accent-light)_7%,white)] dark:bg-[color:color-mix(in_srgb,var(--accent-dark)_6%,rgb(var(--tt-gray-700)))]',
     surfaceStrong:
         'bg-[color:color-mix(in_srgb,var(--accent-light)_14%,white)] dark:bg-black/15',
     // A footer or inset strip: tinted in light mode, neutral in dark mode.

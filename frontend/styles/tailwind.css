@@ -212,12 +212,12 @@ html.sidebar-resizing * {
     box-shadow 300ms ease-out;
 }
 .dark .task-sheet > * {
-  background-color: #111827;
+  background-color: theme('colors.gray.900');
 }
 /* A soft line between rows. It drops away on either side of an open task,
    which already sits apart from its neighbours. */
 .task-sheet > * + * {
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid theme('colors.gray.100');
 }
 .dark .task-sheet > * + * {
   border-top-color: rgb(255 255 255 / 0.05);
@@ -247,10 +247,14 @@ html.sidebar-resizing * {
 /* Hover tints the whole row band, edge to edge, so it reads as a line in
    a list rather than a rounded pill floating inside it. */
 .task-sheet > *:not(:has([data-task-expanded])):hover {
-  background-color: #f9fafb;
+  background-color: theme('colors.gray.50');
 }
 .dark .task-sheet > *:not(:has([data-task-expanded])):hover {
-  background-color: #151d2e;
+  background-color: color-mix(
+    in srgb,
+    theme('colors.gray.800') 30%,
+    theme('colors.gray.900')
+  );
 }
 .task-sheet > *:has([data-task-expanded]),
 .task-sheet > *:has([data-task-expanded]) + * {

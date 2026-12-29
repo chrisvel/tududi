@@ -36,7 +36,7 @@ const SidebarInsights: React.FC<SidebarInsightsProps> = ({ handleNavClick, locat
 
     const isActive = (path: string) =>
         location.pathname === path
-            ? 'bg-gray-100 dark:bg-[oklch(24%_0.015_250)] text-gray-500 dark:text-[oklch(82%_0.006_95)]'
+            ? 'bg-gray-100 dark:bg-[oklch(24%_0.015_var(--tt-nav-hue))] text-gray-500 dark:text-[oklch(82%_0.006_95)]'
             : 'text-gray-500 dark:text-[oklch(82%_0.006_95)]';
 
     const links = [
@@ -84,7 +84,7 @@ const SidebarInsights: React.FC<SidebarInsightsProps> = ({ handleNavClick, locat
                         {links.map((link) => (
                             <div
                                 key={link.path}
-                                className={`flex items-center gap-[4px] rounded-[8px] px-[10px] py-[4px] max-sm:min-h-[44px] text-[13.5px] max-sm:text-[16px] cursor-pointer hover:bg-gray-100 dark:hover:bg-[oklch(24%_0.015_250)] ${isActive(link.path)}`}
+                                className={`flex items-center gap-[4px] rounded-[8px] px-[10px] py-[4px] max-sm:min-h-[44px] text-[13.5px] max-sm:text-[16px] cursor-pointer hover:bg-gray-100 dark:hover:bg-[oklch(24%_0.015_var(--tt-nav-hue))] ${isActive(link.path)}`}
                                 onClick={() => handleNavClick(link.path, link.title, link.icon)}
                             >
                                 {link.icon}

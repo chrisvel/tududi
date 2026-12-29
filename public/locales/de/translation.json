@@ -1140,6 +1140,7 @@
     "aiProfileLabel": "Über dich",
     "aiProfileDescription": "Optionaler Kontext für die KI: deine Rolle, dein Fachgebiet oder alles, was Briefings und Einblicke persönlicher macht (z. B. „Forscherin mit Fokus auf Förderfristen und Prüfungsphasen“).",
     "aiProfilePlaceholder": "z. B. Forscherin. Meine Arbeit dreht sich um Förderfristen, Gutachten und Semester, nicht um Sprints oder Deployments.",
+    "colorMode": "Modus",
     "systemMode": "System",
     "connected": {
       "loadError": "Verbundene Konten konnten nicht geladen werden",

@@ -844,6 +844,7 @@
     "sidebarNoCollaborators": "Ortak çalışan yok",
     "sidebarSectionDescription": "{{name}} bölümünü kenar çubuğunda göster.",
     "sidebarShowItem": "Göster: {{name}}",
+    "colorMode": "Mod",
     "systemMode": "Sistem",
     "telegram": {
       "botName": "Bot adı:"

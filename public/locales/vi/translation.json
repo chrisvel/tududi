@@ -844,6 +844,7 @@
     "sidebarNoCollaborators": "Không có cộng tác viên",
     "sidebarSectionDescription": "Hiển thị mục {{name}} trên thanh bên.",
     "sidebarShowItem": "Hiển thị {{name}}",
+    "colorMode": "Chế độ",
     "systemMode": "Hệ thống",
     "telegram": {
       "botName": "Tên bot:"

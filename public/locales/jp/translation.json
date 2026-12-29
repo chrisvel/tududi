@@ -844,6 +844,7 @@
     "sidebarNoCollaborators": "共同作業者なし",
     "sidebarSectionDescription": "サイドバーに{{name}}セクションを表示します。",
     "sidebarShowItem": "{{name}} を表示",
+    "colorMode": "モード",
     "systemMode": "システム",
     "telegram": {
       "botName": "ボット名:"

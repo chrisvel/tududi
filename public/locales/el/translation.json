@@ -754,6 +754,7 @@
     "sidebarNoCollaborators": "Χωρίς συνεργάτες",
     "sidebarSectionDescription": "Εμφάνιση της ενότητας {{name}} στην πλαϊνή στήλη.",
     "sidebarShowItem": "Εμφάνιση: {{name}}",
+    "colorMode": "Λειτουργία",
     "systemMode": "Σύστημα",
     "telegram": {
       "botName": "Όνομα bot:"
