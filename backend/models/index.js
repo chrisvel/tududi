@@ -61,6 +61,7 @@ const WaitlistSubscriber = require('./waitlist_subscriber')(sequelize);
 const SiteVisit = require('./site_visit')(sequelize);
 const EmailDelivery = require('./email_delivery')(sequelize);
 const UsageCounter = require('./usage_counter')(sequelize);
+const ChurnCounter = require('./churn_counter')(sequelize);
 const Feedback = require('./feedback')(sequelize);
 const PushSubscription = require('./push_subscription')(sequelize);
 const Webhook = require('./webhook')(sequelize);
@@ -706,6 +707,7 @@ module.exports = {
     SiteVisit,
     EmailDelivery,
     UsageCounter,
+    ChurnCounter,
     Feedback,
     Account,
     PushSubscription,
