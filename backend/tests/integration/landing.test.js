@@ -334,11 +334,11 @@ describe('Landing page', () => {
             );
             // Crawlers need an absolute image URL; a relative one is ignored.
             expect(res.text).toContain(
-                '<meta property="og:image" content="https://tududi.com/landing-assets/og-2.png">'
+                '<meta property="og:image" content="https://tududi.com/landing-assets/og-3.png">'
             );
         }
         const image = await request(app)
-            .get('/landing-assets/og-2.png')
+            .get('/landing-assets/og-3.png')
             .set('Host', 'tududi.com');
         expect(image.status).toBe(200);
         expect(image.headers['content-type']).toBe('image/png');
