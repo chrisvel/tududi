@@ -2,6 +2,8 @@
   "meta": {
     "title": "tududi: pokojný systém na riadenie života pre rušné dni",
     "description": "tududi je systém na riadenie života pre prácu, domov a rodinu. Naplánuj si deň, sleduj návyky a zdieľaj. Vyskúšaj tududi Cloud zadarmo, bez karty.",
+    "shareTitle": "Každý projekt, človek a termín pod jednou strechou | tududi",
+    "shareDescription": "Projekty, ľudia a termíny na jednom mieste, pre firmu alebo rodinu. Naplánuj si deň, zdieľaj projekt, odovzdaj úlohu. Vyskúšaj zadarmo, bez karty.",
     "langSwitcherLabel": "Zmeniť jazyk",
     "langSwitcherCurrent": "Jazyk: {{name}}"
   },

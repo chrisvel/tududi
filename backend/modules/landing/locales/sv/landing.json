@@ -3,6 +3,8 @@
     "langSwitcherLabel": "Byt språk",
     "langSwitcherCurrent": "Språk: {{name}}",
     "description": "tududi är ett livshanteringssystem för jobb, hem och familj. Planera dagen, följ vanor och dela med andra. Prova tududi Cloud gratis, utan kort.",
+    "shareTitle": "Varje projekt, person och deadline under ett tak | tududi",
+    "shareDescription": "Projekt, människor och deadlines på ett ställe, för ett företag eller en familj. Planera dagen, dela ett projekt, lämna över en uppgift. Prova gratis, utan kort.",
     "title": "tududi: ett lugnt livshanteringssystem för upptagna"
   },
   "nav": {

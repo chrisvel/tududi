@@ -2,6 +2,8 @@
   "meta": {
     "title": "tududi: a calm life management system for busy people",
     "description": "tududi is a life management system for work, home and family. Plan your day, track habits and share with others. Try tududi Cloud free, no card needed.",
+    "shareTitle": "Every project, person and deadline under one roof | tududi",
+    "shareDescription": "Projects, people and deadlines in one place, for a company or a family. Plan the day, share a project, hand over a task. Try it free, no card needed.",
     "langSwitcherLabel": "Change language",
     "langSwitcherCurrent": "Language: {{name}}"
   },

@@ -3,6 +3,8 @@
     "langSwitcherLabel": "言語を変更",
     "langSwitcherCurrent": "言語: {{name}}",
     "description": "tududiは仕事、家庭、家族のための人生管理システム。1日を計画し、習慣を記録し、人と共有できます。tududi Cloudはカード不要で無料で試せます。",
+    "shareTitle": "すべてのプロジェクト、人、締め切りを、ひとつ屋根の下に | tududi",
+    "shareDescription": "プロジェクト、人、締め切りをひとつの場所に。会社にも、家族にも。1日を計画し、プロジェクトを共有し、タスクを任せられます。カード不要で無料で試せます。",
     "title": "tududi：忙しい人のための、穏やかな人生管理システム"
   },
   "nav": {

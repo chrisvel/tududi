@@ -3,6 +3,8 @@
     "langSwitcherLabel": "Vaihda kieltä",
     "langSwitcherCurrent": "Kieli: {{name}}",
     "description": "tududi on elämänhallintajärjestelmä työhön, kotiin ja perheeseen. Suunnittele päiväsi, seuraa tapoja ja jaa muille. Kokeile tududi Cloudia ilmaiseksi.",
+    "shareTitle": "Jokainen projekti, ihminen ja määräaika saman katon alla | tududi",
+    "shareDescription": "Projektit, ihmiset ja määräajat yhdessä paikassa, yritykselle tai perheelle. Suunnittele päivä, jaa projekti, anna tehtävä toiselle. Kokeile ilmaiseksi ilman korttia.",
     "title": "tududi: rauhallinen elämänhallintajärjestelmä kiireisille"
   },
   "nav": {

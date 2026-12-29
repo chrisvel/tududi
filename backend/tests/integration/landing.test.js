@@ -334,14 +334,28 @@ describe('Landing page', () => {
             );
             // Crawlers need an absolute image URL; a relative one is ignored.
             expect(res.text).toContain(
-                '<meta property="og:image" content="https://tududi.com/landing-assets/og-2.png">'
+                '<meta property="og:image" content="https://tududi.com/landing-assets/og-3.png">'
             );
         }
         const image = await request(app)
-            .get('/landing-assets/og-2.png')
+            .get('/landing-assets/og-3.png')
             .set('Host', 'tududi.com');
         expect(image.status).toBe(200);
         expect(image.headers['content-type']).toBe('image/png');
+    });
+
+    it('gives link previews their own lines, apart from the search title', async () => {
+        const en = await request(app).get('/').set('Host', 'tududi.com');
+        expect(en.text).toContain(
+            '<meta property="og:title" content="Every project, person and deadline under one roof | tududi">'
+        );
+        expect(en.text).toContain(
+            '<title>tududi: a calm life management system for busy people</title>'
+        );
+        const de = await request(app).get('/de').set('Host', 'tududi.com');
+        expect(de.text).toContain(
+            '<meta property="og:title" content="Jedes Projekt, jede Person und jede Frist unter einem Dach | tududi">'
+        );
     });
 
     it('serves the cloud page, in English and in other locales', async () => {

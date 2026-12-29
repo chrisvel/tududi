@@ -3,6 +3,8 @@
     "langSwitcherLabel": "切换语言",
     "langSwitcherCurrent": "语言：{{name}}",
     "description": "tududi 是覆盖工作、家庭与亲人的生活管理系统。规划每一天，追踪习惯，与他人共享。免费试用 tududi Cloud，无需绑卡。",
+    "shareTitle": "每个项目、每个人、每个截止日期，都在同一屋檐下 | tududi",
+    "shareDescription": "项目、人员和截止日期集中在一处，公司和家庭都适用。规划一天，共享项目，把任务交给别人。免费试用，无需绑卡。",
     "title": "tududi：为忙碌的人打造的从容生活管理系统"
   },
   "nav": {
