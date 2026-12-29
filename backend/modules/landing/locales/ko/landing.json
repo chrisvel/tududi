@@ -3,6 +3,8 @@
     "langSwitcherLabel": "언어 변경",
     "langSwitcherCurrent": "언어: {{name}}",
     "description": "tududi는 일, 집, 가족을 위한 인생 관리 시스템입니다. 하루를 계획하고 습관을 기록하고 함께 공유하세요. 카드 없이 tududi Cloud를 무료로 사용해 보세요.",
+    "shareTitle": "모든 프로젝트와 사람과 마감일을 한 지붕 아래에 | tududi",
+    "shareDescription": "프로젝트, 사람, 마감일을 한곳에서. 회사에도, 가족에게도. 하루를 계획하고, 프로젝트를 공유하고, 할 일을 맡기세요. 카드 없이 무료로 사용해 보세요.",
     "title": "tududi: 바쁜 사람을 위한 차분한 인생 관리 시스템"
   },
   "nav": {

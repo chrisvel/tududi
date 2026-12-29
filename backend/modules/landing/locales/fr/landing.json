@@ -3,6 +3,8 @@
     "langSwitcherLabel": "Changer de langue",
     "langSwitcherCurrent": "Langue : {{name}}",
     "description": "tududi est un système de gestion de vie pour le travail, la maison et la famille. Planifiez, suivez vos habitudes, partagez. Essai gratuit de tududi Cloud.",
+    "shareTitle": "Chaque projet, chaque personne et chaque échéance sous un même toit | tududi",
+    "shareDescription": "Projets, personnes et échéances au même endroit, pour une entreprise ou une famille. Planifiez la journée, partagez un projet, confiez une tâche. Essai gratuit, sans carte.",
     "title": "tududi : système de gestion de vie serein pour gens pressés"
   },
   "nav": {

@@ -3,6 +3,8 @@
     "langSwitcherLabel": "Zmień język",
     "langSwitcherCurrent": "Język: {{name}}",
     "description": "tududi to system zarządzania życiem dla pracy, domu i rodziny. Planuj dzień, śledź nawyki i dziel się z innymi. Wypróbuj tududi Cloud za darmo, bez karty.",
+    "shareTitle": "Każdy projekt, osoba i termin pod jednym dachem | tududi",
+    "shareDescription": "Projekty, ludzie i terminy w jednym miejscu, dla firmy albo rodziny. Zaplanuj dzień, udostępnij projekt, przekaż zadanie. Wypróbuj za darmo, bez karty.",
     "title": "tududi: spokojny system zarządzania życiem dla zabieganych"
   },
   "nav": {

@@ -3,6 +3,8 @@
     "langSwitcherLabel": "Dili değiştir",
     "langSwitcherCurrent": "Dil: {{name}}",
     "description": "tududi; iş, ev ve aile için bir yaşam yönetim sistemidir. Gününü planla, alışkanlıklarını izle, paylaş. tududi Cloud'u kart gerekmeden ücretsiz dene.",
+    "shareTitle": "Her proje, kişi ve son tarih tek çatı altında | tududi",
+    "shareDescription": "Projeler, kişiler ve son tarihler tek bir yerde, bir şirket ya da bir aile için. Günü planla, bir projeyi paylaş, bir görevi devret. Kart gerekmeden ücretsiz dene.",
     "title": "tududi: yoğun insanlar için sakin bir yaşam yönetim sistemi"
   },
   "nav": {

@@ -344,6 +344,20 @@ describe('Landing page', () => {
         expect(image.headers['content-type']).toBe('image/png');
     });
 
+    it('gives link previews their own lines, apart from the search title', async () => {
+        const en = await request(app).get('/').set('Host', 'tududi.com');
+        expect(en.text).toContain(
+            '<meta property="og:title" content="Every project, person and deadline under one roof | tududi">'
+        );
+        expect(en.text).toContain(
+            '<title>tududi: a calm life management system for busy people</title>'
+        );
+        const de = await request(app).get('/de').set('Host', 'tududi.com');
+        expect(de.text).toContain(
+            '<meta property="og:title" content="Jedes Projekt, jede Person und jede Frist unter einem Dach | tududi">'
+        );
+    });
+
     it('serves the cloud page, in English and in other locales', async () => {
         const en = await request(app).get('/cloud').set('Host', 'tududi.com');
         expect(en.status).toBe(200);

@@ -3,6 +3,8 @@
     "langSwitcherLabel": "Zamenjaj jezik",
     "langSwitcherCurrent": "Jezik: {{name}}",
     "description": "tududi je sistem za upravljanje življenja za delo, dom in družino. Načrtuj dan, spremljaj navade in deli z drugimi. Preizkusi tududi Cloud brezplačno.",
+    "shareTitle": "Vsak projekt, človek in rok pod eno streho | tududi",
+    "shareDescription": "Projekti, ljudje in roki na enem mestu, za podjetje ali družino. Načrtuj dan, deli projekt, predaj nalogo. Preizkusi brezplačno, brez kartice.",
     "title": "tududi: miren sistem za upravljanje življenja za zaposlene"
   },
   "nav": {

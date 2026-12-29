@@ -3,6 +3,8 @@
     "langSwitcherLabel": "Schimbă limba",
     "langSwitcherCurrent": "Limba: {{name}}",
     "description": "tududi e un sistem de gestionare a vieții pentru muncă, casă și familie. Planifică ziua, urmărește obiceiuri, împarte. Încearcă tududi Cloud gratuit.",
+    "shareTitle": "Fiecare proiect, persoană și termen sub același acoperiș | tududi",
+    "shareDescription": "Proiecte, oameni și termene într-un singur loc, pentru o firmă sau o familie. Planifică ziua, partajează un proiect, predă o sarcină. Încearcă gratuit, fără card.",
     "title": "tududi: sistem calm de gestionare a vieții pentru zile pline"
   },
   "nav": {
