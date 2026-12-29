@@ -2246,7 +2246,8 @@
       "hasNoTags": "har ingen tags",
       "hasNoDueDate": "har ingen forfaldsdato",
       "isAssignedToProject": "er tildelt projekt",
-      "hasNoProject": "har intet projekt"
+      "hasNoProject": "har intet projekt",
+      "hasNoArea": "har intet område"
     }
   },
   "subtasks": {

@@ -2249,7 +2249,8 @@
       "hasNoTags": "n'a pas d'Étiquettes",
       "hasNoDueDate": "n'a pas d'Échéance",
       "isAssignedToProject": "est Assigné au Projet",
-      "hasNoProject": "n'a pas de Projet"
+      "hasNoProject": "n'a pas de Projet",
+      "hasNoArea": "n'a pas de Zone"
     }
   },
   "subtasks": {

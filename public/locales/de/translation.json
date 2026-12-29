@@ -2255,7 +2255,8 @@
       "hasNoTags": "hat keine Tags",
       "hasNoDueDate": "hat kein Fälligkeitsdatum",
       "isAssignedToProject": "ist einem Projekt zugewiesen",
-      "hasNoProject": "hat kein Projekt"
+      "hasNoProject": "hat kein Projekt",
+      "hasNoArea": "hat keinen Bereich"
     }
   },
   "subtasks": {

@@ -2246,7 +2246,8 @@
       "hasNoTags": "har inga Taggar",
       "hasNoDueDate": "har inget Förfallodatum",
       "isAssignedToProject": "är Tilldelad Projekt",
-      "hasNoProject": "har inget Projekt"
+      "hasNoProject": "har inget Projekt",
+      "hasNoArea": "har inget Område"
     }
   },
   "subtasks": {

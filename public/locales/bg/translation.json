@@ -2246,7 +2246,8 @@
       "hasNoTags": "няма Тагове",
       "hasNoDueDate": "няма Краен срок",
       "isAssignedToProject": "е Назначено на Проект",
-      "hasNoProject": "няма Проект"
+      "hasNoProject": "няма Проект",
+      "hasNoArea": "няма Област"
     }
   },
   "subtasks": {

@@ -2244,7 +2244,8 @@
       "hasNoTags": "tidak memiliki Tag",
       "hasNoDueDate": "tidak memiliki Tenggat",
       "isAssignedToProject": "adalah Ditugaskan ke Proyek",
-      "hasNoProject": "tidak memiliki Proyek"
+      "hasNoProject": "tidak memiliki Proyek",
+      "hasNoArea": "tidak memiliki Area"
     }
   },
   "subtasks": {

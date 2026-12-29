@@ -2251,7 +2251,8 @@
       "hasNoTags": "nu are Etichete",
       "hasNoDueDate": "nu are Termen",
       "isAssignedToProject": "este Atribuit Proiectului",
-      "hasNoProject": "nu are Proiect"
+      "hasNoProject": "nu are Proiect",
+      "hasNoArea": "nu are Arie"
     }
   },
   "subtasks": {
