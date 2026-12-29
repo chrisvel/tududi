@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
+import { addMonths } from 'date-fns';
 import {
     ChevronLeftIcon,
     ChevronRightIcon,
@@ -250,15 +251,9 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
     };
 
     const navigateMonth = (direction: 'prev' | 'next') => {
-        setCurrentMonth((prev) => {
-            const newMonth = new Date(prev);
-            if (direction === 'prev') {
-                newMonth.setMonth(newMonth.getMonth() - 1);
-            } else {
-                newMonth.setMonth(newMonth.getMonth() + 1);
-            }
-            return newMonth;
-        });
+        setCurrentMonth((prev) =>
+            addMonths(prev, direction === 'prev' ? -1 : 1)
+        );
     };
 
     const getDaysInMonth = () => {

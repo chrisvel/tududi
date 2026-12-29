@@ -25,6 +25,7 @@ import {
 } from '@heroicons/react/24/outline';
 import {
     format,
+    addMonths,
     addWeeks,
     addDays,
     startOfMonth,
@@ -276,13 +277,7 @@ const Calendar: React.FC = () => {
     const navigateView = (direction: 'prev' | 'next') => {
         setCurrentDate((prev) => {
             if (view === 'month') {
-                const newDate = new Date(prev);
-                if (direction === 'prev') {
-                    newDate.setMonth(prev.getMonth() - 1);
-                } else {
-                    newDate.setMonth(prev.getMonth() + 1);
-                }
-                return newDate;
+                return direction === 'prev' ? addMonths(prev, -1) : addMonths(prev, 1);
             } else if (view === 'week') {
                 return direction === 'prev' ? addWeeks(prev, -1) : addWeeks(prev, 1);
             } else {

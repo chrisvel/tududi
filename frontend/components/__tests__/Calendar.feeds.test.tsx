@@ -152,3 +152,37 @@ describe('Calendar page feeds', () => {
         expect(screen.getByText('Connect a calendar')).toBeInTheDocument();
     });
 });
+
+describe('Calendar page month navigation', () => {
+    beforeEach(() => {
+        global.fetch = jest.fn().mockResolvedValue({
+            ok: true,
+            json: async () => [],
+        }) as unknown as typeof fetch;
+        (fetchCalendarFeeds as jest.Mock).mockResolvedValue([]);
+    });
+
+    afterEach(() => {
+        jest.useRealTimers();
+    });
+
+    it.each([
+        ['December 31, 2026', 'prev', 'November 2026'],
+        ['January 31, 2027', 'next', 'February 2027'],
+    ])('from %s goes to the %s month', async (today, direction, expected) => {
+        jest.useFakeTimers({
+            now: new Date(`${today} 10:00`),
+            doNotFake: ['setTimeout', 'setInterval', 'queueMicrotask'],
+        });
+        renderCalendar();
+
+        const todayButton = await screen.findByText('calendar.today');
+        const target =
+            direction === 'prev'
+                ? todayButton.previousElementSibling
+                : todayButton.nextElementSibling;
+        fireEvent.click(target as Element);
+
+        expect(await screen.findByText(expected)).toBeInTheDocument();
+    });
+});
