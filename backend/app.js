@@ -326,6 +326,8 @@ app.use(
 // Static files. Webpack output is content-hashed, so the bundles can be
 // cached for a year; the shell (index.html) and the service worker must
 // always be revalidated or a deploy would never reach returning visitors.
+// Translation files keep their names across releases, so they are
+// revalidated too; otherwise the browser cache hides new keys.
 const NEVER_CACHE = new Set(['/index.html', '/sw.js', '/manifest.json']);
 if (serveFromDist) {
     app.use(
@@ -335,8 +337,10 @@ if (serveFromDist) {
             maxAge: '1y',
             immutable: true,
             setHeaders: (res, filePath) => {
-                const rel = filePath.slice(path.join(__dirname, 'dist').length);
-                if (NEVER_CACHE.has(rel.replace(/\\/g, '/'))) {
+                const rel = filePath
+                    .slice(path.join(__dirname, 'dist').length)
+                    .replace(/\\/g, '/');
+                if (NEVER_CACHE.has(rel) || rel.startsWith('/locales/')) {
                     res.setHeader('Cache-Control', 'no-cache');
                 }
             },
