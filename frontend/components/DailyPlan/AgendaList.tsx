@@ -16,6 +16,8 @@ import { Project } from '../../entities/Project';
 import { DailyPlanItem } from '../../utils/dailyPlanService';
 import { CalendarEvent } from '../../utils/calendarFeedsService';
 import TaskRow from '../Task/TaskRow';
+import HabitCheckIn from '../Habits/HabitCheckIn';
+import { habitAccentStyle } from '../../utils/habitUtils';
 import { TASK_SHEET_CLASS } from '../Task/taskSheet';
 import {
     buildAgenda,
@@ -48,6 +50,12 @@ interface AgendaListProps {
     // Makes the "Anytime" tasks draggable; timed ones follow the clock.
     // Called with their task uids in the new order.
     onReorderUntimed?: (orderedUids: string[]) => void;
+    onHabitCheckIn: (
+        item: DailyPlanItem,
+        options?: { value?: number }
+    ) => Promise<void>;
+    onHabitUndo: (item: DailyPlanItem) => Promise<void>;
+    busyUid?: string | null;
 }
 
 // A timed block whose end has passed while the task is still open.
@@ -63,6 +71,9 @@ const AgendaList: React.FC<AgendaListProps> = ({
     onTaskComplete,
     onTaskDelete,
     onReorderUntimed,
+    onHabitCheckIn,
+    onHabitUndo,
+    busyUid,
 }) => {
     const { t, i18n } = useTranslation();
     const sensors = useSortableSensors();
@@ -149,6 +160,32 @@ const AgendaList: React.FC<AgendaListProps> = ({
                         ? `${formatMinute(item.start_minute)} · ${formatDuration(item.duration_minutes)}`
                         : `${t('dailyPlan.anytime', 'Anytime')} · ${formatDuration(item.duration_minutes)}`;
 
+                const doneIcon = (
+                    <CheckCircleIcon
+                        className={`shrink-0 text-green-500 ${
+                            item.task.habit_mode ? 'h-6 w-6' : 'h-5 w-5'
+                        }`}
+                        aria-label={t(
+                            'dailyPlan.doneForToday',
+                            'Done for today'
+                        )}
+                    />
+                );
+                const taskRow = (
+                    <TaskRow
+                        task={item.task}
+                        projects={projects}
+                        onTaskUpdate={onTaskUpdate}
+                        onTaskCompletionToggle={(task) => {
+                            if (onTaskComplete) onTaskComplete(task);
+                            else void onTaskUpdate(task);
+                        }}
+                        onTaskDelete={onTaskDelete}
+                        compact
+                        saveStatusChanges
+                    />
+                );
+
                 const row = (
                     <div
                         key={`task-${item.task_uid}`}
@@ -188,57 +225,85 @@ const AgendaList: React.FC<AgendaListProps> = ({
                                     className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 dark:bg-gray-900"
                                     data-testid={`occurrence-done-${item.task_uid}`}
                                 >
-                                    <CheckCircleIcon
-                                        className="h-5 w-5 shrink-0 text-green-500"
-                                        aria-label={t(
-                                            'dailyPlan.doneForToday',
-                                            'Done for today'
-                                        )}
-                                    />
+                                    {!item.task.habit_mode && doneIcon}
                                     <span className="min-w-0 flex-1 truncate text-[15px] font-medium tracking-tight text-gray-400 line-through dark:text-gray-500">
                                         {item.task.name}
                                     </span>
-                                    {item.task.due_date && (
-                                        <span className="shrink-0 text-xs text-gray-500 dark:text-gray-400">
-                                            {t(
-                                                'dailyPlan.nextOccurrence',
-                                                'Next on {{date}}',
-                                                {
-                                                    date: new Intl.DateTimeFormat(
-                                                        intlLocale(
-                                                            i18n.language
-                                                        ),
-                                                        {
-                                                            month: 'short',
-                                                            day: 'numeric',
-                                                        }
-                                                    ).format(
-                                                        new Date(
-                                                            `${item.task.due_date.slice(0, 10)}T12:00:00`
-                                                        )
-                                                    ),
-                                                }
+                                    {item.task.habit_mode && (
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                void onHabitUndo(item)
+                                            }
+                                            disabled={busyUid === item.task_uid}
+                                            aria-pressed
+                                            aria-label={`${t('dailyPlan.ai.undo', 'Undo')}: ${item.task.name}`}
+                                            title={t(
+                                                'dailyPlan.ai.undo',
+                                                'Undo'
                                             )}
-                                        </span>
+                                            className="shrink-0 rounded-full p-1 hover:bg-gray-100 disabled:opacity-50 dark:hover:bg-gray-800"
+                                            data-testid={`habit-undo-${item.task_uid}`}
+                                        >
+                                            {doneIcon}
+                                        </button>
                                     )}
+                                    {!item.task.habit_mode &&
+                                        item.task.due_date && (
+                                            <span className="shrink-0 text-xs text-gray-500 dark:text-gray-400">
+                                                {t(
+                                                    'dailyPlan.nextOccurrence',
+                                                    'Next on {{date}}',
+                                                    {
+                                                        date: new Intl.DateTimeFormat(
+                                                            intlLocale(
+                                                                i18n.language
+                                                            ),
+                                                            {
+                                                                month: 'short',
+                                                                day: 'numeric',
+                                                            }
+                                                        ).format(
+                                                            new Date(
+                                                                `${item.task.due_date.slice(0, 10)}T12:00:00`
+                                                            )
+                                                        ),
+                                                    }
+                                                )}
+                                            </span>
+                                        )}
                                 </div>
                             ) : (
                                 // A one-row sheet, so agenda tasks match the
                                 // task lists elsewhere.
                                 <div className={TASK_SHEET_CLASS}>
-                                    <TaskRow
-                                        task={item.task}
-                                        projects={projects}
-                                        onTaskUpdate={onTaskUpdate}
-                                        onTaskCompletionToggle={(task) => {
-                                            if (onTaskComplete)
-                                                onTaskComplete(task);
-                                            else void onTaskUpdate(task);
-                                        }}
-                                        onTaskDelete={onTaskDelete}
-                                        compact
-                                        saveStatusChanges
-                                    />
+                                    {item.task.habit_mode ? (
+                                        <div className="flex items-center gap-2 pr-3">
+                                            <div className="min-w-0 flex-1">
+                                                {taskRow}
+                                            </div>
+                                            <div
+                                                className="shrink-0"
+                                                style={habitAccentStyle(
+                                                    item.task
+                                                )}
+                                                data-testid={`habit-check-in-${item.task_uid}`}
+                                            >
+                                                <HabitCheckIn
+                                                    habit={item.task}
+                                                    done={false}
+                                                    onCheckIn={(options) =>
+                                                        onHabitCheckIn(
+                                                            item,
+                                                            options
+                                                        )
+                                                    }
+                                                />
+                                            </div>
+                                        </div>
+                                    ) : (
+                                        taskRow
+                                    )}
                                 </div>
                             )}
                         </div>

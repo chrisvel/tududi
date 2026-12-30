@@ -19,6 +19,8 @@ interface HabitCheckInProps {
     habit: Task;
     onCheckIn: (options?: { value?: number }) => Promise<void> | void;
     size?: 'sm' | 'lg';
+    // Overrides the period-based state, for lists that go by the day alone.
+    done?: boolean;
 }
 
 // One control for every habit type: a tick for simple habits, +1 for
@@ -28,6 +30,7 @@ const HabitCheckIn: React.FC<HabitCheckInProps> = ({
     habit,
     onCheckIn,
     size = 'sm',
+    done: doneOverride,
 }) => {
     const { t } = useTranslation();
     const [open, setOpen] = useState(false);
@@ -39,7 +42,7 @@ const HabitCheckIn: React.FC<HabitCheckInProps> = ({
     const quit = isQuitHabit(habit);
     const measurable = isMeasurableHabit(habit);
     const multiple = habit.habit_progress?.multiple_per_day ?? false;
-    const done = isHabitDoneForNow(habit);
+    const done = doneOverride ?? isHabitDoneForNow(habit);
     const slippedToday =
         quit && habit.habit_progress ? !habit.habit_progress.met : false;
 
