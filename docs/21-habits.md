@@ -47,7 +47,7 @@ The counters on the task row (`habit_current_streak`, `habit_best_streak`, `habi
 
 ## In task lists
 
-A habit is never done: a check-in leaves its status open, so it stays in All tasks. Today's suggestions (and the planner) and Upcoming show a habit only on the days it asks for a check-in: a scheduled day that is not skipped, while the period goal is not met, and, unless several check-ins a day count, not yet checked in that day. A daily habit checked in today comes back tomorrow, a weekly habit whose goal is met comes back next week. Quit habits are left out, since checking one off records a slip. On a plan, a habit checked in on the plan's day shows as done for the day. `habitEngine.isDueOn` holds the rule.
+A habit is never done: a check-in leaves its status open, so it stays in All tasks. Today's suggestions (and the planner) and Upcoming show a habit only on the days it asks for a check-in: a scheduled day that is not skipped, while the period goal is not met, and, unless several check-ins a day count, not yet checked in that day. A daily habit checked in today comes back tomorrow, a weekly habit whose goal is met comes back next week. Quit habits are left out, since checking one off records a slip. On a plan, a habit checked in on the plan's day shows as done for the day. Its row on Today has the same check-in control as the Habits page, and clicking the tick of a done habit takes back the day's latest check-in. `habitEngine.isDueOn` holds the rule.
 
 ## Archiving
 

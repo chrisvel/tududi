@@ -19,6 +19,11 @@ interface TodayPlannedProps {
     now: number;
     busyUid: string | null;
     onToggleDone: (item: DailyPlanItem) => void;
+    onHabitCheckIn: (
+        item: DailyPlanItem,
+        options?: { value?: number }
+    ) => Promise<void>;
+    onHabitUndo: (item: DailyPlanItem) => Promise<void>;
     onPushLater: (item: DailyPlanItem) => void;
     onAdd: (task: Task) => void;
     projects: Project[];
@@ -46,6 +51,8 @@ const TodayPlanned: React.FC<TodayPlannedProps> = ({
     now,
     busyUid,
     onToggleDone,
+    onHabitCheckIn,
+    onHabitUndo,
     onPushLater,
     onAdd,
     projects,
@@ -107,6 +114,9 @@ const TodayPlanned: React.FC<TodayPlannedProps> = ({
                 onTaskComplete={onPlannedTaskComplete}
                 onTaskDelete={onPlannedTaskDelete}
                 onReorderUntimed={onReorderUntimed}
+                onHabitCheckIn={onHabitCheckIn}
+                onHabitUndo={onHabitUndo}
+                busyUid={busyUid}
             />
 
             <NotPlannedDrawer

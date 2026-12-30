@@ -28,7 +28,13 @@ import {
 import { deleteTask, toggleTaskCompletion } from '../../utils/tasksService';
 import { getUserTimezone } from '../../utils/dateUtils';
 import { isTaskDone } from '../../constants/taskStatus';
-import { isHabitDoneForNow } from '../../utils/habitUtils';
+import { isHabitCheckedInToday } from '../../utils/habitUtils';
+import {
+    deleteHabitCompletion,
+    fetchHabit,
+    fetchHabitCompletions,
+    logHabitCompletion,
+} from '../../utils/habitsService';
 import { useToast } from '../Shared/ToastContext';
 import { useDailyPlanProgress } from '../../store/dailyPlanStore';
 import { useStore } from '../../store/useStore';
@@ -254,7 +260,7 @@ const TodayPage: React.FC = () => {
             const planDate = planResponse?.date;
             mergePlannedTask(updated, {
                 occurrence_done: updated.habit_mode
-                    ? isHabitDoneForNow(updated)
+                    ? isHabitCheckedInToday(updated)
                     : !!planDate &&
                       isRecurring(updated) &&
                       !isTaskDone(updated.status) &&
@@ -285,6 +291,56 @@ const TodayPage: React.FC = () => {
             }
         },
         [showErrorToast, syncCompletedTask, t]
+    );
+
+    const runHabitChange = useCallback(
+        async (item: DailyPlanItem, change: () => Promise<Task>) => {
+            setBusyUid(item.task_uid);
+            try {
+                syncCompletedTask(await change());
+            } catch (err) {
+                showErrorToast(
+                    err instanceof Error
+                        ? err.message
+                        : t('dailyPlan.saveError', 'Could not save the plan.')
+                );
+            } finally {
+                setBusyUid(null);
+            }
+        },
+        [showErrorToast, syncCompletedTask, t]
+    );
+
+    const handleHabitCheckIn = useCallback(
+        (item: DailyPlanItem, options?: { value?: number }) =>
+            runHabitChange(
+                item,
+                async () =>
+                    (
+                        await logHabitCompletion(
+                            item.task_uid,
+                            undefined,
+                            options
+                        )
+                    ).task
+            ),
+        [runHabitChange]
+    );
+
+    // Takes back the latest check-in of the day; earlier ones stay.
+    const handleHabitUndo = useCallback(
+        (item: DailyPlanItem) =>
+            runHabitChange(item, async () => {
+                const dayStart = new Date();
+                dayStart.setHours(0, 0, 0, 0);
+                const latest = (
+                    await fetchHabitCompletions(item.task_uid, dayStart)
+                ).find((entry) => !entry.skipped);
+                if (!latest) return fetchHabit(item.task_uid);
+                return (await deleteHabitCompletion(item.task_uid, latest.id))
+                    .task;
+            }),
+        [runHabitChange]
     );
 
     // The expandable rows save their own edits; these keep the plan's copy
@@ -558,6 +614,8 @@ const TodayPage: React.FC = () => {
                         now={now}
                         busyUid={busyUid}
                         onToggleDone={handleToggleDone}
+                        onHabitCheckIn={handleHabitCheckIn}
+                        onHabitUndo={handleHabitUndo}
                         onPushLater={handlePushLater}
                         onAdd={handleAdd}
                         projects={projects}

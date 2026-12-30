@@ -101,6 +101,13 @@ export function isHabitDoneForNow(habit: Task): boolean {
     );
 }
 
+// Whether today itself has a check-in, whatever the period goal says. This is
+// the rule the day plan uses to show a habit as done.
+export function isHabitCheckedInToday(habit: Task): boolean {
+    if (!habit.habit_progress) return isHabitDoneForNow(habit);
+    return habit.habit_progress.today_check_ins > 0;
+}
+
 export function formatAmount(value: number): string {
     return Number.isInteger(value)
         ? String(value)
