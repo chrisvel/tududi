@@ -2,7 +2,7 @@
 
 const request = require('supertest');
 const app = require('../../../app');
-const { Project, Person } = require('../../../models');
+const { Project, Person, Area, Goal } = require('../../../models');
 const { createTestUser } = require('../../helpers/testUtils');
 const rolesService = require('../../../services/rolesService');
 const {
@@ -90,6 +90,25 @@ describe('MCP tools respect the account role', () => {
         expect(result.isError).toBe(true);
         expect(result.text).toMatch(/role does not allow/i);
         expect(await Project.count({ where: { user_id: guest.id } })).toBe(0);
+    });
+
+    it('refuses a guest a new area or goal', async () => {
+        const area = getToolResult(
+            await callTool(guestToken, 'create_area', { name: 'Home' })
+        );
+        const goal = getToolResult(
+            await callTool(guestToken, 'create_goal', {
+                title: 'Finish the garden',
+                area_id: 1,
+            })
+        );
+
+        expect(area.isError).toBe(true);
+        expect(area.text).toMatch(/role does not allow/i);
+        expect(goal.isError).toBe(true);
+        expect(goal.text).toMatch(/role does not allow/i);
+        expect(await Area.count({ where: { user_id: guest.id } })).toBe(0);
+        expect(await Goal.count({ where: { user_id: guest.id } })).toBe(0);
     });
 
     it('refuses a guest a new person', async () => {

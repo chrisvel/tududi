@@ -44,6 +44,12 @@ const SAMPLES = {
         endsOn: new Date(Date.now() + 3 * DAY),
         readOnlyDays: 30,
         subscribeUrl: 'https://example.com/subscription/new',
+        priceRise: {
+            monthly: 7,
+            annual: 70,
+            currency: 'EUR',
+            from: new Date('2027-01-01T00:00:00Z'),
+        },
     },
     deletionWarning: {
         deleteOn: new Date(Date.now() + 7 * DAY),
@@ -55,6 +61,10 @@ const SAMPLES = {
         trialEndsOn: new Date(Date.now() + 5 * DAY),
     },
     comeBack: { url: 'https://example.com/today/plan' },
+    nextMorning: {
+        url: 'https://example.com/today',
+        trialEndsOn: new Date(Date.now() + 6 * DAY),
+    },
     notification: { title: 'Due', message: 'A task is due' },
     securityNotice: {
         event: 'mfaEnabled',
@@ -148,6 +158,19 @@ describe('emails', () => {
         );
         expect(email.text).toContain('expires in 1 minute.');
         expect(email.text).toMatch(/Best regards,\nThe Tududi Team$/);
+    });
+
+    it('announces a price rise in the trial reminder only when one is coming', () => {
+        const render = (priceRise) =>
+            renderEmail('trialReminder', {
+                language: 'en',
+                ...SAMPLES.trialReminder,
+                priceRise,
+            }).text;
+        expect(render(SAMPLES.trialReminder.priceRise)).toContain(
+            'From January 1, 2027 the price per person goes to €7 a month or €70 a year.'
+        );
+        expect(render(null)).not.toContain('the price per person goes to');
     });
 
     it('says what the trial includes only when there is one', () => {

@@ -202,6 +202,26 @@ describe('Billing with hosted mode on', () => {
             expect(res.body.usage.tasks).toBe(0);
         });
 
+        it('quotes a coming price rise until it starts', async () => {
+            const { pricing } = getConfig();
+            const { next } = pricing;
+            try {
+                pricing.next = { monthly: 7, annual: 70, from: '2999-01-01' };
+                const before = await agent.get('/api/billing');
+                expect(before.body.pricing.next).toEqual({
+                    monthly: 7,
+                    annual: 70,
+                    from: '2999-01-01T00:00:00.000Z',
+                });
+
+                pricing.next = { ...pricing.next, from: '2000-01-01' };
+                const after = await agent.get('/api/billing');
+                expect(after.body.pricing.next).toBeNull();
+            } finally {
+                pricing.next = next;
+            }
+        });
+
         it('publishes the catalog without price ids', async () => {
             const res = await agent.get('/api/billing/plans');
             expect(res.status).toBe(200);

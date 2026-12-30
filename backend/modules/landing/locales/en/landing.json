@@ -2,6 +2,8 @@
   "meta": {
     "title": "tududi: a calm life management system for busy people",
     "description": "tududi is a life management system for work, home and family. Plan your day, track habits and share with others. Try tududi Cloud free, no card needed.",
+    "shareTitle": "Every project, person and deadline under one roof | tududi",
+    "shareDescription": "Projects, people and deadlines in one place, for a company or a family. Plan the day, share a project, hand over a task. Try it free, no card needed.",
     "langSwitcherLabel": "Change language",
     "langSwitcherCurrent": "Language: {{name}}"
   },
@@ -17,102 +19,40 @@
     "plan": "Plan your day"
   },
   "hero": {
-    "badge": "For busy people, nothing to install",
-    "titleLine1": "Get it all out of your head.",
-    "titleLine2": "",
-    "lede": "Work, home, family, health. The dentist, the renewal, the thing you promised someone. Put it all in one calm place, sorted by the parts of your life, and see only what matters today.",
     "ctaPrimary": "Start now",
     "ctaDemo": "Try the live demo",
-    "demoNote": "A real hosted instance, seeded with sample data, shared and reset regularly",
     "screenshotAlt": "The tududi interface, showing the Today view with planned tasks",
     "cloudNote": "No server to set up. Monthly or yearly, and you can cancel any time.",
     "ctaTrial": "Start free",
     "cloudNoteTrial": "Free for {{days}} days, no card needed. Then {{monthly}} a month, cancel any time."
   },
-  "pains": {
-    "eyebrow": "The mental load",
-    "title": "Organising is not the hard part. Remembering is.",
-    "sub": "Most apps give you another place to type things. The problem was never typing. It is carrying all of it in your head.",
-    "items": {
-      "oneHead": {
-        "title": "Everything lives in your head",
-        "body": "The dentist, the car insurance, the present, the form that was due on Friday. It is all in there, and none of it ever gets put down."
-      },
-      "notesApp": {
-        "title": "A notes app is not a system",
-        "body": "A line typed at midnight is read by nobody, including you. It scrolls away and the worry comes back a week later."
-      },
-      "tooManyApps": {
-        "title": "An app for every corner",
-        "body": "A calendar here, a list there, reminders on the phone, a spreadsheet for the move. Five places to look, and the one you need is never the one open."
-      }
-    },
-    "turn": "Write it once. Give it a place. Let it leave your head."
-  },
   "proof": {
     "stars": "stars on GitHub",
     "languages": "{{count}} languages",
-    "dockerPulls": "Docker pulls",
     "discord": "Discord members",
     "minute": "Set up in a minute",
     "guarantee": "14-day money-back guarantee"
   },
   "press": {
     "featuredIn": "Featured in",
-    "eyebrow": "Press",
-    "title": "Don't just take our word for it",
-    "sub": "What reviewers wrote after running tududi themselves.",
     "readLink": "Read the review"
   },
   "ai": {
-    "kicker": "AI & MCP",
-    "titleLine1": "A real system",
-    "titleLine2": "your AI agent can actually use",
-    "ledeHtml": "tududi ships an MCP server exposing <strong>{{tools}} tools</strong>, covering tasks, projects, areas, goals, habits, notes, people, tags, views, inbox, search and metrics. Connect Claude or any MCP-compatible agent straight to your own account. The connection goes to your instance rather than through a relay in between, which is a structural difference Todoist and Notion cannot offer, no matter what they promise.",
     "demo": {
-      "windowTitle": "Claude Desktop",
-      "badge": "tududi MCP",
-      "toolLabel": "Used tududi",
-      "composer": "Reply to Claude…",
       "ask1": "What should I focus on today, and is anything slipping?",
-      "answer1Html": "Start with <strong>Ship the billing migration</strong>. It is due today, and three tasks in <strong>Payments</strong> are waiting behind it.",
-      "groupTitle": "Worth knowing",
-      "rows": {
-        "overdue": {
-          "label": "Overdue",
-          "text": "2 tasks in Home Ops, the oldest by 6 days"
-        },
-        "stalled": {
-          "label": "Stalled",
-          "text": "Website redesign, no activity in 11 days"
-        },
-        "habit": {
-          "label": "Streak at risk",
-          "text": "Morning review, 12 days running, not logged yet today"
-        }
-      },
-      "ask2": "Move the redesign review to Friday and add a task to unblock Payments.",
-      "answer2Html": "Done. <strong>Review redesign draft</strong> is now due Friday, and <strong>Unblock Payments queue</strong> is in the Payments project, due today.",
       "caption": "An example session. Your agent connects straight to your own instance over MCP."
     },
     "cards": {
       "capture": {
-        "title": "Capture & search from chat",
         "body": "Add, find, and complete tasks without leaving the conversation."
       },
       "dataStays": {
-        "title": "It talks to your instance",
         "body": "The MCP connection goes straight to your own tududi account. Nothing routes through a third party."
-      },
-      "openProtocol": {
-        "title": "Open protocol, no lock-in",
-        "body": "Built on the open Model Context Protocol. Works with Claude and other MCP clients."
       }
     },
     "footnoteClients": "The same works with Cursor, Windsurf, Cline, and any other MCP client.",
     "footnoteDocsLink": "Read the MCP docs →",
     "footnoteIncluded": "MCP is included with tududi Cloud.",
-    "assistantTitle": "AI Assistant",
     "assistantLede": "A separate, optional layer that reads your data and writes back plain-language summaries. Off until you switch it on.",
     "assistantCards": {
       "task": {
@@ -134,19 +74,6 @@
     }
   },
   "features": {
-    "eyebrow": "Features",
-    "title": "A complete system for organized living",
-    "sub": "tududi combines goals, projects, tasks, notes, and smart views into one calm, focused system. We run it, so you never have to.",
-    "showAll": "Show all {{count}} features",
-    "preview": "Preview",
-    "closePreview": "Close preview",
-    "groups": {
-      "planDay": "Capture & Plan",
-      "planFocus": "Plan & Focus",
-      "tasksProjects": "Tasks & Projects",
-      "accessAnywhere": "Access Anywhere",
-      "privacyCollab": "Privacy & Collaboration"
-    },
     "cards": {
       "capture": {
         "title": "One box for everything",
@@ -256,15 +183,12 @@
   },
   "pricing": {
     "eyebrow": "Pricing",
-    "title": "Pay for yourself, or for your team",
     "sub": "Every plan has every feature. Pro is for one person; a Team plan comes in a fixed size and you add people up to it.",
-    "mostPopular": "MOST POPULAR",
     "earlyBird": "EARLY BIRD",
     "perYear": "/year",
     "plans": {
       "cloud": {
         "name": "Cloud",
-        "soloName": "Pro",
         "or": "or",
         "launchNote": "Early bird annual price, yours for as long as you stay subscribed.",
         "priceNote": "Everything included. Cancel any time.",
@@ -276,13 +200,10 @@
           "Updates and daily backups handled for you, with {{proStorageGb}} GB of storage",
           "Export everything any time, delete your account yourself"
         ],
-        "action": "Get started →",
-        "actionTrial": "Start free trial →",
         "priceNoteTrial": "{{days}} days free, no card needed. Cancel any time.",
         "trialNote": "The trial includes the AI assistant with a smaller allowance and one member you can add. Public note links open once you subscribe."
       },
       "team": {
-        "name": "Team",
         "perPersonMonth": "/person a month",
         "perPersonYear": "/person a year",
         "sizes": "Sold in sizes of {{sizes}} seats, you included. A team of 5 is {{example}} a month.",
@@ -335,14 +256,7 @@
     }
   },
   "faq": {
-    "eyebrow": "FAQ",
-    "title": "Questions worth answering before you commit",
     "sub": "Your data, the AI, and billing. If something is missing, ask in Discord.",
-    "permalink": "Link to this answer",
-    "groups": {
-      "project": "Trust & your data",
-      "managed": "Cloud, AI & billing"
-    },
     "items": {
       "trust": {
         "q": "Can I trust you with my data?",
@@ -354,7 +268,7 @@
       },
       "maintained": {
         "q": "Is tududi actively maintained?",
-        "a": "Yes. It is built primarily by one maintainer, with contributions from the community, and it ships often. Every release is listed on the GitHub releases page, linked from the Changelog in the menu above, so you can judge the pace yourself rather than take our word for it. Development happens in the open: issues, a public roadmap, and a Discord where questions get answered.",
+        "a": "Yes. It is built primarily by one maintainer, with contributions from the community, and it ships often. Every release is listed on the GitHub releases page, so you can judge the pace yourself rather than take our word for it. Development happens in the open: issues, a public roadmap, and a Discord where questions get answered.",
         "linkLabel": "See every release"
       },
       "shutdown": {
@@ -389,15 +303,10 @@
     "inputLabel": "Email address"
   },
   "signup": {
-    "note": "We store your address and the date you gave it, only to send news and updates. We never share it.",
     "joined": "You are subscribed. News and updates will arrive by email."
   },
   "langs": {
     "heading": "The tududi app is available in {{count}} languages worldwide"
-  },
-  "community": {
-    "title": "Join the tududi Community",
-    "sub": "Connect with other tududi users, get support, and stay updated"
   },
   "footer": {
     "tagline": "A calm, complete system for organizing life and work.",
@@ -420,11 +329,6 @@
     "body": "We use cookies to improve your experience on this website. They are only set if you accept.",
     "accept": "Accept",
     "decline": "Decline"
-  },
-  "js": {
-    "showFewer": "Show fewer",
-    "copy": "Copy",
-    "copied": "Copied"
   },
   "cloud": {
     "metaTitle": "tududi Cloud: the hosted tududi, run for you",
@@ -480,12 +384,9 @@
     "pricingSubTrial": "Try it free for {{days}} days, no card needed. Everything is included after that, cancel whenever you like."
   },
   "finalCta": {
-    "title": "Put it all down, tonight.",
     "sub": "We run the server, the updates and the backups. You get the system, and a 14-day money-back guarantee if it is not for you.",
-    "primary": "Get started",
     "secondary": "See pricing",
-    "subTrial": "We run the server, the updates and the backups. Try it free for {{days}} days, no card needed.",
-    "primaryTrial": "Start free trial"
+    "subTrial": "We run the server, the updates and the backups. Try it free for {{days}} days, no card needed."
   },
   "contact": {
     "title": "Contact us",
@@ -502,7 +403,6 @@
     "eyebrow": "Plan your day",
     "title": "From a passing thought to a finished day",
     "sub": "Capture things the moment they come up, plan the day around your meetings with AI, then work through it one block at a time.",
-    "stepLabel": "Step {{n}}",
     "steps": {
       "capture": {
         "title": "Capture anything, in plain words",
@@ -540,5 +440,139 @@
     "title": "Page not found",
     "lede": "There is nothing at this address. It may have moved, or the link may have a typo.",
     "home": "Back to tududi"
+  },
+  "home": {
+    "title": "Every project, person and deadline under one roof.",
+    "lede": "Look at it by project, by week or by person. It is the same building each time, whether it holds a company or a family.",
+    "building": {
+      "viewLabel": "Look at it by",
+      "projects": "Projects",
+      "quarter": "The quarter",
+      "people": "People",
+      "whoLabel": "Whose building",
+      "company": "A company",
+      "household": "A household",
+      "weeks": "Runs from week {{from}} to week {{to}}",
+      "noteProjects": "Each floor is a project, with the people on it and the next thing to do. An example with sample data.",
+      "noteQuarter": "Each window is a week. It is lit while the project runs, and this week has the dark frame. In tududi this is the roadmap. An example with sample data.",
+      "notePeople": "Everyone has a column, whichever project the task belongs to. An example with sample data."
+    },
+    "sample": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "overdue": "Overdue",
+      "upcoming": "Upcoming",
+      "you": "You",
+      "contact": "Contact",
+      "calendar": "calendar",
+      "inbox": "Inbox",
+      "front": "The front door",
+      "basement": "The basement",
+      "unsorted": "Not sorted yet",
+      "onlyYou": "Only you",
+      "people2": "2 people",
+      "people3": "3 people",
+      "people4": "4 people",
+      "permits": "Harbour Street, permits",
+      "tender": "Harbour Street, tender",
+      "construction": "Riverside, construction",
+      "sales": "Riverside, sales",
+      "office": "Move to the new office",
+      "fire": "Answer the fire safety comments",
+      "windows": "Approve the window samples",
+      "priceList": "Price list for phase two",
+      "meeting": "Site meeting",
+      "parking": "Ask about the parking spaces",
+      "permit": "Permit granted",
+      "flats": "First 12 flats",
+      "couple": "Call back the couple",
+      "budget": "Budget for March",
+      "drawings": "Revised drawings",
+      "walk": "Site walk",
+      "crane": "Crane permit",
+      "photos": "Photos of the show flat",
+      "electrician": "Electrician",
+      "quote": "Quote for the stairwell",
+      "job": "Work",
+      "slides": "Slides for the demo",
+      "kitchen": "Kitchen renovation",
+      "chase": "Chase the plumber",
+      "family": "Family",
+      "form": "Sign the school form",
+      "dentist": "Dentist",
+      "gift": "Gift idea: a proper umbrella",
+      "cook": "Cook at home again",
+      "easter": "Easter in Porto",
+      "hallway": "Paint the hallway",
+      "lessons": "Portuguese lessons",
+      "oldPhotos": "Sort the old photos",
+      "plants": "Water the plants",
+      "alcove": "Measure the alcove",
+      "books": "Library books",
+      "dishwasher": "Empty the dishwasher",
+      "science": "Science project",
+      "grandma": "Grandma",
+      "pickup": "Pick up Tom",
+      "plumber": "Plumber",
+      "tap": "Fix the kitchen tap"
+    },
+    "share": {
+      "title": "People get the floors they work on. Not the whole building.",
+      "project": {
+        "title": "Share one project",
+        "body": "With a person or a whole group, to look at or to change. Everything else stays private."
+      },
+      "task": {
+        "title": "Hand over one task",
+        "body": "Assign it and they are told. They can open and finish it, even if they never see the rest of the project."
+      },
+      "guest": {
+        "title": "Bring in outsiders",
+        "body": "A guest works inside what you share with them, and cannot create projects of their own."
+      }
+    },
+    "steps": {
+      "capture": "Capture",
+      "plan": "Plan",
+      "today": "Today"
+    },
+    "features": {
+      "title": "Everything the building comes with.",
+      "sub": "All {{count}} features are in every plan. Pick one with a coloured edge to see it.",
+      "capture": "Capture and plan",
+      "whole": "See the whole",
+      "tasks": "Tasks and projects",
+      "anywhere": "Anywhere, and private"
+    },
+    "ai": {
+      "title": "Help, if you ask for it.",
+      "sub": "An assistant inside tududi, or the agent you already use. Both are optional.",
+      "assistant": "The built-in assistant",
+      "agent": "Your own agent",
+      "agentTitle": "Give Claude, or another agent, a key to your building.",
+      "agentBody": "tududi has its own MCP server with {{tools}} tools for tasks, projects, areas, goals, habits, notes, people and more.",
+      "answer1Html": "Start with <strong>Approve the window samples</strong>. It is due today, and three tasks in <strong>Riverside, construction</strong> are waiting behind it. The revised drawings are overdue.",
+      "ask2": "Move the site walk to Friday and give the crane permit to Nikos.",
+      "answer2Html": "Done. <strong>Site walk</strong> is now on Friday, and <strong>Crane permit</strong> is assigned to Nikos."
+    },
+    "sheet": {
+      "title": "Bring the spreadsheet you already have.",
+      "body": "Upload it, match the columns, and check every row before anything is saved. If it was a mistake, undo it within 7 days."
+    },
+    "pricing": {
+      "title": "One price a person. Every feature in it.",
+      "team": "A team",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "howMany": "How many people, you included?"
+    },
+    "ask": {
+      "title": "Before you move in.",
+      "apps": "Other apps",
+      "data": "Your data",
+      "trial": "Trial and work use",
+      "ai": "AI"
+    },
+    "close": "Open the doors on Monday."
   }
 }

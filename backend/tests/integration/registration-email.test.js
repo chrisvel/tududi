@@ -47,6 +47,46 @@ describe('Registration when email cannot be sent', () => {
     });
 });
 
+describe('Registration timezone', () => {
+    beforeEach(async () => {
+        mockSentEmails.length = 0;
+        mockEmailEnabled = true;
+        await Setting.upsert({ key: 'registration_enabled', value: 'true' });
+    });
+
+    it('keeps the timezone the sign-up form sends', async () => {
+        const email = `tz_${Date.now()}@example.com`;
+
+        await request(app)
+            .post('/api/register')
+            .send({ email, password: 'password123', timezone: 'Asia/Tokyo' });
+
+        const user = await User.findOne({ where: { email } });
+        expect(user.timezone).toBe('Asia/Tokyo');
+    });
+
+    it('falls back to UTC for a missing or unknown timezone', async () => {
+        const unknown = `tzbad_${Date.now()}@example.com`;
+        const missing = `tznone_${Date.now()}@example.com`;
+
+        await request(app).post('/api/register').send({
+            email: unknown,
+            password: 'password123',
+            timezone: 'Mars/Base',
+        });
+        await request(app)
+            .post('/api/register')
+            .send({ email: missing, password: 'password123' });
+
+        expect(
+            (await User.findOne({ where: { email: unknown } })).timezone
+        ).toBe('UTC');
+        expect(
+            (await User.findOne({ where: { email: missing } })).timezone
+        ).toBe('UTC');
+    });
+});
+
 describe('POST /api/resend-verification', () => {
     beforeEach(async () => {
         mockSentEmails.length = 0;

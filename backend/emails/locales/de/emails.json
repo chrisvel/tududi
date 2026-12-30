@@ -53,7 +53,9 @@
         "afterReadOnly_one": "Danach ist Ihr Konto {{count}} Tag lang schreibgeschützt, damit Sie Ihre Daten noch exportieren können, und wird anschließend gelöscht.",
         "afterReadOnly_other": "Danach ist Ihr Konto {{count}} Tage lang schreibgeschützt, damit Sie Ihre Daten noch exportieren können, und wird anschließend gelöscht.",
         "afterFree": "Danach wechselt Ihr Konto in den kostenlosen Plan.",
-        "keep": "Um tududi Cloud weiterhin so zu nutzen wie jetzt, inklusive KI-Assistent und Mitgliedern, schließen Sie ein Abo ab:",
+        "team": "Pro ist für eine Person. Mit einem Team-Tarif können Sie Mitglieder hinzufügen, ab 3 Plätzen.",
+        "priceRise": "Ab {{date}} steigt der Preis pro Person auf {{monthly}} im Monat oder {{annual}} im Jahr. Abonnieren Sie vorher, um den heutigen Preis zu behalten, solange Sie abonniert bleiben.",
+        "keep": "Um tududi Cloud weiterhin zu nutzen, inklusive KI-Assistent, schließen Sie ein Abo ab:",
         "button": "Abonnieren"
     },
     "deletionWarning": {
@@ -82,6 +84,13 @@
         "tip": "Wenn die Liste zu lang geworden ist, fangen Sie klein an: Öffnen Sie Planen, wählen Sie drei Dinge für heute aus und heben Sie den Rest für später auf.",
         "button": "Heute planen",
         "outro": "Wir schicken Ihnen keine weitere E-Mail dieser Art, bis Sie wieder vorbeigeschaut haben."
+    },
+    "nextMorning": {
+        "subject": "Zwei Minuten für heute?",
+        "intro": "Gestern haben Sie tududi eingerichtet. Heute Morgen ist ein guter Moment, ihm zwei Minuten zu geben.",
+        "tip": "Öffnen Sie Heute und schreiben Sie die paar Dinge auf, die Sie erledigen möchten, eines pro Zeile. Das ist Ihr Plan für den Tag, alles andere kann warten.",
+        "button": "Heute öffnen",
+        "outro": "Das ist die einzige E-Mail dieser Art, die wir Ihnen schicken."
     },
     "securityNotice": {
         "mfaEnabled": {

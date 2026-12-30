@@ -844,6 +844,7 @@
     "sidebarNoCollaborators": "Ingen samarbejdspartnere",
     "sidebarSectionDescription": "Vis sektionen {{name}} i sidepanelet.",
     "sidebarShowItem": "Vis {{name}}",
+    "colorMode": "Tilstand",
     "systemMode": "System",
     "telegram": {
       "botName": "Botnavn:"
@@ -2715,11 +2716,10 @@
     "readOnlyBanner": "Din prøveperiode er slut, så dine data er skrivebeskyttede. Abonnér for at fortsætte med tududi, eller eksportér dine data. Kontoen slettes den {{date}}.",
     "lockedAi": "AI-assistenten er en del af den betalte plan.",
     "lockedPublicNotes": "Offentlige notelinks er en del af den betalte plan.",
-    "lockedMembers": "Tilføjelse af medlemmer er en del af den betalte plan.",
     "trialEnded": "Din prøveperiode er slut",
     "onTrial": "Du er på den gratis prøveperiode",
     "readOnlyUntil": "Dine data er skrivebeskyttede indtil {{date}}, derefter slettes kontoen. Abonnér for at fortsætte med tududi Cloud.",
-    "trialIncludes": "Din prøveperiode slutter den {{date}}. AI-assistenten, offentlige noter og tilføjelse af medlemmer låses op, når du abonnerer.",
+    "trialIncludes": "Din prøveperiode slutter den {{date}}. Prøveperioden har AI-assistenten med en mindre kvote og ét medlem, du kan tilføje. Offentlige notelinks åbnes, når du abonnerer.",
     "backToApp": "Tilbage til tududi",
     "trialBanner": "Gratis prøveperiode, dage tilbage: {{count}}",
     "trialLock": {
@@ -2729,7 +2729,8 @@
     "whoFor": "Hvem er det til?",
     "justMe": "Kun mig (Pro)",
     "teamOf": "Et team på op til {{seats}} personer",
-    "perSeat": "{{price}} pr. person om måneden, {{seats}} pladser inklusive dig"
+    "perSeat": "{{price}} pr. person om måneden, {{seats}} pladser inklusive dig",
+    "nextPrice": "Fra {{date}} stiger prisen pr. person til {{monthly}} om måneden eller {{annual}} om året. Abonnér inden da for at beholde dagens pris, så længe du er abonnent."
   },
   "demo": {
     "opening": "Åbner demoen...",
@@ -2962,7 +2963,23 @@
     },
     "durationMinutes": "{{minutes}} min",
     "durationHours": "{{hours}} t",
-    "durationHoursMinutes": "{{hours}} t {{minutes}} min"
+    "durationHoursMinutes": "{{hours}} t {{minutes}} min",
+    "firstThings": {
+      "kicker": "En frisk start",
+      "title": "Hvad tænker du på?",
+      "subtitle": "Skriv én ting pr. linje, og tryk Enter efter hver. De kommer på din plan for i dag, og du kan sortere dem senere.",
+      "inputLabel": "Noget du tænker på",
+      "placeholderMore": "Andet?",
+      "hintSyntax": "Prøv \"Ring til tandlægen #hjemme\" eller \"Lav budgettet +Arbejde\".",
+      "promptWork": "Noget fra arbejdet",
+      "promptHome": "Noget derhjemme",
+      "promptPutOff": "Det, du bliver ved med at udskyde",
+      "notToday": "Kommer ikke på i dag: det er til en anden dag",
+      "remove": "Fjern",
+      "submit": "Føj til i dag",
+      "adding": "Tilføjer...",
+      "error": "Kunne ikke tilføje dem. Prøv igen."
+    }
   },
   "capture": {
     "add": "Tilføj",

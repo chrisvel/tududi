@@ -1,7 +1,29 @@
 const ICAL = require('ical.js');
 const { WEEKDAY_MAP } = require('./field-mappings');
+const {
+    dateStringToUTC,
+    getSafeTimezone,
+    recurrenceEndDay,
+} = require('../../../utils/timezone-utils');
 
-function generateRRULE(task) {
+// UNTIL is inclusive and has the value type of the start (RFC 5545 3.3.10): the
+// end day itself for a date-only task, the last second of that day in the
+// user's timezone, written in UTC, for a timed one.
+function formatUntil(task, userTimezone) {
+    const endDay = recurrenceEndDay(task.recurrence_end_date);
+    if (!endDay) return null;
+    if (!task.due_date || !task.due_has_time) {
+        return endDay.replace(/-/g, '');
+    }
+    const endOfDay = dateStringToUTC(
+        endDay,
+        getSafeTimezone(userTimezone),
+        'end'
+    );
+    return ICAL.Time.fromJSDate(endOfDay, true).toICALString();
+}
+
+function generateRRULE(task, { userTimezone } = {}) {
     if (!task.recurrence_type || task.recurrence_type === 'none') {
         return null;
     }
@@ -89,9 +111,10 @@ function generateRRULE(task) {
         parts.push(`COUNT=${task.recurrence_count}`);
     } else if (task.recurrence_end_date) {
         try {
-            const endDate = new Date(task.recurrence_end_date);
-            const until = ICAL.Time.fromJSDate(endDate, true);
-            parts.push(`UNTIL=${until.toICALString()}`);
+            const until = formatUntil(task, userTimezone);
+            if (until) {
+                parts.push(`UNTIL=${until}`);
+            }
         } catch (error) {
             console.error('Error formatting UNTIL date:', error);
         }

@@ -11,3 +11,12 @@ if (typeof (globalThis as any).TextEncoder === 'undefined') {
 if (typeof (globalThis as any).TextDecoder === 'undefined') {
     (globalThis as any).TextDecoder = TextDecoder;
 }
+
+// The real i18n module requests the locale files as soon as it is imported.
+// There is no server or fetch here, so the request fails partway through
+// whichever test is running and can fail it. A test file can still mock it
+// with its own values.
+jest.mock('../i18n', () => ({
+    __esModule: true,
+    default: { t: (key: string) => key, language: 'en' },
+}));

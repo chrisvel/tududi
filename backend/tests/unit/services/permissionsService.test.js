@@ -457,6 +457,105 @@ describe('permissionsService', () => {
             expect(projectCondition).toBeDefined();
         });
 
+        it("should include tasks other users add to the caller's own projects", async () => {
+            const project = await Project.create({
+                name: 'Household',
+                user_id: owner.id,
+            });
+            await Permission.create({
+                user_id: otherUser.id,
+                resource_type: 'project',
+                resource_uid: project.uid,
+                access_level: 'rw',
+                propagation: 'direct',
+                granted_by_user_id: owner.id,
+            });
+            const task = await Task.create({
+                name: 'Added by a collaborator',
+                user_id: otherUser.id,
+                project_id: project.id,
+            });
+
+            const where = await ownershipOrPermissionWhere('task', owner.id);
+            const visible = await Task.findAll({
+                where,
+                attributes: ['id'],
+                raw: true,
+            });
+            expect(visible.map((t) => t.id)).toContain(task.id);
+        });
+
+        it("should keep a collaborator's task from someone without access to the project", async () => {
+            const stranger = await User.create({
+                email: 'stranger@test.com',
+                password_digest: await bcrypt.hash('pass', 10),
+            });
+            // Owning a project of their own must not open anyone else's.
+            const ownProject = await Project.create({
+                name: 'Garden',
+                user_id: stranger.id,
+            });
+            const ownTask = await Task.create({
+                name: 'Water the plants',
+                user_id: stranger.id,
+                project_id: ownProject.id,
+            });
+            const project = await Project.create({
+                name: 'Household',
+                user_id: owner.id,
+            });
+            await Permission.create({
+                user_id: otherUser.id,
+                resource_type: 'project',
+                resource_uid: project.uid,
+                access_level: 'rw',
+                propagation: 'direct',
+                granted_by_user_id: owner.id,
+            });
+            await Task.create({
+                name: 'Added by a collaborator',
+                user_id: otherUser.id,
+                project_id: project.id,
+            });
+
+            const where = await ownershipOrPermissionWhere('task', stranger.id);
+            const visible = await Task.findAll({
+                where,
+                attributes: ['id'],
+                raw: true,
+            });
+            expect(visible.map((t) => t.id)).toEqual([ownTask.id]);
+        });
+
+        it("should include notes other users add to the caller's own projects", async () => {
+            const project = await Project.create({
+                name: 'Household',
+                user_id: owner.id,
+            });
+            await Permission.create({
+                user_id: otherUser.id,
+                resource_type: 'project',
+                resource_uid: project.uid,
+                access_level: 'rw',
+                propagation: 'direct',
+                granted_by_user_id: owner.id,
+            });
+            const note = await Note.create({
+                title: 'Added by a collaborator',
+                content: 'Oat milk, not soy',
+                user_id: otherUser.id,
+                project_id: project.id,
+            });
+
+            const where = await ownershipOrPermissionWhere('note', owner.id);
+            const visible = await Note.findAll({
+                where,
+                attributes: ['id'],
+                raw: true,
+            });
+            expect(visible.map((n) => n.id)).toContain(note.id);
+        });
+
         it('should include tasks assigned to the caller', async () => {
             const person = await Person.create({
                 user_id: owner.id,

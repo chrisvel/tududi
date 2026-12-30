@@ -1164,10 +1164,8 @@ describe('Recurring Tasks', () => {
             const threeDaysFromNow = new Date(today);
             threeDaysFromNow.setDate(threeDaysFromNow.getDate() + 3);
 
-            // Create a daily task due today with end date 3 days from now
-            // Note: end date is exclusive (uses <, not <=)
-            // So this task can recur on: today (day 0), tomorrow (day 1), day 2
-            // But NOT on day 3 (the end date itself)
+            // Create a daily task due today with end date 3 days from now.
+            // The end date is included, so it recurs on days 0, 1, 2 and 3.
             const task = await Task.create({
                 name: 'Limited Recurring Task',
                 recurrence_type: 'daily',
@@ -1191,7 +1189,7 @@ describe('Recurring Tasks', () => {
                 tomorrow.toISOString().split('T')[0]
             );
 
-            // Complete again - should advance to day after tomorrow (day 2, last valid occurrence)
+            // Complete again - should advance to day after tomorrow (day 2)
             await agent
                 .patch(`/api/task/${task.uid}`)
                 .send({ status: Task.STATUS.DONE });
@@ -1203,17 +1201,68 @@ describe('Recurring Tasks', () => {
                 dayAfterTomorrow.toISOString().split('T')[0]
             );
 
-            // Complete one more time - this time it should stop recurring
-            // because the next occurrence would be day 3 (threeDaysFromNow) which is >= end date
+            // Complete again - should advance to day 3, the end date itself
+            await agent
+                .patch(`/api/task/${task.uid}`)
+                .send({ status: Task.STATUS.DONE });
+            await task.reload();
+
+            expect(task.status).toBe(Task.STATUS.NOT_STARTED);
+            newDueDate = new Date(task.due_date);
+            expect(newDueDate.toISOString().split('T')[0]).toBe(
+                threeDaysFromNow.toISOString().split('T')[0]
+            );
+
+            // Complete the occurrence on the end date - the series is over
             await agent
                 .patch(`/api/task/${task.uid}`)
                 .send({ status: Task.STATUS.DONE });
 
             await task.reload();
 
-            // Task should remain completed since next occurrence would be on or past end date
+            // Task should remain completed since the next occurrence would be past the end date
             expect(task.status).toBe(Task.STATUS.DONE);
             expect(task.completed_at).not.toBeNull();
+        });
+
+        it.each([
+            'UTC',
+            'Europe/Berlin',
+            'Asia/Tokyo',
+            'America/New_York',
+            'Pacific/Kiritimati',
+        ])('should include the end date for a user in %s', async (timezone) => {
+            await user.update({ timezone });
+            const created = await agent.post('/api/task').send({
+                name: 'Ends on the 10th',
+                recurrence_type: 'daily',
+                recurrence_interval: 1,
+                due_date: '2030-04-08',
+                recurrence_end_date: '2030-04-10',
+            });
+            expect(created.status).toBe(201);
+
+            const dueDates = [created.body.due_date];
+            for (let i = 0; i < 5; i++) {
+                const res = await agent
+                    .patch(`/api/task/${created.body.uid}`)
+                    .send({ status: Task.STATUS.DONE });
+                expect(res.status).toBe(200);
+                const task = await Task.findOne({
+                    where: { uid: created.body.uid },
+                });
+                if (task.status === Task.STATUS.DONE) break;
+                const fetched = await agent.get(
+                    `/api/task/${created.body.uid}`
+                );
+                dueDates.push(fetched.body.due_date);
+            }
+
+            expect(dueDates).toEqual([
+                '2030-04-08',
+                '2030-04-09',
+                '2030-04-10',
+            ]);
         });
 
         it('should allow recurring tasks without end date to continue indefinitely', async () => {

@@ -3,6 +3,7 @@
 const slugify = require('slugify');
 const { Setting } = require('../../models');
 const { getConfig } = require('../../config/config');
+const { currentPricing } = require('../../services/pricingService');
 const { notesRepository, validateUid } = require('../notes');
 const { extractUidFromSlug } = require('../../utils/slug-utils');
 const { NotFoundError, ValidationError } = require('../../shared/errors');
@@ -181,7 +182,8 @@ async function loadBlog() {
 
 // Where the call to action on every page sends a reader.
 function siteLinks() {
-    const { landing, pricing } = getConfig();
+    const { landing } = getConfig();
+    const pricing = currentPricing();
     const app = (landing.appUrl || '').replace(/\/$/, '');
     const site = (landing.siteUrl || '').replace(/\/$/, '');
     return {

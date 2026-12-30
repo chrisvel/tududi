@@ -12,6 +12,7 @@ import i18n from './i18n'; // Import the i18n instance with its configuration
 import { getBasePath } from './config/paths';
 import { prefetchNoteFromPath } from './utils/notesService';
 import { captureSharedPayload } from './utils/shareTargetService';
+import { applyStoredColorTheme } from './utils/colorTheme';
 import BlogApp from './components/Blog/BlogApp';
 import LoadingScreen from './components/Shared/LoadingScreen';
 
@@ -110,6 +111,8 @@ if (isDarkMode) {
 } else {
     document.documentElement.classList.remove('dark');
 }
+
+applyStoredColorTheme();
 
 const container = document.getElementById('root');
 

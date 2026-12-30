@@ -53,7 +53,9 @@
         "afterReadOnly_one": "Bundan sonra hesabınız {{count}} gün boyunca salt okunur olur, böylece verilerinizi yine de dışa aktarabilirsiniz; ardından silinir.",
         "afterReadOnly_other": "Bundan sonra hesabınız {{count}} gün boyunca salt okunur olur, böylece verilerinizi yine de dışa aktarabilirsiniz; ardından silinir.",
         "afterFree": "Bundan sonra hesabınız ücretsiz plana geçer.",
-        "keep": "tududi Cloud'u yapay zeka asistanı ve üyeler dahil şimdiki gibi kullanmaya devam etmek için abone olun:",
+        "team": "Pro tek kişiliktir. Ekip planı, 3 koltuktan başlayarak üye eklemenizi sağlar.",
+        "priceRise": "{{date}} tarihinden itibaren kişi başı fiyat aylık {{monthly}} ya da yıllık {{annual}} olacak. Bugünkü fiyatı abone kaldığınız sürece korumak için bu tarihten önce abone olun.",
+        "keep": "tududi Cloud'u yapay zeka asistanı dahil kullanmaya devam etmek için abone olun:",
         "button": "Abone ol"
     },
     "deletionWarning": {
@@ -82,6 +84,13 @@
         "tip": "Liste çok uzadıysa küçük başlayın: Plan'ı açın, bugün için üç şey seçin ve gerisini sonraya bırakın.",
         "button": "Bugünü planla",
         "outro": "Siz geri dönene kadar bu türden başka bir e-posta göndermeyeceğiz."
+    },
+    "nextMorning": {
+        "subject": "Bugün için iki dakika?",
+        "intro": "Dün tududi'yi kurdunuz. Bu sabah ona iki dakika ayırmak için iyi bir zaman.",
+        "tip": "Bugün'ü açın ve yapmak istediğiniz birkaç şeyi her satıra bir tane olacak şekilde yazın. Günlük planınız bu, gerisi bekleyebilir.",
+        "button": "Bugün'ü aç",
+        "outro": "Bu türden göndereceğimiz tek e-posta bu."
     },
     "securityNotice": {
         "mfaEnabled": {

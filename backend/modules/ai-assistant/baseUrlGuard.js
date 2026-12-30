@@ -1,9 +1,11 @@
 'use strict';
 
+const { Agent } = require('undici');
 const { assertSafeUrl } = require('../url/ssrfGuard');
 const {
     allowPrivateHosts,
     assertSafeCalDavUrl,
+    guardedLookup,
 } = require('../caldav/services/safe-request');
 
 // A user's own ai_base_url drives a server-side request, so by default it
@@ -19,4 +21,10 @@ async function assertSafeAiBaseUrl(url) {
     await assertSafeUrl(url);
 }
 
-module.exports = { assertSafeAiBaseUrl };
+// Resolves the host again when the socket opens and applies the same rule
+// (link-local always refused, other private addresses unless
+// CALDAV_ALLOW_PRIVATE_HOSTS=true), so the address checked above is the only
+// kind of address the request can reach.
+const guardedDispatcher = new Agent({ connect: { lookup: guardedLookup } });
+
+module.exports = { assertSafeAiBaseUrl, guardedDispatcher };

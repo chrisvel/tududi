@@ -778,6 +778,7 @@
         "aiProfileLabel": "O vás",
         "aiProfileDescription": "Voliteľný kontext pre výzvy AI: vaša rola, odbor alebo čokoľvek, čo pomôže prispôsobiť prehľady (napr. „Akademický výskumník zameraný na termíny grantov a cykly hodnotenia“).",
         "aiProfilePlaceholder": "napr. Akademický výskumník. Moja práca sa točí okolo termínov grantov, recenzií článkov a výučbových cyklov, nie okolo šprintov či nasadení.",
+        "colorMode": "Režim",
         "systemMode": "Systém",
         "tasks": "Úlohy",
         "taskItem": "Položka úlohy",
@@ -2735,7 +2736,9 @@
         "whoFor": "Pre koho je?",
         "justMe": "Len ja (Pro)",
         "teamOf": "Tím až pre {{seats}} ľudí",
-        "perSeat": "{{price}} za osobu mesačne, miesta: {{seats}}, vrátane vás"
+        "perSeat": "{{price}} za osobu mesačne, miesta: {{seats}}, vrátane vás",
+        "trialIncludes": "Vaša skúšobná verzia sa končí {{date}}. Skúšobná verzia obsahuje AI asistenta s menším limitom a jedného člena, ktorého môžete pridať. Verejné odkazy na poznámky sa sprístupnia po zaplatení predplatného.",
+        "nextPrice": "Od {{date}} sa cena za osobu zvýši na {{monthly}} mesačne alebo {{annual}} ročne. Predplaťte si skôr a dnešná cena vám zostane, kým budete predplatiteľom."
     },
     "demo": {
         "opening": "Otvára sa demo...",
@@ -2976,7 +2979,23 @@
         },
         "durationMinutes": "{{minutes}} min",
         "durationHours": "{{hours}} h",
-        "durationHoursMinutes": "{{hours}} h {{minutes}} min"
+        "durationHoursMinutes": "{{hours}} h {{minutes}} min",
+        "firstThings": {
+            "kicker": "Nový začiatok",
+            "title": "Čo máš na mysli?",
+            "subtitle": "Napíš jednu vec na riadok a po každej stlač Enter. Pôjdu do tvojho plánu na dnes a roztriediť ich môžeš neskôr.",
+            "inputLabel": "Niečo, čo máš na mysli",
+            "placeholderMore": "Ešte niečo?",
+            "hintSyntax": "Skús „Zavolať zubárovi #doma“ alebo „Pripraviť rozpočet +Práca“.",
+            "promptWork": "Niečo z práce",
+            "promptHome": "Niečo doma",
+            "promptPutOff": "To, čo stále odkladáš",
+            "notToday": "Nepôjde na dnes: je to na iný deň",
+            "remove": "Odstrániť",
+            "submit": "Pridať na dnes",
+            "adding": "Pridáva sa...",
+            "error": "Nepodarilo sa pridať. Skús to znova."
+        }
     },
     "relations": {
         "title": "Vzťahy",

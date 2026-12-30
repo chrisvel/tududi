@@ -19,8 +19,9 @@ function mockHttpResponse(mod, { statusCode, headers = {}, body = '' }) {
         res.resume = jest.fn();
         res.destroy = jest.fn();
         callback(res);
-        if (body) {
-            process.nextTick(() => res.emit('data', Buffer.from(body)));
+        const chunks = Array.isArray(body) ? body : body ? [body] : [];
+        for (const chunk of chunks) {
+            process.nextTick(() => res.emit('data', Buffer.from(chunk)));
         }
         process.nextTick(() => res.emit('end'));
 
@@ -108,5 +109,104 @@ describe('UrlService SSRF protections', () => {
 
         const result = await urlService.getTitle('https://example.com/');
         expect(result.title).toBe(null);
+    });
+
+    describe('metadata decoding', () => {
+        const page = (head, headers = { 'content-type': 'text/html' }) =>
+            mockHttpResponse(https, {
+                statusCode: 200,
+                headers,
+                body: Buffer.isBuffer(head)
+                    ? head
+                    : `<html><head>${head}</head><body></body></html>`,
+            });
+
+        it('decodes numeric entities in the title', async () => {
+            page(
+                '<title>The Hitchhiker&#039;s Guide &#x2014; Wikipedia</title>'
+            );
+
+            const result = await urlService.getTitle('https://example.com/');
+            expect(result.title).toBe("The Hitchhiker's Guide — Wikipedia");
+        });
+
+        it('decodes &amp; in og:image and the description', async () => {
+            page(
+                '<title>T</title>' +
+                    '<meta property="og:image" content="https://img.example.com/a.png?w=1&amp;h=2">' +
+                    '<meta name="description" content="Kent&#x27;s &quot;blog&quot;">'
+            );
+
+            const result = await urlService.getTitle('https://example.com/');
+            expect(result.image).toBe('https://img.example.com/a.png?w=1&h=2');
+            expect(result.description).toBe('Kent\'s "blog"');
+        });
+
+        it('decodes entities only once', async () => {
+            page('<title>a &amp;lt; b</title>');
+
+            const result = await urlService.getTitle('https://example.com/');
+            expect(result.title).toBe('a &lt; b');
+        });
+
+        it('reads meta tags with content before property', async () => {
+            page(
+                '<meta content="Jenkins" property="og:title">' +
+                    "<meta content='/logo.png' property='og:image'>"
+            );
+
+            const result = await urlService.getTitle('https://example.com/');
+            expect(result.title).toBe('Jenkins');
+            expect(result.image).toBe('https://example.com/logo.png');
+        });
+
+        it('keeps an apostrophe inside a double-quoted value', async () => {
+            page(`<meta property="og:title" content="Don't Panic">`);
+
+            const result = await urlService.getTitle('https://example.com/');
+            expect(result.title).toBe("Don't Panic");
+        });
+
+        it('decodes a Shift_JIS page using the Content-Type charset', async () => {
+            page(
+                Buffer.concat([
+                    Buffer.from('<html><head><title>'),
+                    Buffer.from('89bf8a692e636f6d', 'hex'),
+                    Buffer.from('</title></head></html>'),
+                ]),
+                { 'content-type': 'text/html; charset=Shift_JIS' }
+            );
+
+            const result = await urlService.getTitle('https://example.com/');
+            expect(result.title).toBe('価格.com');
+        });
+
+        it('decodes an EUC-KR page using its meta charset', async () => {
+            page(
+                Buffer.concat([
+                    Buffer.from('<html><head><meta charset="euc-kr"><title>'),
+                    Buffer.from('bfb9bdba3234', 'hex'),
+                    Buffer.from('</title></head></html>'),
+                ])
+            );
+
+            const result = await urlService.getTitle('https://example.com/');
+            expect(result.title).toBe('예스24');
+        });
+
+        it('keeps a UTF-8 character that is split across chunks', async () => {
+            const bytes = Buffer.from(
+                '<html><head><title>Café</title></head></html>'
+            );
+            const cut = bytes.indexOf(0xc3) + 1;
+            mockHttpResponse(https, {
+                statusCode: 200,
+                headers: { 'content-type': 'text/html; charset=utf-8' },
+                body: [bytes.subarray(0, cut), bytes.subarray(cut)],
+            });
+
+            const result = await urlService.getTitle('https://example.com/');
+            expect(result.title).toBe('Café');
+        });
     });
 });

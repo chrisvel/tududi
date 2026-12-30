@@ -23,6 +23,7 @@ const EMAIL_NAMES: Record<string, string> = {
     memberInvite: 'Member invite',
     passwordReset: 'Reset your password',
     trialReminder: 'Trial ends soon',
+    nextMorning: 'Next morning, not back yet',
     emptyAccount: 'Account still empty',
     comeBack: 'Come back after a quiet spell',
     deletionWarning: 'Account will be deleted',

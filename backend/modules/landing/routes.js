@@ -6,6 +6,10 @@ const { ipKeyGenerator } = require('express-rate-limit');
 const { getPlans, TEAM_SEATS } = require('../../config/plans');
 const { getConfig } = require('../../config/config');
 const { logError } = require('../../services/logService');
+const {
+    currentPricing,
+    upcomingPrice,
+} = require('../../services/pricingService');
 const { getStats } = require('./stats');
 const waitlist = require('../../services/waitlistService');
 const emailService = require('../../services/emailService');
@@ -272,10 +276,8 @@ function createLandingRouter(landing) {
     // A decided price rise (config pricing.next), announced under the
     // pricing cards until the day it starts. Null once it has started.
     const nextPriceFor = (locale) => {
-        const next = landing.pricing.next;
-        if (!next?.from) return null;
-        const from = new Date(`${next.from}T00:00:00Z`);
-        if (Number.isNaN(from.getTime()) || from <= new Date()) return null;
+        const next = upcomingPrice(landing.pricing);
+        if (!next) return null;
         return {
             // Day before month in English too: the prices are in euros.
             date: new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale, {
@@ -283,7 +285,7 @@ function createLandingRouter(landing) {
                 month: 'long',
                 year: 'numeric',
                 timeZone: 'UTC',
-            }).format(from),
+            }).format(next.from),
             monthly: money(next.monthly),
             annual: money(next.annual),
         };
@@ -314,7 +316,7 @@ function createLandingRouter(landing) {
             {
                 i18n,
                 locales: LOCALES,
-                pricing: landing.pricing,
+                pricing: currentPricing(landing.pricing),
                 // Paid plan only. The free limits in config/plans.js are an
                 // internal account state, not something Cloud is sold on, and
                 // passing them here once led to a homepage advertising a free
@@ -362,7 +364,10 @@ function createLandingRouter(landing) {
         res.setHeader('Cache-Control', 'public, max-age=300');
 
         const stats = getStats();
-        const cacheKey = `${locale}:${stats.githubStars}:${stats.dockerPulls}:${stats.discordMembers}`;
+        const pricing = currentPricing(landing.pricing);
+        // The price is in the key so a render cached before a price rise is
+        // not served after it.
+        const cacheKey = `${locale}:${pricing.monthly}:${pricing.annual}:${stats.githubStars}:${stats.dockerPulls}:${stats.discordMembers}`;
         // A cached render is the page without the thank-you, so the visitor
         // who just left their address must not be served one.
         const cached = req.query.joined ? null : rendered.get(cacheKey);
@@ -377,7 +382,7 @@ function createLandingRouter(landing) {
             {
                 i18n,
                 locales: LOCALES,
-                pricing: landing.pricing,
+                pricing,
                 // Paid plan only. The free limits in config/plans.js are an
                 // internal account state, not something Cloud is sold on, and
                 // passing them here once led to a homepage advertising a free

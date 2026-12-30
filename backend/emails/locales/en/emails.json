@@ -53,7 +53,9 @@
         "afterReadOnly_one": "After that your account turns read-only for {{count}} day, so you can still export your data, and is then deleted.",
         "afterReadOnly_other": "After that your account turns read-only for {{count}} days, so you can still export your data, and is then deleted.",
         "afterFree": "After that your account moves to the free plan.",
-        "keep": "To keep using tududi Cloud as it is now, AI assistant and members included, subscribe:",
+        "team": "Pro is for one person. A Team plan lets you add members, from 3 seats up.",
+        "priceRise": "From {{date}} the price per person goes to {{monthly}} a month or {{annual}} a year. Subscribe before then to keep today's price for as long as you stay subscribed.",
+        "keep": "To keep using tududi Cloud, AI assistant included, subscribe:",
         "button": "Subscribe"
     },
     "deletionWarning": {
@@ -82,6 +84,13 @@
         "tip": "If the list got too long, start small: open Plan, pick three things for today, and leave the rest for later.",
         "button": "Plan today",
         "outro": "We will not send another one of these until you have been back."
+    },
+    "nextMorning": {
+        "subject": "Two minutes for today?",
+        "intro": "Yesterday you set up tududi. This morning is a good moment to give it two minutes.",
+        "tip": "Open Today and write down the few things you want to get done, one per line. That is your plan for the day, and everything else can wait.",
+        "button": "Open Today",
+        "outro": "This is the only email like this we will send."
     },
     "securityNotice": {
         "mfaEnabled": {

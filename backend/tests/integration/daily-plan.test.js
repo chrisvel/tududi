@@ -38,6 +38,29 @@ describe('Daily plan routes', () => {
         expect(res.body.plan).toBeNull();
     });
 
+    it('says an account with no tasks of its own has none', async () => {
+        const res = await agent.get('/api/daily-plan');
+
+        expect(res.body.has_tasks).toBe(false);
+    });
+
+    it('says an account has tasks once it owns any, done ones included', async () => {
+        await makeTask({ status: Task.STATUS.DONE });
+
+        const res = await agent.get('/api/daily-plan');
+
+        expect(res.body.has_tasks).toBe(true);
+    });
+
+    it('does not count tasks that belong to someone else', async () => {
+        const other = await createTestUser({ email: 'other@example.com' });
+        await Task.create({ name: 'Theirs', user_id: other.id });
+
+        const res = await agent.get('/api/daily-plan');
+
+        expect(res.body.has_tasks).toBe(false);
+    });
+
     it('saves items in the order sent, filling durations from the estimate', async () => {
         const first = await makeTask({
             name: 'Write spec',

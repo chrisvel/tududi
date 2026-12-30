@@ -5,6 +5,25 @@ const providerConfig = require('../modules/oidc/providerConfig');
 const oauthSettings = require('../modules/oauth/settings');
 const oauthService = require('../modules/oauth/service');
 
+// How often a user's last_seen_at is written: once per quarter of an hour
+// at most, so a busy session does not write on every request.
+const LAST_SEEN_EVERY_MS = 15 * 60 * 1000;
+
+// Records that the user is here. Fire and forget, like an API token's
+// last_used_at: the request never waits for it or fails because of it.
+const touchLastSeen = (user) => {
+    const now = new Date();
+    const seen = user.last_seen_at ? new Date(user.last_seen_at) : null;
+    if (seen && now - seen < LAST_SEEN_EVERY_MS) return;
+    user.last_seen_at = now;
+    User.update(
+        { last_seen_at: now },
+        { where: { id: user.id }, hooks: false }
+    ).catch((err) => {
+        console.error('Failed to update user last_seen_at:', err);
+    });
+};
+
 const normalizeIssuer = (issuer) => String(issuer || '').replace(/\/+$/, '');
 
 const getBearerToken = (req) => {
@@ -60,6 +79,7 @@ const requireAuth = async (req, res, next) => {
                 return res.status(401).json({ error: 'User not found' });
             }
             req.currentUser = user;
+            touchLastSeen(user);
             return next();
         }
 
@@ -82,6 +102,7 @@ const requireAuth = async (req, res, next) => {
 
             req.currentUser = user;
             req.authToken = apiToken;
+            touchLastSeen(user);
 
             // Update last_used_at asynchronously (non-blocking) to avoid slowing down the request
             // Only update if it hasn't been updated in the last 5 minutes to reduce database writes
@@ -123,6 +144,7 @@ const requireAuth = async (req, res, next) => {
             }
             req.currentUser = result.user;
             req.oauthGrant = result.grant;
+            touchLastSeen(result.user);
             return next();
         }
 
@@ -177,6 +199,7 @@ const requireAuth = async (req, res, next) => {
             }
 
             req.currentUser = identity.User;
+            touchLastSeen(identity.User);
             return next();
         }
 
@@ -189,4 +212,5 @@ const requireAuth = async (req, res, next) => {
 
 module.exports = {
     requireAuth,
+    LAST_SEEN_EVERY_MS,
 };

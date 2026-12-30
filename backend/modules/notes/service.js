@@ -12,6 +12,7 @@ const {
 const { Tag, Project } = require('../../models');
 const { validateTagName } = require('../tags/tagsService');
 const permissionsService = require('../../services/permissionsService');
+const { assertOwnerCanFile } = require('../../services/placementGuard');
 const scopeService = require('../../services/scopeService');
 const { sortTags } = require('../tasks/core/serializers');
 const { logError } = require('../../services/logService');
@@ -298,6 +299,8 @@ class NotesService {
                 updateData.project_id = null;
             }
         }
+
+        await assertOwnerCanFile(note, userId, updateData);
 
         await notesRepository.update(note, updateData);
 

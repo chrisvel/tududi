@@ -24,6 +24,16 @@ const OPEN_STATUSES_EXCLUDED = [
 ];
 
 class DailyPlanRepository {
+    // Whether the user owns any task at all, in any state. Shared tasks and
+    // Focus do not count: a brand-new account has none.
+    async hasOwnTasks(userId) {
+        const task = await Task.findOne({
+            attributes: ['id'],
+            where: { user_id: userId },
+        });
+        return !!task;
+    }
+
     async findPlan(userId, planDate) {
         return DailyPlan.findOne({
             where: { user_id: userId, plan_date: planDate },

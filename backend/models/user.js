@@ -309,6 +309,12 @@ module.exports = (sequelize) => {
                 type: DataTypes.DATE,
                 allowNull: true,
             },
+            // Last signed-in request, to within LAST_SEEN_EVERY_MS (see
+            // middleware/auth.js).
+            last_seen_at: {
+                type: DataTypes.DATE,
+                allowNull: true,
+            },
             onboarding_starter: {
                 type: DataTypes.STRING,
                 allowNull: true,

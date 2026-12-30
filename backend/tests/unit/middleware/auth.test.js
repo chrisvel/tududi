@@ -1,4 +1,4 @@
-const { requireAuth } = require('../../../middleware/auth');
+const { requireAuth, LAST_SEEN_EVERY_MS } = require('../../../middleware/auth');
 const { User } = require('../../../models');
 const { createApiToken } = require('../../../modules/users/apiTokenService');
 
@@ -15,6 +15,46 @@ describe('Auth Middleware', () => {
             json: jest.fn(),
         };
         next = jest.fn();
+    });
+
+    describe('last seen', () => {
+        const seenAt = async (id) =>
+            (await User.findByPk(id, { attributes: ['last_seen_at'] }))
+                .last_seen_at;
+        const waitForSeen = async (id) => {
+            for (let i = 0; i < 50 && !(await seenAt(id)); i++) {
+                await new Promise((resolve) => setTimeout(resolve, 20));
+            }
+            return seenAt(id);
+        };
+
+        it('records when a signed-in user was last seen', async () => {
+            const user = await User.create({
+                email: `seen_${Date.now()}@example.com`,
+                password: 'password123',
+            });
+            req.session = { userId: user.id };
+
+            await requireAuth(req, res, next);
+
+            expect(next).toHaveBeenCalled();
+            expect(await waitForSeen(user.id)).not.toBeNull();
+        });
+
+        it('writes it at most once per quarter of an hour', async () => {
+            const recent = new Date(Date.now() - LAST_SEEN_EVERY_MS / 2);
+            const user = await User.create({
+                email: `seen2_${Date.now()}@example.com`,
+                password: 'password123',
+                last_seen_at: recent,
+            });
+            req.session = { userId: user.id };
+
+            await requireAuth(req, res, next);
+            await new Promise((resolve) => setTimeout(resolve, 100));
+
+            expect((await seenAt(user.id)).getTime()).toBe(recent.getTime());
+        });
     });
 
     it('should skip authentication for health check', async () => {

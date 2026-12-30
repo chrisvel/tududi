@@ -162,10 +162,12 @@ configure; `pg_trgm` ships with PostgreSQL.
 
 - `GET /api/health` answers 200 as soon as the process is up. The Docker
   `HEALTHCHECK` uses it.
-- `GET /api/health/ready` also runs a query and lists migration files that
+- `GET /api/health/ready` also runs a query and counts migration files that
   are not recorded in `SequelizeMeta`. It answers 200 with `status: ok`,
-  200 with `status: degraded` when migrations are pending, and 503 when
-  the database does not answer. Point load balancers and uptime monitors
+  200 with `status: degraded` and `pendingMigrationCount` when migrations
+  are pending, and 503 when the database does not answer. The probe needs
+  no sign-in, so the names of pending migrations and the database error
+  text go to the server log, not the response. Point load balancers and uptime monitors
   at this one. Both are exempt from rate limiting and are not logged.
 - Logs are JSON lines on stdout (one object per request with method, URL,
   status and duration; errors carry the stack). `LOG_LEVEL` and

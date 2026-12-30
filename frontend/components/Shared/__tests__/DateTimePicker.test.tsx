@@ -59,3 +59,24 @@ describe('DateTimePicker shortcuts', () => {
         );
     });
 });
+
+describe('DateTimePicker month navigation', () => {
+    afterEach(() => {
+        jest.useRealTimers();
+    });
+
+    it.each([
+        ['back', new Date(2026, 11, 31), 'December 2026', 'November 2026'],
+        ['forward', new Date(2027, 0, 31), 'January 2027', 'February 2027'],
+    ])('does not skip a month on the 31st going %s', (way, now, from, to) => {
+        jest.useFakeTimers({ now });
+        render(<DateTimePicker value="" onChange={jest.fn()} />);
+        fireEvent.click(screen.getAllByRole('button')[0]);
+
+        const header = screen.getByText(from).parentElement as HTMLElement;
+        const buttons = header.querySelectorAll('button');
+        fireEvent.click(buttons[way === 'back' ? 0 : 1]);
+
+        expect(screen.getByText(to)).toBeInTheDocument();
+    });
+});

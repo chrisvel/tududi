@@ -127,8 +127,10 @@ const RecurrenceDisplay: React.FC<RecurrenceDisplayProps> = ({
 
     const formatEndDate = (dateString: string) => {
         try {
+            // The end date is a day stored as midnight UTC, so read it in UTC:
+            // west of UTC the local date is the day before.
             const date = new Date(dateString);
-            return date.toLocaleDateString();
+            return date.toLocaleDateString(undefined, { timeZone: 'UTC' });
         } catch {
             return dateString;
         }

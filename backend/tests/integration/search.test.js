@@ -1201,6 +1201,51 @@ describe('Universal Search Routes', () => {
                 expect(names).not.toContain('Tagged Task');
             });
 
+            it('should return only tasks without an area when extras include no_area', async () => {
+                const area = await Area.create({
+                    user_id: user.id,
+                    name: 'Home',
+                });
+                await Task.create({
+                    user_id: user.id,
+                    name: 'Area Task',
+                    area_id: area.id,
+                });
+
+                const response = await agent.get('/api/search').query({
+                    filters: 'Task',
+                    extras: 'no_area',
+                });
+
+                expect(response.status).toBe(200);
+                const names = getTaskNames(response);
+                expect(names).toContain('Regular Task');
+                expect(names).not.toContain('Area Task');
+            });
+
+            it('should combine no_project with no_area to find unfiled tasks', async () => {
+                const area = await Area.create({
+                    user_id: user.id,
+                    name: 'Home',
+                });
+                await Task.create({
+                    user_id: user.id,
+                    name: 'Area Task',
+                    area_id: area.id,
+                });
+
+                const response = await agent.get('/api/search').query({
+                    filters: 'Task',
+                    extras: 'no_project,no_area',
+                });
+
+                expect(response.status).toBe(200);
+                const names = getTaskNames(response);
+                expect(names).toContain('Regular Task');
+                expect(names).not.toContain('Project Task');
+                expect(names).not.toContain('Area Task');
+            });
+
             it('should return only tasks without a due date when extras include no_due_date', async () => {
                 const response = await agent.get('/api/search').query({
                     filters: 'Task',

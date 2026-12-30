@@ -53,7 +53,9 @@
         "afterReadOnly_one": "Sen jälkeen tilisi on {{count}} päivän ajan vain luku -tilassa, jotta voit vielä viedä tietosi, ja sitten se poistetaan.",
         "afterReadOnly_other": "Sen jälkeen tilisi on {{count}} päivän ajan vain luku -tilassa, jotta voit vielä viedä tietosi, ja sitten se poistetaan.",
         "afterFree": "Sen jälkeen tilisi siirtyy ilmaiseen pakettiin.",
-        "keep": "Jos haluat jatkaa tududi Cloudin käyttöä nykyiseen tapaan, AI-avustaja ja jäsenet mukaan lukien, tee tilaus:",
+        "team": "Pro on yhdelle henkilölle. Tiimi-tilauksella voit lisätä jäseniä, 3 paikasta alkaen.",
+        "priceRise": "Hinta per henkilö on {{date}} alkaen {{monthly}} kuukaudessa tai {{annual}} vuodessa. Tilaa ennen sitä, niin pidät tämänpäiväisen hinnan niin kauan kuin tilaus jatkuu.",
+        "keep": "Jos haluat jatkaa tududi Cloudin käyttöä, AI-avustaja mukaan lukien, tee tilaus:",
         "button": "Tilaa"
     },
     "deletionWarning": {
@@ -82,6 +84,13 @@
         "tip": "Jos lista kasvoi liian pitkäksi, aloita pienestä: avaa Suunnitelma, valitse kolme asiaa tälle päivälle ja jätä loput myöhemmäksi.",
         "button": "Suunnittele päivä",
         "outro": "Emme lähetä toista tällaista viestiä ennen kuin olet käynyt takaisin."
+    },
+    "nextMorning": {
+        "subject": "Kaksi minuuttia tälle päivälle?",
+        "intro": "Eilen otit tududin käyttöön. Tämä aamu on hyvä hetki antaa sille kaksi minuuttia.",
+        "tip": "Avaa Tänään ja kirjoita ylös ne muutamat asiat, jotka haluat saada tehdyksi, yksi riville. Se on päiväsi suunnitelma, ja kaikki muu voi odottaa.",
+        "button": "Avaa Tänään",
+        "outro": "Tämä on ainoa tällainen sähköposti, jonka lähetämme."
     },
     "securityNotice": {
         "mfaEnabled": {

@@ -1,0 +1,11 @@
+<%#
+    A row of buttons that picks one of several things. The first one starts
+    picked; the script at the foot of landing.ejs does the rest.
+
+    Locals: group, label, options as [key, text] pairs, and optionally picked.
+%>
+<div class="switch" role="group" aria-label="<%= label %>">
+    <% options.forEach(function (option, i) { %>
+    <button type="button" data-set="<%= group %>:<%= option[0] %>" aria-pressed="<%= locals.picked ? String(option[0]) === String(picked) : i === 0 %>"><%= option[1] %></button>
+    <% }); %>
+</div>

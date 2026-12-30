@@ -164,7 +164,7 @@ to an account, so it cannot be used to discover who has signed up - Declining re
     - Avatar image (upload/delete)
 
 17. **User preferences stored in profile:**
-    - **Appearance:** Light or dark theme
+    - **Appearance** (its own page, `/appearance`, in the top-right user menu; choices save on click): color theme (Classic, Sage, Clay or Mulberry), light, dark or system mode, and a background photo
     - **Language:** One of 25 supported languages
     - **Timezone:** User's timezone for date/time display
     - **First day of week:** 0 (Sunday) to 6 (Saturday)

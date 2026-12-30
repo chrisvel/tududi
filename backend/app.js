@@ -425,6 +425,7 @@ const goalsModule = require('./modules/goals');
 const dailyPlanModule = require('./modules/daily-plan');
 const onboardingModule = require('./modules/onboarding');
 const calendarFeedsModule = require('./modules/calendar-feeds');
+const churnReportModule = require('./modules/churn-report');
 const authModule = require('./modules/auth');
 const backupModule = require('./modules/backup');
 const featureFlagsModule = require('./modules/feature-flags');
@@ -515,12 +516,28 @@ const registerHealthCheck = (basePath) => {
         res.status(200).json(body);
     });
 
+    // Anyone can call this, so the body carries only the outcome. The
+    // database error text and the names of pending migrations go to the log.
     app.get(`${basePath}/health/ready`, async (req, res) => {
         const report = await readiness();
-        res.status(report.status === 'error' ? 503 : 200).json({
-            ...report,
+        if (report.status === 'error') {
+            logger.error({ err: report.error }, 'Readiness check failed');
+        } else if (report.pendingMigrations.length > 0) {
+            logger.warn(
+                { pendingMigrations: report.pendingMigrations },
+                'Readiness check found pending migrations'
+            );
+        }
+        const body = {
+            status: report.status,
+            database: report.database,
             timestamp: new Date().toISOString(),
-        });
+        };
+        if (report.status !== 'error') {
+            body.databaseLatencyMs = report.databaseLatencyMs;
+            body.pendingMigrationCount = report.pendingMigrations.length;
+        }
+        res.status(report.status === 'error' ? 503 : 200).json(body);
     });
 };
 
@@ -556,6 +573,8 @@ const registerApiRoutes = (basePath) => {
     // Public note links: reachable without signing in
     app.use(basePath, notesModule.publicRoutes);
     app.use(basePath, blogModule.routes);
+    // Totals for a daily check, opened by its own token
+    app.use(basePath, churnReportModule.routes);
 
     app.use(basePath, requireAuth);
     // Instances that sell access close everything past this point until the

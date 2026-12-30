@@ -211,6 +211,21 @@ describe('validation utils', () => {
                 }).not.toThrow();
             });
 
+            it('should allow a defer_until time on the end day in the user timezone', () => {
+                // 22:00 on March 20 in New York is already March 21 in UTC
+                const validate = (deferUntil) =>
+                    validateDeferUntilAndDueDate(
+                        new Date(deferUntil),
+                        new Date('2026-03-10'),
+                        new Date('2026-03-20'),
+                        'America/New_York'
+                    );
+                expect(() => validate('2026-03-21T02:00:00Z')).not.toThrow();
+                expect(() => validate('2026-03-21T14:00:00Z')).toThrow(
+                    'recurring task end date'
+                );
+            });
+
             it('should allow defer_until before due_date with recurrence_end_date', () => {
                 expect(() => {
                     validateDeferUntilAndDueDate(

@@ -590,7 +590,7 @@ const Notes: React.FC = () => {
             >
                 <div className="flex flex-1 min-h-0 overflow-hidden">
                     <div
-                        className={`relative flex flex-1 flex-col overflow-hidden h-full ${showsList ? '' : 'backdrop-blur-sm'} ${activeNoteColor || showsList ? '' : 'bg-white/85 dark:bg-gray-900/85'} ${activeNotePhoto ? 'bg-cover bg-center [--note-tint:rgb(255_255_255/0.75)] dark:[--note-tint:rgb(17_24_39/0.75)]' : ''}`}
+                        className={`relative flex flex-1 flex-col overflow-hidden h-full ${showsList ? '' : 'backdrop-blur-sm'} ${activeNoteColor || showsList ? '' : 'bg-white/85 dark:bg-gray-900/85'} ${activeNotePhoto ? 'bg-cover bg-center [--note-tint:rgb(255_255_255/0.75)] dark:[--note-tint:rgb(var(--tt-gray-900)/0.75)]' : ''}`}
                         style={activeNoteStyle}
                     >
                         {activeNotePhoto && (

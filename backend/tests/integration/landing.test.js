@@ -334,14 +334,28 @@ describe('Landing page', () => {
             );
             // Crawlers need an absolute image URL; a relative one is ignored.
             expect(res.text).toContain(
-                '<meta property="og:image" content="https://tududi.com/landing-assets/og-2.png">'
+                '<meta property="og:image" content="https://tududi.com/landing-assets/og-3.png">'
             );
         }
         const image = await request(app)
-            .get('/landing-assets/og-2.png')
+            .get('/landing-assets/og-3.png')
             .set('Host', 'tududi.com');
         expect(image.status).toBe(200);
         expect(image.headers['content-type']).toBe('image/png');
+    });
+
+    it('gives link previews their own lines, apart from the search title', async () => {
+        const en = await request(app).get('/').set('Host', 'tududi.com');
+        expect(en.text).toContain(
+            '<meta property="og:title" content="Every project, person and deadline under one roof | tududi">'
+        );
+        expect(en.text).toContain(
+            '<title>tududi: a calm life management system for busy people</title>'
+        );
+        const de = await request(app).get('/de').set('Host', 'tududi.com');
+        expect(de.text).toContain(
+            '<meta property="og:title" content="Jedes Projekt, jede Person und jede Frist unter einem Dach | tududi">'
+        );
     });
 
     it('serves the cloud page, in English and in other locales', async () => {
@@ -385,10 +399,11 @@ describe('Landing page', () => {
         // written for someone who has never opened GitHub.
         expect(hero).not.toContain('#self-host');
         expect(hero).not.toContain('github.com/chrisvel');
-        expect(hero).not.toMatch(/MIT|open source|MCP/i);
+        expect(hero).not.toMatch(/\bMIT\b|open source|MCP/i);
         expect(hero).not.toContain('stars on GitHub');
-        expect(hero).toContain('data-testid="hero-badge"');
-        expect(hero).toContain('Get it all out of your head.');
+        expect(hero).toContain(
+            'Every project, person and deadline under one roof.'
+        );
 
         // Still reachable further down, on the pricing card and in the footer.
         const belowHero = res.text.slice(
@@ -397,31 +412,93 @@ describe('Landing page', () => {
         expect(belowHero).toContain('https://github.com/chrisvel/tududi');
     });
 
-    it('sells Pro and every Team size from one card with a picker', async () => {
-        for (const url of ['/', '/cloud']) {
-            const res = await request(app).get(url).set('Host', 'tududi.com');
-            const from = res.text.indexOf('data-plan-picker>');
-            const card = res.text.slice(
-                from,
-                res.text.indexOf('</script>', from)
-            );
-            expect(res.text.match(/data-plan-picker>/g)).toHaveLength(1);
-            expect(res.text).not.toContain('plan-grid-duo');
-            expect(card).toContain('<option value="1"');
-            expect(card).toContain('>Just me</option>');
-            for (const n of [3, 5, 10, 15, 20, 25, 30, 40]) {
-                expect(card).toContain(`>Team of ${n}</option>`);
+    it('sells Pro and every Team size from one card on the homepage', async () => {
+        const res = await request(app).get('/').set('Host', 'tududi.com');
+        const card = res.text.slice(
+            res.text.indexOf('<section id="pricing"'),
+            res.text.indexOf('<section id="faq"')
+        );
+        expect(card.match(/class="price-card"/g)).toHaveLength(1);
+        // One person by the month is what shows before anyone picks.
+        expect(card).toContain('data-show="plan:solo every:month">');
+        for (const n of [3, 5, 10, 15, 20, 25, 30, 40]) {
+            expect(card).toContain(`data-set="size:${n}"`);
+            for (const every of ['month', 'year']) {
+                expect(card).toContain(
+                    `data-show="plan:team size:${n} every:${every}" hidden>`
+                );
             }
-            // Each option carries its own totals: 5 seats at €5 and €50.
-            expect(card).toMatch(
-                /value="5"\s+data-monthly="€25"\s+data-annual="€250"/
-            );
-            expect(card).toContain(
-                'Sold in sizes of 3, 5, 10, 15, 20, 25, 30, 40 seats, you included. A team of 5 is €25 a month.'
-            );
-            expect(card).toContain('More than 40 people?');
-            expect(card).toContain('href="/contact"');
         }
+        // 5 seats at €5 and €50, worked out on the server.
+        expect(card).toMatch(
+            /plan:team size:5 every:month" hidden>\s*<p class="price-amount"><strong>€25</
+        );
+        expect(card).toMatch(
+            /plan:team size:5 every:year" hidden>\s*<p class="price-amount"><strong>€250</
+        );
+        expect(card).toContain('More than 40 people?');
+        expect(card).toContain('href="/contact"');
+    });
+
+    it('sells Pro and every Team size from one card with a picker on /cloud', async () => {
+        const res = await request(app).get('/cloud').set('Host', 'tududi.com');
+        const from = res.text.indexOf('data-plan-picker>');
+        const card = res.text.slice(from, res.text.indexOf('</script>', from));
+        expect(res.text.match(/data-plan-picker>/g)).toHaveLength(1);
+        expect(res.text).not.toContain('plan-grid-duo');
+        expect(card).toContain('<option value="1"');
+        expect(card).toContain('>Just me</option>');
+        for (const n of [3, 5, 10, 15, 20, 25, 30, 40]) {
+            expect(card).toContain(`>Team of ${n}</option>`);
+        }
+        // Each option carries its own totals: 5 seats at €5 and €50.
+        expect(card).toMatch(
+            /value="5"\s+data-monthly="€25"\s+data-annual="€250"/
+        );
+        expect(card).toContain(
+            'Sold in sizes of 3, 5, 10, 15, 20, 25, 30, 40 seats, you included. A team of 5 is €25 a month.'
+        );
+        expect(card).toContain('More than 40 people?');
+        expect(card).toContain('href="/contact"');
+    });
+
+    it('gives every switch button a panel and opens on one of them', async () => {
+        const res = await request(app).get('/').set('Host', 'tududi.com');
+        // The page's own script, after the footer, has data-set in a comment.
+        const markup = res.text.slice(0, res.text.indexOf('<footer'));
+        const shows = [...markup.matchAll(/data-show="([^"]+)"/g)].flatMap(
+            (m) => m[1].split(' ')
+        );
+        const buttons = [
+            ...markup.matchAll(/data-set="([^"]+)"[^>]*aria-pressed="(\w+)"/g),
+        ];
+        expect(buttons.length).toBeGreaterThan(20);
+        const pressed = {};
+        for (const [, pair, state] of buttons) {
+            expect(shows).toContain(pair);
+            const group = pair.split(':')[0];
+            pressed[group] = (pressed[group] || 0) + (state === 'true' ? 1 : 0);
+        }
+        // Exactly one button per switch is down, and every panel's group has
+        // a switch.
+        expect(new Set(Object.values(pressed))).toEqual(new Set([1]));
+        for (const pair of shows) {
+            expect(Object.keys(pressed)).toContain(pair.split(':')[0]);
+        }
+    });
+
+    it('shows the building by project, by week and by person', async () => {
+        const res = await request(app).get('/').set('Host', 'tududi.com');
+        for (const pair of [
+            'view:projects',
+            'view:quarter',
+            'view:people',
+            'who:work',
+            'who:home',
+        ]) {
+            expect(res.text).toContain(`data-set="${pair}"`);
+        }
+        expect(res.text).toContain('An example with sample data.');
     });
 
     it('announces a decided price rise until the day it starts', async () => {
@@ -449,6 +526,40 @@ describe('Landing page', () => {
         }
     });
 
+    it('moves to the new price on the day, without a restart', async () => {
+        const next = config.landing.pricing.next;
+        const home = () => request(app).get('/').set('Host', 'tududi.com');
+        const rise = { monthly: 7, annual: 70 };
+        try {
+            config.landing.pricing.next = { ...rise, from: '2999-01-01' };
+            const before = await home();
+            expect(before.text).toContain(
+                '<p class="price-amount"><strong>€5</strong>'
+            );
+            expect(before.text).toContain('the price per person goes to €7');
+
+            // The page above is cached for hours; the new price must not be.
+            config.landing.pricing.next = { ...rise, from: '2000-01-01' };
+            const after = await home();
+            expect(after.text).toContain(
+                '<p class="price-amount"><strong>€7</strong>'
+            );
+            expect(after.text).toContain(
+                '<p class="price-amount"><strong>€70</strong>'
+            );
+            expect(after.text).not.toMatch(/€5\D|€50\D/);
+            expect(after.text).not.toContain('the price per person goes to');
+
+            const cloud = await request(app)
+                .get('/cloud')
+                .set('Host', 'tududi.com');
+            expect(cloud.text).toContain('€70');
+            expect(cloud.text).not.toMatch(/€5\D|€50\D/);
+        } finally {
+            config.landing.pricing.next = next;
+        }
+    });
+
     it('leaves self-hosting out of the page', async () => {
         const res = await request(app).get('/').set('Host', 'tududi.com');
         expect(res.text).not.toContain('id="self-host"');
@@ -464,19 +575,15 @@ describe('Landing page', () => {
         expect(pricing).not.toContain('Self-host (advanced)');
     });
 
-    it('names the problem before any feature', async () => {
+    it('shows the building and sharing before any feature', async () => {
         const res = await request(app).get('/').set('Host', 'tududi.com');
-        const pains = res.text.indexOf('<section id="pains"');
-        expect(pains).toBeGreaterThan(-1);
-        expect(pains).toBeLessThan(res.text.indexOf('<section id="plan"'));
-        const section = res.text.slice(
-            pains,
-            res.text.indexOf('</section>', pains)
+        const sharing = res.text.indexOf('<section id="sharing"');
+        expect(sharing).toBeGreaterThan(-1);
+        expect(res.text.indexOf('data-set="view:projects"')).toBeLessThan(
+            sharing
         );
-        expect(section.match(/class="pain-card"/g)).toHaveLength(3);
-        expect(section).toContain(
-            'Organising is not the hard part. Remembering is.'
-        );
+        expect(sharing).toBeLessThan(res.text.indexOf('<section id="plan"'));
+        expect(res.text).toContain('Share one project');
     });
 
     it('keeps self-hosting out of the FAQ', async () => {
@@ -506,7 +613,7 @@ describe('Landing page', () => {
         );
     });
 
-    it('walks through capture, planning and Today before the feature grid', async () => {
+    it('walks through capture, planning and Today before the feature list', async () => {
         const res = await request(app).get('/').set('Host', 'tududi.com');
         const planAt = res.text.indexOf('id="plan"');
         expect(planAt).toBeGreaterThan(-1);
@@ -516,7 +623,7 @@ describe('Landing page', () => {
             planAt,
             res.text.indexOf('</section>', planAt)
         );
-        ['capture-light.png', 'plan-light.png', 'today-light.png'].forEach(
+        ['capture-close.webp', 'plan-light.png', 'today-light.png'].forEach(
             (img) =>
                 expect(section).toContain(`/landing-assets/screenshots/${img}`)
         );
@@ -532,16 +639,24 @@ describe('Landing page', () => {
         expect(mobile.match(/href="#plan"/g)).toHaveLength(1);
     });
 
-    it('leads the featured cards with capture and planning', async () => {
+    it('lists every feature in four groups, capture and planning first', async () => {
         const res = await request(app).get('/').set('Host', 'tududi.com');
-        const grid = res.text.slice(
-            res.text.indexOf('<div class="feature-grid">'),
-            res.text.indexOf('id="feature-rest"')
+        const at = res.text.indexOf('<section id="features"');
+        const section = res.text.slice(at, res.text.indexOf('</section>', at));
+        const total = Object.keys(
+            require('../../modules/landing/locales/en/landing.json').features
+                .cards
+        ).length;
+        expect(section.match(/class="feature"/g)).toHaveLength(total);
+        expect(section).toContain(`All ${total} features are in every plan.`);
+        expect(section.match(/data-show="features:/g)).toHaveLength(4);
+        const first = section.slice(
+            section.indexOf('data-show="features:capture"'),
+            section.indexOf('data-show="features:whole"')
         );
-        expect(grid.match(/class="feature-card[ "]/g)).toHaveLength(8);
-        expect(grid).toContain('One box for everything');
-        expect(grid).toContain('Plan my day');
-        expect(grid).toContain('Today with your calendar');
+        expect(first).toContain('One box for everything');
+        expect(first).toContain('Plan my day');
+        expect(first).toContain('Today with your calendar');
     });
 
     it('plays the hero loop with the still as its poster', async () => {
@@ -560,29 +675,16 @@ describe('Landing page', () => {
         expect(video.headers['content-type']).toMatch(/video\/mp4/);
     });
 
-    it('leads every card with an icon and puts screenshots behind a preview link', async () => {
+    it('serves the picture behind every feature that has one', async () => {
         const res = await request(app).get('/').set('Host', 'tududi.com');
-        const grid = res.text.slice(
-            res.text.indexOf('<div class="feature-grid">'),
-            res.text.indexOf('id="feature-rest"')
-        );
-        expect(grid.match(/class="feature-icon"/g)).toHaveLength(8);
-        expect(grid.match(/class="feature-peek"/g)).toHaveLength(8);
-        expect(res.text).not.toContain('class="feature-shot"');
-        expect(res.text).toContain('id="feature-preview"');
-
-        const cards = res.text.match(/class="feature-card"/g);
-        const icons = res.text.match(/class="feature-icon"/g);
-        expect(icons).toHaveLength(cards.length);
-
-        const hrefs = [
+        const shots = [
             ...res.text.matchAll(
-                /href="(\/landing-assets\/screenshots\/features\/[^"]+)"/g
+                /data-shot="(\/landing-assets\/screenshots\/features\/[^"]+)"/g
             ),
         ].map((m) => m[1]);
-        expect(hrefs.length).toBeGreaterThanOrEqual(18);
-        for (const href of new Set(hrefs)) {
-            const img = await request(app).get(href).set('Host', 'tududi.com');
+        expect(shots.length).toBeGreaterThanOrEqual(18);
+        for (const src of new Set(shots)) {
+            const img = await request(app).get(src).set('Host', 'tududi.com');
             expect(img.status).toBe(200);
         }
     });
@@ -598,7 +700,7 @@ describe('Landing page', () => {
 
     it('serves the new screenshots', async () => {
         for (const img of [
-            'capture-light.png',
+            'capture-close.webp',
             'plan-light.png',
             'today-light.png',
         ]) {
@@ -611,7 +713,7 @@ describe('Landing page', () => {
 
     it('compares Cloud with Todoist, TickTick and Notion, not self-hosting', async () => {
         const res = await request(app).get('/').set('Host', 'tududi.com');
-        const at = res.text.indexOf('class="compare compare-vendors"');
+        const at = res.text.indexOf('<table class="compare">');
         expect(at).toBeGreaterThan(-1);
         const table = res.text.slice(
             at,
@@ -650,19 +752,28 @@ describe('Landing page', () => {
         expect(res.text).toContain('href="/contact"');
     });
 
-    it('flags the Cloud card rather than the self-host one', async () => {
+    it('has one price card, and it owns the register link', async () => {
         const res = await request(app).get('/').set('Host', 'tududi.com');
         const pricing = res.text.slice(
             res.text.indexOf('<section id="pricing"'),
             res.text.indexOf('<section id="faq"')
         );
-
-        // One card, and it owns the register link. With no second card there
-        // is nothing to flag "most popular" against, so the flag is gone too.
         expect(pricing).toContain('https://app.tududi.com/register');
-        expect(pricing).not.toContain('plan-flag');
-        expect(pricing.match(/class="plan /g)).toHaveLength(1);
-        expect(pricing).not.toContain('plan-utility');
+        expect(pricing.match(/class="price-card"/g)).toHaveLength(1);
+    });
+
+    it('gives every FAQ answer an anchor inside one of the groups', async () => {
+        const res = await request(app).get('/').set('Host', 'tududi.com');
+        const faq = res.text.slice(res.text.indexOf('<section id="faq"'));
+        for (const id of [
+            'faq-trust',
+            'faq-commercial-use',
+            'faq-free-plan',
+            'faq-mcp',
+        ]) {
+            expect(faq).toContain(`id="${id}"`);
+        }
+        expect(faq.match(/data-show="ask:/g)).toHaveLength(4);
     });
 
     it('offers the trial everywhere it sells Cloud once trials are on', async () => {
@@ -681,19 +792,19 @@ describe('Landing page', () => {
             expect(hero).toContain(
                 'Free for 7 days, no card needed. Then €5 a month'
             );
-            expect(res.text).toContain('Start free trial →');
             expect(res.text).toContain('7-day free trial, no card needed');
             expect(res.text).not.toContain('no trial clock');
             expect(res.text).toContain(
                 'The trial includes the AI assistant with a smaller allowance'
             );
-            const closingOpen = res.text.indexOf('<div class="closing"');
+            const closingOpen = res.text.indexOf('<section class="closing"');
             const closing = res.text.slice(
                 closingOpen,
                 res.text.indexOf('</section>', closingOpen)
             );
             expect(closing).toContain('Try it free for 7 days');
-            expect(closing).toContain('Start free trial');
+            expect(closing).toContain('Start free');
+            expect(res.text).toContain('Trial and work use');
 
             const cloud = await request(app)
                 .get('/cloud')
@@ -735,7 +846,7 @@ describe('Landing page', () => {
         const pricingOpen = res.text.indexOf('<section id="pricing"');
         const cloudCard = res.text.slice(
             pricingOpen,
-            res.text.indexOf('plan-notes', pricingOpen)
+            res.text.indexOf('class="fineprint"', pricingOpen)
         );
         [hero, cloudCard].forEach((region) => {
             expect(region).not.toMatch(/free (account|plan|tier|trial)/i);
@@ -747,7 +858,8 @@ describe('Landing page', () => {
         expect(cloudCard).toMatch(/€50/);
         expect(res.text).toContain('Is there a free plan or a trial');
         expect(res.text).not.toContain('The trial includes the AI assistant');
-        expect(res.text).not.toContain('Start free trial');
+        expect(res.text).not.toContain('Start free');
+        expect(res.text).not.toContain('Trial and work use');
 
         // Nothing on the page offers a free self-hosted way round the price.
         expect(res.text).not.toMatch(/free, if you run the server yourself/i);
@@ -1096,10 +1208,9 @@ describe('Landing page', () => {
     });
 
     describe('with Cloud open', () => {
-        it('says who the hero is for, not that Cloud exists', async () => {
+        it('says what tududi is for, not that Cloud exists', async () => {
             const res = await request(app).get('/').set('Host', 'tududi.com');
-            expect(res.text).toContain('data-testid="hero-badge"');
-            expect(res.text).toContain('For busy people, nothing to install');
+            expect(res.text).toContain('Look at it by project, by week');
             expect(res.text).not.toContain('tududi Cloud is now open');
             expect(res.text).not.toContain('data-testid="cloud-open-badge"');
         });
@@ -1130,13 +1241,11 @@ describe('Landing page', () => {
             expect(res.text).not.toContain('left:-9999px');
         });
 
-        it('offers news and updates in the signup section', async () => {
+        it('offers news and updates by email in the footer', async () => {
             const res = await request(app).get('/').set('Host', 'tududi.com');
-            const section = res.text.slice(
-                res.text.indexOf('<section class="waitlist"')
-            );
-            expect(section).toContain('News and updates by email');
-            expect(section).toContain('only to send news and updates');
+            const footer = res.text.slice(res.text.indexOf('<footer'));
+            expect(footer).toContain('action="/waitlist"');
+            expect(footer).toContain('No spam, unsubscribe any time.');
         });
 
         it('confirms a news signup, not a waitlist place', async () => {
@@ -1187,7 +1296,14 @@ describe('Landing page', () => {
                 expect(catalog.plan.steps[step].title).toBeTruthy();
                 expect(catalog.plan.steps[step].points).toHaveLength(3);
             });
-            expect(catalog.plan.stepLabel).toContain('{{n}}');
+            expect(catalog.home.sample.today).toBeTruthy();
+            // The answers name tasks on the building, word for word.
+            const { sample, ai } = catalog.home;
+            expect(ai.answer1Html).toContain(sample.windows);
+            expect(ai.answer1Html).toContain(sample.construction);
+            expect(ai.answer1Html.toLowerCase()).toContain(
+                sample.drawings.toLowerCase()
+            );
             expect(catalog.features.cards.planMyDay.title).toBeTruthy();
             expect(catalog.features.cards.dueDates).toBeUndefined();
         });

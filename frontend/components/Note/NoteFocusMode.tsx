@@ -97,7 +97,7 @@ const NoteFocusMode: React.FC<NoteFocusModeProps> = ({
 
     return ReactDOM.createPortal(
         <div
-            className={`fixed inset-0 z-[60] flex flex-col bg-white dark:bg-gray-900 transition-opacity duration-200 ${notePhoto ? 'bg-cover bg-center [--note-tint:rgb(255_255_255/0.75)] dark:[--note-tint:rgb(17_24_39/0.75)]' : ''}`}
+            className={`fixed inset-0 z-[60] flex flex-col bg-white dark:bg-gray-900 transition-opacity duration-200 ${notePhoto ? 'bg-cover bg-center [--note-tint:rgb(255_255_255/0.75)] dark:[--note-tint:rgb(var(--tt-gray-900)/0.75)]' : ''}`}
             style={backgroundStyle}
             data-testid="note-focus-mode"
         >

@@ -55,6 +55,7 @@ Read shared access through `permissionSources`, never `Permission` alone: group 
 | **CalDAVCalendar**, **CalDAVRemoteCalendar**, **CalDAVSyncState**, **CalDAVOccurrenceOverride** | `caldav_*.js` | CalDAV server and sync (see [CalDAV](11-caldav-sync.md)) |
 | **CalendarToken** | `calendar_token.js` | External calendar OAuth tokens |
 | **BillingAccount**, **BillingEvent**, **UsageCounter** | `billing_account.js`, `billing_event.js`, `usage_counter.js` | Subscriptions, webhook events and metered usage (see [Hosted Mode](17-hosted-mode.md)) |
+| **ChurnCounter** | `churn_counter.js` | Anonymous daily totals of erased accounts, for the churn report (see [Hosted Mode](17-hosted-mode.md)) |
 | **WaitlistSubscriber** | `waitlist_subscriber.js` | Release-notes signups from the marketing page (formerly the Cloud waitlist) |
 | **RateLimit** | `rate_limit.js` | Shared rate-limit store |
 | **Setting**, **Action** | `setting.js`, `action.js` | Instance key-value settings; audit trail of share actions (actor, verb, resource, target) |
@@ -753,7 +754,7 @@ The Task model has special fields for recurring tasks:
 // Recurrence pattern
 recurrence_type: 'daily' | 'weekly' | 'monthly' | 'monthly_weekday' | 'monthly_last_day'
 recurrence_interval: 1, 2, 3, ... (every N days/weeks/months)
-recurrence_end_date: Optional end date for series
+recurrence_end_date: Optional last day of the series, included (stored as midnight UTC)
 
 // Relationships
 parent_task_id: Links subtasks to parent task (self-referential)

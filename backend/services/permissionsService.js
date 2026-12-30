@@ -180,10 +180,14 @@ async function getAccess(userId, resourceType, resourceUid) {
         // belong to (#1425).
         let projectId = t.project_id;
         let current = t;
+        const seen = new Set();
         while (!projectId && current.parent_task_id) {
+            if (seen.has(current.parent_task_id)) break;
+            seen.add(current.parent_task_id);
             current = await Task.findOne({
                 where: { id: current.parent_task_id },
                 attributes: [
+                    'uid',
                     'user_id',
                     'project_id',
                     'area_id',
@@ -192,7 +196,17 @@ async function getAccess(userId, resourceType, resourceUid) {
                 raw: true,
             });
             if (!current) break;
-            if (current.user_id === userId) return ACCESS.RW;
+            // Owning a parent task opens someone else's subtask only while
+            // that subtask's owner can still open the parent, as when they
+            // added the subtask to a task shared with them. A task someone
+            // moved under a task of their own gives them nothing.
+            if (
+                current.user_id === userId &&
+                (await getAccess(t.user_id, 'task', current.uid)) !==
+                    ACCESS.NONE
+            ) {
+                return ACCESS.RW;
+            }
             projectId = current.project_id;
         }
 
@@ -307,25 +321,24 @@ async function ownershipOrPermissionWhere(resourceType, userId, cache = null) {
     if (resourceType === 'task' || resourceType === 'note') {
         const sharedProjectUids = await getSharedUidsForUser('project', userId);
 
-        // Get the project IDs for shared projects, and for every project
-        // kept in an area the user owns
+        // Get the project IDs for the user's own projects, shared projects,
+        // and every project kept in an area the user owns. Items other people
+        // add to a project belong in its owner's lists too: getAccess already
+        // gives the owner full access to them.
         const ownedAreaIds = await getOwnedAreaIds(userId);
-        const projectWhere = [];
+        const projectWhere = [{ user_id: userId }];
         if (sharedProjectUids.length > 0) {
             projectWhere.push({ uid: { [Op.in]: sharedProjectUids } });
         }
         if (ownedAreaIds.length > 0) {
             projectWhere.push({ area_id: { [Op.in]: ownedAreaIds } });
         }
-        let sharedProjectIds = [];
-        if (projectWhere.length > 0) {
-            const projects = await Project.findAll({
-                where: { [Op.or]: projectWhere },
-                attributes: ['id'],
-                raw: true,
-            });
-            sharedProjectIds = projects.map((p) => p.id);
-        }
+        const projects = await Project.findAll({
+            where: { [Op.or]: projectWhere },
+            attributes: ['id'],
+            raw: true,
+        });
+        const accessibleProjectIds = projects.map((p) => p.id);
 
         const conditions = [
             { user_id: userId }, // Items owned by user
@@ -335,8 +348,8 @@ async function ownershipOrPermissionWhere(resourceType, userId, cache = null) {
             conditions.push({ uid: { [Op.in]: sharedUids } }); // Items directly shared with user
         }
 
-        if (sharedProjectIds.length > 0) {
-            conditions.push({ project_id: { [Op.in]: sharedProjectIds } }); // Items in shared projects
+        if (accessibleProjectIds.length > 0) {
+            conditions.push({ project_id: { [Op.in]: accessibleProjectIds } }); // Items in owned or shared projects
         }
 
         // Tasks assigned to the caller show up even when they own nothing else

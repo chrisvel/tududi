@@ -40,6 +40,10 @@ const {
     processDeferUntilForStorage,
 } = require('../../../utils/timezone-utils');
 const permissionsService = require('../../../services/permissionsService');
+const {
+    assertOwnerCanFile,
+    leaveParentOnProjectMove,
+} = require('../../../services/placementGuard');
 const { resolveTagsForTransaction } = require('./tagResolver');
 const relationsService = require('../../tasks/relations/service');
 const dailyPlanService = require('../../daily-plan/service');
@@ -111,7 +115,7 @@ const recurrenceInputSchemaProperties = {
     recurrence_end_date: {
         type: 'string',
         description:
-            'Optional end date for the recurrence (ISO 8601 format); omit for indefinite recurrence',
+            'Optional last day of the recurrence, included (ISO 8601 format); omit for indefinite recurrence',
     },
     completion_based: {
         type: 'boolean',
@@ -179,6 +183,18 @@ async function scheduledTaskIds(type, userId, timezone) {
     return tasks.map((task) => task.id);
 }
 
+function assertSupportedFields(tools, toolName, params) {
+    const { properties } = tools.find((t) => t.name === toolName).inputSchema;
+    const unsupportedFields = Object.keys(params).filter(
+        (key) => !(key in properties)
+    );
+    if (unsupportedFields.length > 0) {
+        throw new Error(
+            `Unsupported field(s) for ${toolName}: ${unsupportedFields.join(', ')}`
+        );
+    }
+}
+
 function registerTaskTools(server, context, tools) {
     // 1. list_tasks - List tasks with filtering
     tools.push({
@@ -225,6 +241,7 @@ function registerTaskTools(server, context, tools) {
             },
         },
         handler: async (params) => {
+            assertSupportedFields(tools, 'list_tasks', params);
             const whereClause =
                 await permissionsService.ownershipOrPermissionWhere(
                     'task',
@@ -459,6 +476,7 @@ function registerTaskTools(server, context, tools) {
             required: ['name'],
         },
         handler: async (params) => {
+            assertSupportedFields(tools, 'create_task', params);
             // Validate project access before creating task
             const resolvedProjectId = params.project_id
                 ? await validateProjectAccess(params.project_id, context.userId)
@@ -724,14 +742,7 @@ function registerTaskTools(server, context, tools) {
             required: ['id'],
         },
         handler: async (params) => {
-            const unsupportedFields = Object.keys(params).filter(
-                (key) => !(key in updateTaskProperties)
-            );
-            if (unsupportedFields.length > 0) {
-                throw new Error(
-                    `Unsupported field(s) for update_task: ${unsupportedFields.join(', ')}`
-                );
-            }
+            assertSupportedFields(tools, 'update_task', params);
 
             const task = await findTaskByIdentifier(params.id);
 
@@ -815,6 +826,8 @@ function registerTaskTools(server, context, tools) {
                     context.userId
                 );
             }
+            await assertOwnerCanFile(task, context.userId, updates);
+            await leaveParentOnProjectMove(task, updates);
             if (params.assigned_to !== undefined) {
                 updates.assigned_to = await validateAssignee(
                     params.assigned_to,
@@ -902,7 +915,8 @@ function registerTaskTools(server, context, tools) {
                 validateDeferUntilAndDueDate(
                     finalDeferUntil,
                     finalDueDate,
-                    recurringParentEndDate
+                    recurringParentEndDate,
+                    context.user.timezone
                 );
             }
 

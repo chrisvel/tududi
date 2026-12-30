@@ -846,6 +846,7 @@
     "sidebarNoCollaborators": "Fără colaboratori",
     "sidebarSectionDescription": "Afișează secțiunea {{name}} în bara laterală.",
     "sidebarShowItem": "Afișează {{name}}",
+    "colorMode": "Mod",
     "systemMode": "Sistem",
     "telegram": {
       "botName": "Numele botului:"
@@ -2721,11 +2722,10 @@
     "readOnlyBanner": "Perioada de probă s-a încheiat, așa că datele tale sunt doar pentru citire. Abonează-te pentru a folosi în continuare tududi sau exportă-ți datele. Contul va fi șters pe {{date}}.",
     "lockedAi": "Asistentul AI face parte din planul plătit.",
     "lockedPublicNotes": "Linkurile publice către notițe fac parte din planul plătit.",
-    "lockedMembers": "Adăugarea de membri face parte din planul plătit.",
     "trialEnded": "Perioada de probă s-a încheiat",
     "onTrial": "Folosești perioada de probă gratuită",
     "readOnlyUntil": "Datele tale sunt doar pentru citire până pe {{date}}, apoi contul este șters. Abonează-te pentru a folosi în continuare tududi Cloud.",
-    "trialIncludes": "Perioada de probă se încheie pe {{date}}. Asistentul AI, notițele publice și adăugarea de membri se deblochează când te abonezi.",
+    "trialIncludes": "Perioada de probă se încheie pe {{date}}. Perioada de probă include asistentul AI cu o limită mai mică și un membru pe care îl poți adăuga. Linkurile publice către notițe se deblochează după ce te abonezi.",
     "backToApp": "Înapoi la tududi",
     "trialBanner": "Perioadă de probă gratuită, zile rămase: {{count}}",
     "trialLock": {
@@ -2735,7 +2735,8 @@
     "whoFor": "Pentru cine este?",
     "justMe": "Doar eu (Pro)",
     "teamOf": "O echipă de până la {{seats}} persoane",
-    "perSeat": "{{price}} de persoană pe lună, {{seats}} locuri inclusiv tu"
+    "perSeat": "{{price}} de persoană pe lună, {{seats}} locuri inclusiv tu",
+    "nextPrice": "Din {{date}} prețul pe persoană devine {{monthly}} pe lună sau {{annual}} pe an. Abonează-te înainte ca să păstrezi prețul de azi cât timp rămâi abonat."
   },
   "demo": {
     "opening": "Deschiderea demo-ului...",
@@ -2968,7 +2969,23 @@
     },
     "durationMinutes": "{{minutes}} min",
     "durationHours": "{{hours}} h",
-    "durationHoursMinutes": "{{hours}} h {{minutes}} min"
+    "durationHoursMinutes": "{{hours}} h {{minutes}} min",
+    "firstThings": {
+      "kicker": "Un nou început",
+      "title": "Ce ai în minte?",
+      "subtitle": "Scrie câte un lucru pe rând și apasă Enter după fiecare. Ajung în planul tău de azi, iar le poți ordona mai târziu.",
+      "inputLabel": "Ceva ce ai în minte",
+      "placeholderMore": "Altceva?",
+      "hintSyntax": "Încearcă „Sună la dentist #acasă” sau „Fă bugetul +Muncă”.",
+      "promptWork": "Ceva de la muncă",
+      "promptHome": "Ceva de acasă",
+      "promptPutOff": "Lucrul pe care tot îl amâni",
+      "notToday": "Rămâne în afara zilei de azi: e pentru altă zi",
+      "remove": "Elimină",
+      "submit": "Adaugă la azi",
+      "adding": "Se adaugă...",
+      "error": "Nu s-au putut adăuga. Încearcă din nou."
+    }
   },
   "capture": {
     "add": "Adaugă",

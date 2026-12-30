@@ -1,4 +1,6 @@
-const { Task, Project, Tag } = require('../../models');
+const request = require('supertest');
+const app = require('../../app');
+const { Task, Project, Tag, sequelize } = require('../../models');
 const { createTestUser } = require('../helpers/testUtils');
 const {
     getTaskMetrics,
@@ -298,5 +300,118 @@ describe('Task Metrics Someday Exclusion', () => {
 
         expect(inProgressNames).not.toContain('Someday In Progress');
         expect(inProgressNames).toContain('Regular In Progress');
+    });
+});
+
+describe('Task Metrics Open Task Counts', () => {
+    let user;
+
+    const createTaskPerStatus = async () => {
+        for (const [name, status] of Object.entries(Task.STATUS)) {
+            await Task.create({ name, status, user_id: user.id });
+        }
+    };
+
+    beforeEach(async () => {
+        user = await createTestUser({ email: 'open-counts@example.com' });
+    });
+
+    it('excludes done, archived and cancelled tasks from total_open_tasks', async () => {
+        await createTaskPerStatus();
+
+        const metrics = await getTaskMetrics(user.id, 'UTC');
+
+        // not_started, in_progress, waiting and planned
+        expect(metrics.total_open_tasks).toBe(4);
+    });
+
+    it('excludes done, archived and cancelled tasks from tasks_pending_over_month', async () => {
+        await createTaskPerStatus();
+        await sequelize.query(
+            'UPDATE tasks SET created_at = :createdAt WHERE user_id = :userId',
+            {
+                replacements: { createdAt: dayFromNow(-31), userId: user.id },
+            }
+        );
+
+        const metrics = await getTaskMetrics(user.id, 'UTC');
+
+        expect(metrics.tasks_pending_over_month).toBe(4);
+    });
+});
+
+describe('Task Metrics Recurring Completions', () => {
+    let user;
+    let agent;
+
+    const createDaily = (overrides = {}) =>
+        Task.create({
+            name: 'Daily',
+            user_id: user.id,
+            status: Task.STATUS.NOT_STARTED,
+            recurrence_type: 'daily',
+            recurrence_interval: 1,
+            due_date: new Date(),
+            ...overrides,
+        });
+
+    const complete = async (task) => {
+        const response = await agent
+            .patch(`/api/task/${task.uid}`)
+            .send({ status: Task.STATUS.DONE });
+        expect(response.status).toBe(200);
+        await task.reload();
+    };
+
+    const expectCompletedToday = async (count) => {
+        const metrics = await getTaskMetrics(user.id, 'UTC');
+        expect(metrics.tasks_completed_today_count).toBe(count);
+        expect(metrics.weekly_completions.at(-1).count).toBe(count);
+    };
+
+    beforeEach(async () => {
+        user = await createTestUser({ email: 'recurring-metrics@example.com' });
+        await user.update({ timezone: 'UTC' });
+        agent = request.agent(app);
+        await agent
+            .post('/api/login')
+            .send({ email: user.email, password: 'password123' });
+    });
+
+    it('counts the last occurrence of a series once', async () => {
+        const task = await createDaily({ recurrence_end_date: new Date() });
+
+        await complete(task);
+
+        expect(task.status).toBe(Task.STATUS.DONE);
+        await expectCompletedToday(1);
+    });
+
+    it('counts an overdue occurrence and the last one, completed the same day, as two', async () => {
+        const task = await createDaily({
+            due_date: dayFromNow(-1),
+            recurrence_end_date: new Date(),
+        });
+
+        await complete(task);
+        expect(task.status).toBe(Task.STATUS.NOT_STARTED);
+        await complete(task);
+
+        expect(task.status).toBe(Task.STATUS.DONE);
+        await expectCompletedToday(2);
+    });
+
+    it('counts one-off tasks next to the last occurrence of a series', async () => {
+        const task = await createDaily({ recurrence_end_date: new Date() });
+        const oneOff = await Task.create({
+            name: 'One-off',
+            user_id: user.id,
+            status: Task.STATUS.NOT_STARTED,
+        });
+
+        await complete(task);
+        await complete(oneOff);
+
+        await expectCompletedToday(2);
     });
 });

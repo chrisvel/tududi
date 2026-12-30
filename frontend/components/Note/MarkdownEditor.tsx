@@ -80,10 +80,10 @@ const baseEditorTheme = EditorView.theme({
     '.cm-line': { padding: '0 2px' },
     '.cm-scroller': { fontFamily: 'inherit', overflow: 'visible' },
     '.cm-selectionBackground': {
-        backgroundColor: 'rgba(59, 130, 246, 0.25) !important',
+        backgroundColor: 'rgb(var(--tt-blue-500) / 0.25) !important',
     },
     '&.cm-focused .cm-selectionBackground': {
-        backgroundColor: 'rgba(59, 130, 246, 0.35) !important',
+        backgroundColor: 'rgb(var(--tt-blue-500) / 0.35) !important',
     },
     '.cm-cursor, .cm-dropCursor': { borderLeftWidth: '2px' },
 });

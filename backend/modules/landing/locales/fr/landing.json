@@ -3,6 +3,8 @@
     "langSwitcherLabel": "Changer de langue",
     "langSwitcherCurrent": "Langue : {{name}}",
     "description": "tududi est un système de gestion de vie pour le travail, la maison et la famille. Planifiez, suivez vos habitudes, partagez. Essai gratuit de tududi Cloud.",
+    "shareTitle": "Chaque projet, chaque personne et chaque échéance sous un même toit | tududi",
+    "shareDescription": "Projets, personnes et échéances au même endroit, pour une entreprise ou une famille. Planifiez la journée, partagez un projet, confiez une tâche. Essai gratuit, sans carte.",
     "title": "tududi : système de gestion de vie serein pour gens pressés"
   },
   "nav": {
@@ -18,51 +20,34 @@
   },
   "hero": {
     "ctaDemo": "Essayer la démo en direct",
-    "demoNote": "Une véritable instance hébergée, remplie de données d'exemple, partagée et réinitialisée régulièrement",
     "screenshotAlt": "L'interface de tududi, affichant la vue Aujourd'hui et ses tâches planifiées",
     "cloudNote": "Aucun serveur à configurer. Mensuel ou annuel, résiliable à tout moment.",
     "ctaPrimary": "Commencer maintenant",
-    "lede": "Notez tout, planifiez la journée avec l’IA autour de votre agenda, et gardez domaines, objectifs, projets, notes et habitudes dans un seul système. Créez un compte Cloud en une minute.",
-    "titleLine1": "La productivité en toute simplicité",
-    "titleLine2": "",
     "ctaTrial": "Commencez votre essai gratuit de {{days}} jours",
-    "cloudNoteTrial": "Gratuit pendant {{days}} jours, sans carte bancaire. Ensuite, au mois ou à l'année, résiliable à tout moment.",
-    "badge": "Pour les gens occupés, rien à installer"
+    "cloudNoteTrial": "Gratuit pendant {{days}} jours, sans carte bancaire. Ensuite, au mois ou à l'année, résiliable à tout moment."
   },
   "proof": {
     "stars": "étoiles sur GitHub",
     "languages": "{{count}} langues",
-    "dockerPulls": "téléchargements Docker",
     "discord": "membres sur Discord",
     "minute": "Configuré en une minute",
     "guarantee": "Garantie satisfait ou remboursé 14 jours"
   },
   "press": {
     "featuredIn": "Ils en parlent",
-    "eyebrow": "Presse",
-    "title": "Ne nous croyez pas sur parole",
-    "sub": "Ce que les testeurs ont écrit après avoir utilisé tududi eux-mêmes.",
     "readLink": "Lire l'article"
   },
   "ai": {
-    "kicker": "IA & MCP",
     "cards": {
       "capture": {
-        "title": "Capturez et cherchez depuis la conversation",
         "body": "Ajoutez, retrouvez et terminez des tâches sans quitter la conversation."
       },
       "dataStays": {
-        "body": "La connexion MCP va directement à votre propre instance tududi, sur Cloud ou sur votre propre serveur. Rien ne transite par un tiers.",
-        "title": "Elle parle à votre instance"
-      },
-      "openProtocol": {
-        "title": "Protocole ouvert, aucune dépendance",
-        "body": "Construit sur le Model Context Protocol ouvert. Fonctionne avec Claude et les autres clients MCP."
+        "body": "La connexion MCP va directement à votre propre instance tududi, sur Cloud ou sur votre propre serveur. Rien ne transite par un tiers."
       }
     },
     "footnoteClients": "Cela fonctionne pareil avec Cursor, Windsurf, Cline et tout autre client MCP.",
     "footnoteDocsLink": "Lire la documentation MCP →",
-    "assistantTitle": "Assistant IA",
     "assistantLede": "Une couche séparée et optionnelle qui lit vos données et vous renvoie des résumés en langage clair. Compatible avec tout fournisseur compatible OpenAI, y compris auto-hébergé comme Ollama.",
     "assistantCards": {
       "task": {
@@ -83,49 +68,12 @@
       }
     },
     "demo": {
-      "answer1Html": "Commencez par <strong>Déployer la migration de facturation</strong>. Elle est due aujourd'hui, et trois tâches dans <strong>Paiements</strong> attendent derrière elle.",
-      "answer2Html": "Fait. <strong>Revoir la maquette de refonte</strong> est maintenant due vendredi, et <strong>Débloquer la file Paiements</strong> se trouve dans le projet Paiements, dû aujourd'hui.",
       "ask1": "Sur quoi devrais-je me concentrer aujourd'hui, et quelque chose prend-il du retard ?",
-      "ask2": "Déplace la revue de la refonte à vendredi et ajoute une tâche pour débloquer Paiements.",
-      "badge": "tududi MCP",
-      "caption": "Un exemple de session. Votre agent se connecte directement à votre propre instance via MCP.",
-      "composer": "Répondre à Claude…",
-      "groupTitle": "À savoir",
-      "rows": {
-        "habit": {
-          "label": "Série en péril",
-          "text": "Revue du matin, 12 jours de suite, pas encore enregistrée aujourd'hui"
-        },
-        "overdue": {
-          "label": "En retard",
-          "text": "2 tâches dans Maison, la plus ancienne depuis 6 jours"
-        },
-        "stalled": {
-          "label": "À l'arrêt",
-          "text": "Refonte du site, aucune activité depuis 11 jours"
-        }
-      },
-      "toolLabel": "A utilisé tududi",
-      "windowTitle": "Claude Desktop"
+      "caption": "Un exemple de session. Votre agent se connecte directement à votre propre instance via MCP."
     },
-    "footnoteIncluded": "MCP est inclus avec tududi Cloud, et avec chaque instance auto-hébergée.",
-    "ledeHtml": "tududi propose un serveur MCP exposant <strong>{{tools}} outils</strong>, couvrant les tâches, projets, domaines, objectifs, habitudes, notes, personnes, tags, vues, la boîte de réception, la recherche et les métriques. Connectez Claude ou tout agent compatible MCP directement à votre propre instance, qu'il s'agisse de votre compte Cloud ou d'un serveur que vous gérez vous-même. La connexion va vers votre instance plutôt que par un relais intermédiaire, une différence structurelle que Todoist et Notion ne peuvent pas offrir, quoi qu'ils promettent.",
-    "titleLine1": "Un vrai système",
-    "titleLine2": "que votre agent IA peut réellement utiliser"
+    "footnoteIncluded": "MCP est inclus avec tududi Cloud, et avec chaque instance auto-hébergée."
   },
   "features": {
-    "eyebrow": "Fonctionnalités",
-    "title": "Un système complet pour une vie organisée",
-    "showAll": "Afficher les {{count}} fonctionnalités",
-    "preview": "Aperçu",
-    "closePreview": "Fermer l'aperçu",
-    "groups": {
-      "planDay": "Noter & planifier",
-      "planFocus": "Planifier & se concentrer",
-      "tasksProjects": "Tâches & projets",
-      "accessAnywhere": "Accès partout",
-      "privacyCollab": "Confidentialité & collaboration"
-    },
     "cards": {
       "capture": {
         "title": "Une zone pour tout",
@@ -231,22 +179,17 @@
         "title": "Collaboration sur les projets",
         "body": "Partagez vos projets avec des droits d'accès fins - lecture seule ou lecture-écriture."
       }
-    },
-    "sub": "tududi combine objectifs, projets, tâches, notes et vues intelligentes en un seul système calme et concentré. Laissez-nous le gérer pour vous, ou gérez-le vous-même si vous préférez."
+    }
   },
   "pricing": {
     "eyebrow": "Tarifs",
-    "title": "Payez pour vous, ou pour votre équipe",
-    "mostPopular": "LE PLUS CHOISI",
     "earlyBird": "LANCEMENT",
     "perYear": "/an par personne",
     "plans": {
       "cloud": {
         "name": "Cloud",
-        "soloName": "Pro",
         "or": "ou",
         "launchNote": "Tarif annuel early bird, conservé tant que vous restez abonné.",
-        "action": "Commencer →",
         "features": [
           "Opérationnel en une minute, sans serveur à configurer",
           "Tâches, projets et notes illimités, plus les pièces jointes",
@@ -256,12 +199,10 @@
           "Exportez tout à tout moment, supprimez votre compte vous-même"
         ],
         "priceNote": "Tout est inclus. Résiliez à tout moment.",
-        "actionTrial": "Commencer l'essai gratuit →",
         "priceNoteTrial": "{{days}} jours gratuits, sans carte bancaire. Résiliable à tout moment.",
         "trialNote": "L'essai comprend l'assistant IA avec un quota réduit et un membre que vous pouvez ajouter. Les liens publics vers les notes s'ouvrent dès que vous vous abonnez."
       },
       "team": {
-        "name": "Équipe",
         "perPersonMonth": "/mois par personne",
         "perPersonYear": "/an par personne",
         "sizes": "Disponible en tailles de {{sizes}} places, vous compris. Une équipe de 5 coûte {{example}} par mois.",
@@ -319,15 +260,10 @@
     "inputLabel": "Adresse e-mail"
   },
   "signup": {
-    "note": "Nous conservons votre adresse et la date à laquelle vous l’avez donnée, uniquement pour vous envoyer des actualités et nouveautés. Nous ne la partageons jamais.",
     "joined": "Vous êtes inscrit. Les actualités et nouveautés arriveront par e-mail."
   },
   "langs": {
     "heading": "L'application tududi est disponible en {{count}} langues dans le monde"
-  },
-  "community": {
-    "title": "Rejoignez la communauté tududi",
-    "sub": "Échangez avec les autres utilisateurs de tududi, obtenez de l'aide et suivez les nouveautés"
   },
   "footer": {
     "colProduct": "Produit",
@@ -350,11 +286,6 @@
     "body": "Nous utilisons des cookies pour améliorer votre expérience sur ce site. Ils ne sont déposés que si vous les acceptez.",
     "accept": "Accepter",
     "decline": "Refuser"
-  },
-  "js": {
-    "showFewer": "Afficher moins",
-    "copy": "Copier",
-    "copied": "Copié"
   },
   "faq": {
     "items": {
@@ -380,7 +311,7 @@
         "q": "Puis-je utiliser tududi au travail, ou dans mon entreprise ?"
       },
       "maintained": {
-        "a": "Oui. Il est développé principalement par un mainteneur, avec des contributions de la communauté, et les versions sortent régulièrement. Chaque version est listée sur la page des releases GitHub, accessible depuis le Changelog dans le menu ci-dessus, afin que vous puissiez juger du rythme par vous-même plutôt que sur parole. Le développement se fait en public : des tickets, une feuille de route publique, et un Discord où les questions trouvent réponse.",
+        "a": "Oui. Il est développé principalement par un mainteneur, avec des contributions de la communauté, et les versions sortent régulièrement. Chaque version est listée sur la page des releases GitHub, afin que vous puissiez juger du rythme par vous-même plutôt que sur parole. Le développement se fait en public : des tickets, une feuille de route publique, et un Discord où les questions trouvent réponse.",
         "linkLabel": "Voir toutes les versions",
         "q": "tududi est-il activement maintenu ?"
       },
@@ -397,14 +328,7 @@
         "a": "Vous n'avez pas à nous croire sur parole. tududi est open source : chacun peut lire exactement comment il traite vos données. Sur Cloud, tout ce que vous y mettez reste à vous : exportez-le en un seul fichier à tout moment, supprimez votre compte vous-même, et il y a une garantie satisfait ou remboursé de 14 jours si cela ne vous convient pas."
       }
     },
-    "eyebrow": "FAQ",
-    "groups": {
-      "managed": "IA, MCP et Cloud",
-      "project": "Licence et projet"
-    },
-    "permalink": "Lien vers cette réponse",
-    "sub": "La licence, l'IA, et ce qu'il advient de vos données. S'il manque quelque chose, demandez sur Discord.",
-    "title": "Des questions qui méritent une réponse avant de vous engager"
+    "sub": "La licence, l'IA, et ce qu'il advient de vos données. S'il manque quelque chose, demandez sur Discord."
   },
   "cloud": {
     "ctaPricing": "Voir le prix",
@@ -460,12 +384,9 @@
     "pricingSubTrial": "Essayez gratuitement pendant {{days}} jours, sans carte bancaire. Ensuite tout est inclus, résiliable quand vous voulez."
   },
   "finalCta": {
-    "primary": "Commencer",
     "secondary": "Voir les prix",
     "sub": "Nous gérons le serveur, les mises à jour et les sauvegardes. Vous avez le système, et une garantie de remboursement de 14 jours si cela ne vous convient pas.",
-    "title": "Organisez-vous en une minute",
-    "subTrial": "Nous gérons le serveur, les mises à jour et les sauvegardes. Essayez gratuitement pendant {{days}} jours, sans carte.",
-    "primaryTrial": "Commencer l'essai gratuit"
+    "subTrial": "Nous gérons le serveur, les mises à jour et les sauvegardes. Essayez gratuitement pendant {{days}} jours, sans carte."
   },
   "contact": {
     "title": "Nous contacter",
@@ -482,7 +403,6 @@
     "eyebrow": "Planifier la journée",
     "title": "D’une idée qui passe à une journée bouclée",
     "sub": "Notez les choses dès qu’elles surgissent, planifiez la journée autour de vos réunions avec l’IA, puis avancez bloc par bloc.",
-    "stepLabel": "Étape {{n}}",
     "steps": {
       "capture": {
         "title": "Tout noter, avec vos mots",
@@ -516,29 +436,143 @@
       }
     }
   },
-  "pains": {
-    "eyebrow": "La charge mentale",
-    "title": "S'organiser n'est pas le plus dur. S'en souvenir, si.",
-    "sub": "La plupart des applis vous donnent un endroit de plus où taper des choses. Le problème n'a jamais été de taper. C'est de tout porter dans sa tête.",
-    "items": {
-      "oneHead": {
-        "title": "Tout vit dans votre tête",
-        "body": "Le dentiste, l'assurance auto, le cadeau, le formulaire à rendre vendredi. Tout est là-dedans, et rien n'est jamais posé."
-      },
-      "notesApp": {
-        "title": "Une appli de notes n'est pas un système",
-        "body": "Une ligne tapée à minuit, personne ne la lit, vous y compris. Elle défile et l'inquiétude revient une semaine plus tard."
-      },
-      "tooManyApps": {
-        "title": "Une appli pour chaque recoin",
-        "body": "Un agenda ici, une liste là, des rappels sur le téléphone, un tableur pour le déménagement. Cinq endroits où regarder, et celui qu'il vous faut n'est jamais celui qui est ouvert."
-      }
-    },
-    "turn": "Écrivez-le une fois. Donnez-lui une place. Laissez-le quitter votre tête."
-  },
   "notFound": {
     "title": "Page introuvable",
     "lede": "Il n'y a rien à cette adresse. Elle a peut-être été déplacée, ou le lien contient une faute de frappe.",
     "home": "Retour à tududi"
+  },
+  "home": {
+    "title": "Chaque projet, chaque personne et chaque échéance sous un même toit.",
+    "lede": "Regardez-le par projet, par semaine ou par personne. C'est toujours le même immeuble, qu'il abrite une entreprise ou une famille.",
+    "building": {
+      "viewLabel": "Voir par",
+      "projects": "Projets",
+      "quarter": "Le trimestre",
+      "people": "Personnes",
+      "whoLabel": "À qui est l'immeuble",
+      "company": "Une entreprise",
+      "household": "Un foyer",
+      "weeks": "De la semaine {{from}} à la semaine {{to}}",
+      "noteProjects": "Chaque étage est un projet, avec les personnes qui y travaillent et la prochaine chose à faire. Un exemple avec des données fictives.",
+      "noteQuarter": "Chaque fenêtre est une semaine. Elle est allumée tant que le projet dure, et la semaine en cours a le cadre foncé. Dans tududi, c'est la feuille de route. Un exemple avec des données fictives.",
+      "notePeople": "Chacun a sa colonne, quel que soit le projet de la tâche. Un exemple avec des données fictives."
+    },
+    "sample": {
+      "today": "Aujourd'hui",
+      "tomorrow": "Demain",
+      "overdue": "En retard",
+      "upcoming": "À venir",
+      "you": "Vous",
+      "contact": "Contact",
+      "calendar": "calendrier",
+      "inbox": "Boîte de réception",
+      "front": "La porte d'entrée",
+      "basement": "Le sous-sol",
+      "unsorted": "Pas encore trié",
+      "onlyYou": "Rien que vous",
+      "people2": "2 personnes",
+      "people3": "3 personnes",
+      "people4": "4 personnes",
+      "permits": "Rue du Port, permis",
+      "tender": "Rue du Port, appel d'offres",
+      "construction": "Bord de l'eau, chantier",
+      "sales": "Bord de l'eau, ventes",
+      "office": "Emménager dans le nouveau bureau",
+      "fire": "Répondre aux remarques sur la sécurité incendie",
+      "windows": "Valider les échantillons de fenêtres",
+      "priceList": "Tarifs de la phase deux",
+      "meeting": "Réunion de chantier",
+      "parking": "Se renseigner sur les places de parking",
+      "permit": "Permis accordé",
+      "flats": "Les 12 premiers appartements",
+      "couple": "Rappeler le couple",
+      "budget": "Budget de mars",
+      "drawings": "Plans révisés",
+      "walk": "Visite du chantier",
+      "crane": "Autorisation pour la grue",
+      "photos": "Photos de l'appartement témoin",
+      "electrician": "Électricien",
+      "quote": "Devis pour la cage d'escalier",
+      "job": "Travail",
+      "slides": "Diapositives pour la démo",
+      "kitchen": "Rénovation de la cuisine",
+      "chase": "Relancer le plombier",
+      "family": "Famille",
+      "form": "Signer le formulaire de l'école",
+      "dentist": "Dentiste",
+      "gift": "Idée cadeau : un vrai parapluie",
+      "cook": "Cuisiner de nouveau à la maison",
+      "easter": "Pâques à Porto",
+      "hallway": "Peindre le couloir",
+      "lessons": "Cours de portugais",
+      "oldPhotos": "Trier les vieilles photos",
+      "plants": "Arroser les plantes",
+      "alcove": "Mesurer l'alcôve",
+      "books": "Livres de la bibliothèque",
+      "dishwasher": "Vider le lave-vaisselle",
+      "science": "Exposé de sciences",
+      "grandma": "Mamie",
+      "pickup": "Aller chercher Tom",
+      "plumber": "Plombier",
+      "tap": "Réparer le robinet de la cuisine"
+    },
+    "share": {
+      "title": "Chacun a accès aux étages où il travaille. Pas à tout l'immeuble.",
+      "project": {
+        "title": "Partager un projet",
+        "body": "Avec une personne ou tout un groupe, en lecture ou en modification. Tout le reste demeure privé."
+      },
+      "task": {
+        "title": "Confier une tâche",
+        "body": "Attribuez-la et la personne est prévenue. Elle peut l'ouvrir et la terminer, même sans jamais voir le reste du projet."
+      },
+      "guest": {
+        "title": "Inviter des personnes extérieures",
+        "body": "Un invité travaille dans ce que vous partagez avec lui et ne peut pas créer ses propres projets."
+      }
+    },
+    "steps": {
+      "capture": "Noter",
+      "plan": "Planifier",
+      "today": "Aujourd'hui"
+    },
+    "features": {
+      "title": "Tout ce que l'immeuble contient.",
+      "sub": "Les {{count}} fonctionnalités sont dans toutes les formules. Choisissez-en une au bord coloré pour la voir.",
+      "capture": "Noter et planifier",
+      "whole": "Voir l'ensemble",
+      "tasks": "Tâches et projets",
+      "anywhere": "Partout, et en privé"
+    },
+    "ai": {
+      "title": "De l'aide, si vous la demandez.",
+      "sub": "Un assistant dans tududi, ou l'agent que vous utilisez déjà. Les deux sont facultatifs.",
+      "assistant": "L'assistant intégré",
+      "agent": "Votre propre agent",
+      "agentTitle": "Donnez à Claude, ou à un autre agent, une clé de votre immeuble.",
+      "agentBody": "tududi a son propre serveur MCP, avec {{tools}} outils pour les tâches, projets, domaines, objectifs, habitudes, notes, personnes et plus encore.",
+      "answer1Html": "Commencez par <strong>Valider les échantillons de fenêtres</strong>. C'est à faire aujourd'hui, et trois tâches de <strong>Bord de l'eau, chantier</strong> attendent derrière. En retard : <strong>Plans révisés</strong>.",
+      "ask2": "Déplace la visite du chantier à vendredi et confie l'autorisation pour la grue à Nikos.",
+      "answer2Html": "C'est fait. <strong>Visite du chantier</strong> : désormais vendredi. <strong>Autorisation pour la grue</strong> : attribué à Nikos."
+    },
+    "sheet": {
+      "title": "Apportez le tableur que vous avez déjà.",
+      "body": "Importez-le, associez les colonnes et vérifiez chaque ligne avant tout enregistrement. Si c'était une erreur, annulez dans les 7 jours."
+    },
+    "pricing": {
+      "title": "Un prix par personne. Toutes les fonctionnalités comprises.",
+      "team": "Une équipe",
+      "monthly": "Par mois",
+      "yearly": "Par an",
+      "howMany": "Combien de personnes, vous compris ?"
+    },
+    "ask": {
+      "title": "Avant d'emménager.",
+      "apps": "Autres applications",
+      "data": "Vos données",
+      "trial": "Essai et usage professionnel",
+      "ai": "IA"
+    },
+    "close": "Ouvrez les portes lundi."
   }
 }

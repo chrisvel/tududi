@@ -34,6 +34,7 @@ import {
 import { useStore } from '../../store/useStore';
 import { TASK_SHEET_CLASS } from '../Task/taskSheet';
 import { openTaskPanel } from '../../store/taskPanelStore';
+import { startVisiblePolling } from '../../utils/visiblePolling';
 const InboxItems: React.FC = () => {
     const { t } = useTranslation();
     const { showSuccessToast, showErrorToast } = useToast();
@@ -154,7 +155,7 @@ const InboxItems: React.FC = () => {
             }
         };
 
-        const pollInterval = setInterval(() => {
+        const stopPolling = startVisiblePolling(() => {
             const currentInboxStore = useStore.getState().inboxStore;
             const currentCount = currentInboxStore.inboxItems.length;
             loadInboxItemsToStore(false, currentCount);
@@ -167,7 +168,7 @@ const InboxItems: React.FC = () => {
         );
 
         return () => {
-            clearInterval(pollInterval);
+            stopPolling();
             window.removeEventListener('forceInboxReload', handleForceReload);
             window.removeEventListener(
                 'inboxItemsUpdated',

@@ -116,6 +116,8 @@ const Register: React.FC = () => {
                     password,
                     // The first emails go out in the language of this form.
                     language: i18n.language,
+                    // Morning emails go out in this zone (see Profile).
+                    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
                     ...(captchaToken ? { captcha_token: captchaToken } : {}),
                 }),
                 credentials: 'include',

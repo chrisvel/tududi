@@ -14,6 +14,7 @@ const EMAILS = {
     deletionWarning: require('./deletionWarning'),
     emptyAccount: require('./emptyAccount'),
     comeBack: require('./comeBack'),
+    nextMorning: require('./nextMorning'),
     notification: require('./notification'),
     contactMessage: require('./contactMessage'),
     feedbackReceived: require('./feedbackReceived'),

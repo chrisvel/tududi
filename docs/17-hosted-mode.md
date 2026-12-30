@@ -86,6 +86,13 @@ someone who signed up only to misuse them.
   running, never-paid trial owner when 3 days are left and again on the last
   day (`billing_accounts.trial_reminder_days`), with or without
   `TUDUDI_REQUIRE_SUBSCRIPTION`.
+- **Price rises are announced.** While `pricing.next` in `config/config.js`
+  (or `TUDUDI_PRICING_JSON`) names a later day, the marketing page, the
+  subscription page and the reminder emails all quote the new price and that
+  subscribing first keeps today's (`services/pricingService.js`). From that
+  day, midnight UTC, the marketing page, the blog and the subscription page
+  show the new price by themselves (`currentPricing`), with no deploy or
+  restart. What Paddle charges is set in Paddle and does not follow.
 - **Then read-only.** With `TUDUDI_REQUIRE_SUBSCRIPTION`, an ended, never-paid
   trial can still `GET` everything (and export) for
   `TUDUDI_TRIAL_READ_ONLY_DAYS`; writes answer `402 TRIAL_ENDED`.
@@ -389,6 +396,14 @@ pages exist on exactly one hostname. On any other host the middleware is a
 no-op. The Free plan limits printed on the page come from the plan catalog,
 so `TUDUDI_PLANS_JSON` changes the copy too.
 
+The homepage (`views/landing.ejs`, `views/partials/home/`) is built from
+switches: a button with `data-set="group:value"` shows the elements whose
+`data-show` lists that pair, and everything is in the HTML from the start. The
+building at the top is sample data, written once per company and household in
+`partials/home/building.ejs` with its words under `home.sample` in each
+catalog. It has its own stylesheet, `partials/home/styles.ejs`; `/cloud`,
+`/contact` and the legal pages use `partials/styles.ejs`.
+
 The page carries its own `Content-Security-Policy` (Google Fonts, Font
 Awesome from cdnjs, Google Analytics, the GitHub API for the star count).
 `node backend/scripts/landing-i18n-check.js` reports locale keys that are
@@ -458,6 +473,25 @@ account's rows go with it when it is erased.
 | Variable | Meaning |
 |---|---|
 | `TUDUDI_VISIT_TRACKING` | `false` stops recording visits and hides the Visits panel. Default on |
+
+## Churn report
+
+`GET /api/churn-report` (`backend/modules/churn-report/`) is a JSON summary for
+a daily check: accounts, trials and paying customers now, and for the last 7
+and 28 complete UTC days, each next to the days before them, signups,
+subscriptions started and canceled, trials that ended unpaid, failed payments,
+deleted accounts, and how many active accounts came back or went quiet. It
+holds totals only: no email, name or id.
+
+It needs `Authorization: Bearer $TUDUDI_CHURN_REPORT_TOKEN`. That token opens
+this report and nothing else, and no user session or API token opens it.
+Without the variable the route answers 404. Use a long random value, such as
+the output of `openssl rand -hex 32`.
+
+Erasing an account removes its billing and visit rows, so on a hosted instance
+the erasure first adds to `churn_counters`: a UTC day, a metric name and a
+number, in the same transaction, with nothing that points at the person.
+Accounts erased before this table existed are not in the report.
 
 ## Deploying on one machine
 

@@ -122,6 +122,20 @@ describe('POST /api/task/:uid/skip-occurrence', () => {
         expect(task.due_date.toISOString().slice(0, 10)).toBe('2030-03-15');
     });
 
+    it('can skip to an occurrence on the recurrence end date', async () => {
+        const task = await createRecurring({
+            recurrence_end_date: new Date('2030-04-15T00:00:00Z'),
+        });
+
+        const response = await agent.post(
+            `/api/task/${task.uid}/skip-occurrence`
+        );
+
+        expect(response.status).toBe(200);
+        await task.reload();
+        expect(task.due_date.toISOString().slice(0, 10)).toBe('2030-04-15');
+    });
+
     it("refuses another user's task", async () => {
         const other = await createTestUser({ email: 'other@example.com' });
         const task = await createRecurring({ user_id: other.id });

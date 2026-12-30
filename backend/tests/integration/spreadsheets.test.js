@@ -6,6 +6,7 @@ const request = require('supertest');
 const app = require('../../app');
 const { Task, Project, Area, Tag, ImportJob } = require('../../models');
 const { createTestUser } = require('../helpers/testUtils');
+const rolesService = require('../../services/rolesService');
 
 const login = async (user) => {
     const agent = request.agent(app);
@@ -380,6 +381,28 @@ describe('Spreadsheet import and export', () => {
             });
             expect(kitchens.parent_task_id).toBe(fitOut.id);
             expect(kitchens.due_date).not.toBeNull();
+        });
+
+        it('needs the create projects capability for new projects and areas', async () => {
+            // The account from beforeEach is the admin, so a second one
+            // becomes the guest.
+            user = await createTestUser({
+                email: `sheets_guest_${Date.now()}@example.com`,
+            });
+            await rolesService.setRole(user.id, 'guest');
+            agent = await login(user);
+            const job = await uploadCsv([
+                'Name,Project,Area',
+                'Task A,Guest Project,Guest Area',
+            ]);
+            const res = await agent
+                .post(`/api/imports/${job.uid}/commit`)
+                .send(optionsFor(job));
+            expect(res.status).toBe(403);
+            expect(await Project.count({ where: { user_id: user.id } })).toBe(
+                0
+            );
+            expect(await Area.count({ where: { user_id: user.id } })).toBe(0);
         });
 
         it('keeps imports private to their owner', async () => {

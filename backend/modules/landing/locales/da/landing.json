@@ -3,6 +3,8 @@
     "langSwitcherLabel": "Skift sprog",
     "langSwitcherCurrent": "Sprog: {{name}}",
     "description": "tududi er et livsstyringssystem til arbejde, hjem og familie. Planlæg dagen, følg vaner og del med andre. Prøv tududi Cloud gratis uden kort.",
+    "shareTitle": "Hvert projekt, hver person og hver deadline under ét tag | tududi",
+    "shareDescription": "Projekter, mennesker og deadlines samlet ét sted, for en virksomhed eller en familie. Planlæg dagen, del et projekt, giv en opgave videre. Prøv gratis uden kort.",
     "title": "tududi: et roligt livsstyringssystem til travle mennesker"
   },
   "nav": {
@@ -18,51 +20,34 @@
   },
   "hero": {
     "ctaDemo": "Prøv live-demoen",
-    "demoNote": "En rigtig hostet instans med eksempeldata, som deles og nulstilles regelmæssigt",
     "screenshotAlt": "tududis brugerflade med I dag-visningen og de planlagte opgaver",
     "cloudNote": "Ingen server at sætte op. Månedlig eller årlig, og du kan opsige når som helst.",
     "ctaPrimary": "Kom i gang nu",
-    "lede": "Fang alt, planlæg dagen med AI omkring din kalender, og hold områder, mål, projekter, noter og vaner i ét system. Opret en Cloud-konto på et minut.",
-    "titleLine1": "Produktivitet gjort enkel",
-    "titleLine2": "",
     "ctaTrial": "Start din gratis prøveperiode på {{days}} dage",
-    "cloudNoteTrial": "Gratis i {{days}} dage, uden betalingskort. Derefter månedligt eller årligt, opsig når som helst.",
-    "badge": "Til travle mennesker, intet at installere"
+    "cloudNoteTrial": "Gratis i {{days}} dage, uden betalingskort. Derefter månedligt eller årligt, opsig når som helst."
   },
   "proof": {
     "stars": "stjerner på GitHub",
     "languages": "{{count}} sprog",
-    "dockerPulls": "Docker-downloads",
     "discord": "Discord-medlemmer",
     "minute": "Sat op på et minut",
     "guarantee": "14 dages pengene-tilbage-garanti"
   },
   "press": {
     "featuredIn": "Omtalt i",
-    "eyebrow": "Presse",
-    "title": "Tag ikke bare vores ord for det",
-    "sub": "Hvad anmeldere skrev, efter selv at have kørt tududi.",
     "readLink": "Læs anmeldelsen"
   },
   "ai": {
-    "kicker": "AI & MCP",
     "cards": {
       "capture": {
-        "title": "Fang og søg fra chatten",
         "body": "Tilføj, find og afslut opgaver uden at forlade samtalen."
       },
       "dataStays": {
-        "body": "MCP-forbindelsen går direkte til din egen tududi-instans, på Cloud eller på din egen server. Intet går via en tredjepart.",
-        "title": "Den taler med din instans"
-      },
-      "openProtocol": {
-        "title": "Åbent protokol, ingen binding",
-        "body": "Bygget på det åbne Model Context Protocol. Virker med Claude og andre MCP-klienter."
+        "body": "MCP-forbindelsen går direkte til din egen tududi-instans, på Cloud eller på din egen server. Intet går via en tredjepart."
       }
     },
     "footnoteClients": "Det samme virker med Cursor, Windsurf, Cline og enhver anden MCP-klient.",
     "footnoteDocsLink": "Læs MCP-dokumentationen →",
-    "assistantTitle": "AI-assistent",
     "assistantLede": "Et separat, valgfrit lag, der læser dine data og skriver opsummeringer tilbage i almindeligt sprog. Virker med enhver OpenAI-kompatibel udbyder, også selvhostede som Ollama.",
     "assistantCards": {
       "task": {
@@ -83,49 +68,12 @@
       }
     },
     "demo": {
-      "answer1Html": "Begynd med <strong>Udgiv faktureringsmigreringen</strong>. Den forfalder i dag, og tre opgaver i <strong>Betalinger</strong> venter bag den.",
-      "answer2Html": "Klar. <strong>Gennemgå redesign-udkast</strong> forfalder nu fredag, og <strong>Fjern blokering af Betalinger-køen</strong> ligger i projektet Betalinger og forfalder i dag.",
       "ask1": "Hvad bør jeg fokusere på i dag, og er noget forsinket?",
-      "ask2": "Flyt redesign-gennemgangen til fredag, og tilføj en opgave for at fjerne blokeringen af Betalinger.",
-      "badge": "tududi MCP",
-      "caption": "En eksempelsession. Din agent forbinder direkte til din egen instans via MCP.",
-      "composer": "Svar Claude…",
-      "groupTitle": "Værd at vide",
-      "rows": {
-        "habit": {
-          "label": "Serie i fare",
-          "text": "Morgengennemgang, 12 dage i træk, ikke logget endnu i dag"
-        },
-        "overdue": {
-          "label": "Forsinket",
-          "text": "2 opgaver i Hjem, den ældste i 6 dage"
-        },
-        "stalled": {
-          "label": "Gået i stå",
-          "text": "Redesign af hjemmesiden, ingen aktivitet i 11 dage"
-        }
-      },
-      "toolLabel": "Brugte tududi",
-      "windowTitle": "Claude Desktop"
+      "caption": "En eksempelsession. Din agent forbinder direkte til din egen instans via MCP."
     },
-    "footnoteIncluded": "MCP følger med tududi Cloud og med hver selvhostet instans.",
-    "ledeHtml": "tududi leverer en MCP-server, der eksponerer <strong>{{tools}} værktøjer</strong>, som dækker opgaver, projekter, områder, mål, vaner, noter, personer, tags, visninger, indbakken, søgning og målinger. Forbind Claude eller enhver MCP-kompatibel agent direkte til din egen instans, uanset om det er din Cloud-konto eller en server, du selv kører. Forbindelsen går til din instans i stedet for via et mellemliggende relæ, en strukturel forskel Todoist og Notion ikke kan tilbyde, uanset hvad de lover.",
-    "titleLine1": "Et rigtigt system",
-    "titleLine2": "din AI-agent faktisk kan bruge"
+    "footnoteIncluded": "MCP følger med tududi Cloud og med hver selvhostet instans."
   },
   "features": {
-    "eyebrow": "Funktioner",
-    "title": "Et komplet system til et organiseret liv",
-    "showAll": "Vis alle {{count}} funktioner",
-    "preview": "Forhåndsvis",
-    "closePreview": "Luk forhåndsvisning",
-    "groups": {
-      "planDay": "Fang & planlæg",
-      "planFocus": "Planlæg & fokusér",
-      "tasksProjects": "Opgaver & projekter",
-      "accessAnywhere": "Adgang overalt",
-      "privacyCollab": "Privatliv & samarbejde"
-    },
     "cards": {
       "capture": {
         "title": "Én boks til alt",
@@ -231,22 +179,17 @@
         "title": "Samarbejde om projekter",
         "body": "Del projekter med detaljerede rettigheder - kun læsning eller læsning og skrivning."
       }
-    },
-    "sub": "tududi kombinerer mål, projekter, opgaver, noter og smarte visninger i ét roligt, fokuseret system. Lad os drive det for dig, eller driv det selv, hvis du foretrækker det."
+    }
   },
   "pricing": {
     "eyebrow": "Priser",
-    "title": "Betal for dig selv eller for dit team",
-    "mostPopular": "MEST VALGTE",
     "earlyBird": "LANCERINGSPRIS",
     "perYear": "/år pr. person",
     "plans": {
       "cloud": {
         "name": "Cloud",
-        "soloName": "Pro",
         "or": "eller",
         "launchNote": "Early bird-årspris, din så længe du forbliver abonnent.",
-        "action": "Kom i gang →",
         "features": [
           "Kørende på et minut, uden server at sætte op",
           "Ubegrænsede opgaver, projekter og noter, plus vedhæftninger",
@@ -256,12 +199,10 @@
           "Eksporter alt når som helst, slet din konto selv"
         ],
         "priceNote": "Alt inkluderet. Opsig når som helst.",
-        "actionTrial": "Prøv gratis →",
         "priceNoteTrial": "{{days}} dage gratis, uden betalingskort. Opsig når som helst.",
         "trialNote": "Prøveperioden har AI-assistenten med en mindre kvote og ét medlem, du kan tilføje. Offentlige notelinks åbnes, når du abonnerer."
       },
       "team": {
-        "name": "Team",
         "perPersonMonth": "/måned pr. person",
         "perPersonYear": "/år pr. person",
         "sizes": "Fås i størrelser på {{sizes}} pladser, inklusive dig. Et team på 5 koster {{example}} om måneden.",
@@ -319,15 +260,10 @@
     "inputLabel": "E-mailadresse"
   },
   "signup": {
-    "note": "Vi gemmer din adresse og datoen, du gav den, kun for at sende nyheder og opdateringer. Vi deler den aldrig.",
     "joined": "Du er tilmeldt. Nyheder og opdateringer kommer på e-mail."
   },
   "langs": {
     "heading": "Tilgængelig på {{count}} sprog verden over"
-  },
-  "community": {
-    "title": "Bliv en del af tududi-fællesskabet",
-    "sub": "Tal med andre tududi-brugere, få hjælp og hold dig opdateret"
   },
   "footer": {
     "colProduct": "Produkt",
@@ -350,11 +286,6 @@
     "body": "Vi bruger cookies til at forbedre din oplevelse på denne hjemmeside. De sættes kun, hvis du accepterer.",
     "accept": "Accepter",
     "decline": "Afvis"
-  },
-  "js": {
-    "showFewer": "Vis færre",
-    "copy": "Kopiér",
-    "copied": "Kopieret"
   },
   "faq": {
     "items": {
@@ -380,7 +311,7 @@
         "q": "Kan jeg bruge tududi på arbejdet, eller i min virksomhed?"
       },
       "maintained": {
-        "a": "Ja. Det udvikles primært af én maintainer, med bidrag fra fællesskabet, og det udgives ofte. Hver version er listet på GitHubs udgivelsesside, linket fra ændringsloggen i menuen ovenfor, så du selv kan bedømme tempoet i stedet for at tage vores ord for det. Udviklingen sker offentligt: sager, en offentlig køreplan, og en Discord, hvor spørgsmål bliver besvaret.",
+        "a": "Ja. Det udvikles primært af én maintainer, med bidrag fra fællesskabet, og det udgives ofte. Hver version er listet på GitHubs udgivelsesside, så du selv kan bedømme tempoet i stedet for at tage vores ord for det. Udviklingen sker offentligt: sager, en offentlig køreplan, og en Discord, hvor spørgsmål bliver besvaret.",
         "linkLabel": "Se alle udgivelser",
         "q": "Bliver tududi aktivt vedligeholdt?"
       },
@@ -397,14 +328,7 @@
         "a": "Du behøver ikke tage os på ordet. tududi er open source, så alle kan læse præcis, hvordan det håndterer dine data. På Cloud forbliver alt, du lægger ind, dit: eksportér det som én fil når som helst, slet selv din konto, og der er 14 dages pengene-tilbage-garanti, hvis det viser sig ikke at passe dig."
       }
     },
-    "eyebrow": "FAQ",
-    "groups": {
-      "managed": "AI, MCP & Cloud",
-      "project": "Licens & projekt"
-    },
-    "permalink": "Link til dette svar",
-    "sub": "Licensen, AI'en, og hvad der sker med dine data. Hvis noget mangler, spørg på Discord.",
-    "title": "Spørgsmål der er værd at besvare, før du forpligter dig"
+    "sub": "Licensen, AI'en, og hvad der sker med dine data. Hvis noget mangler, spørg på Discord."
   },
   "cloud": {
     "ctaPricing": "Se prisen",
@@ -460,12 +384,9 @@
     "pricingSubTrial": "Prøv gratis i {{days}} dage, uden betalingskort. Derefter er alt inkluderet, opsig når du vil."
   },
   "finalCta": {
-    "primary": "Kom i gang",
     "secondary": "Se priser",
     "sub": "Vi driver serveren, opdateringerne og sikkerhedskopierne. Du får systemet, og en 14-dages penge-tilbage-garanti, hvis det ikke er for dig.",
-    "title": "Bliv organiseret på et minut",
-    "subTrial": "Vi kører serveren, opdateringerne og sikkerhedskopierne. Prøv gratis i {{days}} dage, uden betalingskort.",
-    "primaryTrial": "Prøv gratis"
+    "subTrial": "Vi kører serveren, opdateringerne og sikkerhedskopierne. Prøv gratis i {{days}} dage, uden betalingskort."
   },
   "contact": {
     "title": "Kontakt os",
@@ -482,7 +403,6 @@
     "eyebrow": "Planlæg dagen",
     "title": "Fra en flygtig tanke til en færdig dag",
     "sub": "Skriv ting ned, så snart de dukker op, planlæg dagen omkring dine møder med AI, og tag den en blok ad gangen.",
-    "stepLabel": "Trin {{n}}",
     "steps": {
       "capture": {
         "title": "Fang alt, med almindelige ord",
@@ -516,29 +436,143 @@
       }
     }
   },
-  "pains": {
-    "eyebrow": "Den mentale byrde",
-    "title": "Det svære er ikke at organisere. Det er at huske.",
-    "sub": "De fleste apps giver dig endnu et sted at skrive ting ind. Problemet har aldrig været at skrive. Det er at bære det hele rundt i hovedet.",
-    "items": {
-      "oneHead": {
-        "title": "Alt bor i dit hoved",
-        "body": "Tandlægen, bilforsikringen, gaven, blanketten der skulle afleveres fredag. Det ligger alt sammen derinde, og intet bliver nogensinde lagt fra sig."
-      },
-      "notesApp": {
-        "title": "En notat-app er ikke et system",
-        "body": "En linje skrevet ved midnat læses af ingen, heller ikke dig. Den scroller væk, og bekymringen kommer tilbage en uge senere."
-      },
-      "tooManyApps": {
-        "title": "En app til hvert hjørne",
-        "body": "En kalender her, en liste der, påmindelser på telefonen, et regneark til flytningen. Fem steder at kigge, og det du skal bruge er aldrig det, der er åbent."
-      }
-    },
-    "turn": "Skriv det én gang. Giv det en plads. Lad det forlade dit hoved."
-  },
   "notFound": {
     "title": "Siden blev ikke fundet",
     "lede": "Der er intet på denne adresse. Den kan være flyttet, eller linket kan indeholde en stavefejl.",
     "home": "Tilbage til tududi"
+  },
+  "home": {
+    "title": "Hvert projekt, hver person og hver deadline under ét tag.",
+    "lede": "Se det efter projekt, uge eller person. Det er den samme bygning hver gang, uanset om den rummer en virksomhed eller en familie.",
+    "building": {
+      "viewLabel": "Se efter",
+      "projects": "Projekter",
+      "quarter": "Kvartalet",
+      "people": "Personer",
+      "whoLabel": "Hvis bygning",
+      "company": "En virksomhed",
+      "household": "En husstand",
+      "weeks": "Løber fra uge {{from}} til uge {{to}}",
+      "noteProjects": "Hver etage er et projekt med de personer, der arbejder på det, og det næste, der skal gøres. Et eksempel med opdigtede data.",
+      "noteQuarter": "Hvert vindue er en uge. Det lyser, så længe projektet kører, og denne uge har den mørke ramme. I tududi er det køreplanen. Et eksempel med opdigtede data.",
+      "notePeople": "Alle har en kolonne, uanset hvilket projekt opgaven hører til. Et eksempel med opdigtede data."
+    },
+    "sample": {
+      "today": "I dag",
+      "tomorrow": "I morgen",
+      "overdue": "Forsinket",
+      "upcoming": "Kommende",
+      "you": "Dig",
+      "contact": "Kontakt",
+      "calendar": "kalender",
+      "inbox": "Indbakke",
+      "front": "Hoveddøren",
+      "basement": "Kælderen",
+      "unsorted": "Ikke sorteret endnu",
+      "onlyYou": "Kun dig",
+      "people2": "2 personer",
+      "people3": "3 personer",
+      "people4": "4 personer",
+      "permits": "Havnegade, tilladelser",
+      "tender": "Havnegade, udbud",
+      "construction": "Åbredden, byggeri",
+      "sales": "Åbredden, salg",
+      "office": "Flytning til det nye kontor",
+      "fire": "Svar på bemærkninger om brandsikkerhed",
+      "windows": "Godkend vinduesprøverne",
+      "priceList": "Prisliste for fase to",
+      "meeting": "Byggemøde",
+      "parking": "Spørg om parkeringspladserne",
+      "permit": "Tilladelse givet",
+      "flats": "De første 12 lejligheder",
+      "couple": "Ring tilbage til parret",
+      "budget": "Budget for marts",
+      "drawings": "Reviderede tegninger",
+      "walk": "Rundgang på byggepladsen",
+      "crane": "Krantilladelse",
+      "photos": "Billeder af prøvelejligheden",
+      "electrician": "Elektriker",
+      "quote": "Tilbud på trappeopgangen",
+      "job": "Arbejde",
+      "slides": "Slides til demoen",
+      "kitchen": "Renovering af køkkenet",
+      "chase": "Ryk blikkenslageren",
+      "family": "Familie",
+      "form": "Underskriv skolesedlen",
+      "dentist": "Tandlæge",
+      "gift": "Gaveidé: en ordentlig paraply",
+      "cook": "Lave mad hjemme igen",
+      "easter": "Påske i Porto",
+      "hallway": "Mal gangen",
+      "lessons": "Portugisisktimer",
+      "oldPhotos": "Sortér de gamle billeder",
+      "plants": "Vand planterne",
+      "alcove": "Mål nichen op",
+      "books": "Biblioteksbøger",
+      "dishwasher": "Tøm opvaskemaskinen",
+      "science": "Naturfagsprojekt",
+      "grandma": "Bedstemor",
+      "pickup": "Hent Tom",
+      "plumber": "Blikkenslager",
+      "tap": "Reparér køkkenhanen"
+    },
+    "share": {
+      "title": "Folk får de etager, de arbejder på. Ikke hele bygningen.",
+      "project": {
+        "title": "Del ét projekt",
+        "body": "Med én person eller en hel gruppe, til at se eller redigere. Alt andet forbliver privat."
+      },
+      "task": {
+        "title": "Giv én opgave videre",
+        "body": "Tildel den, og personen får besked. Vedkommende kan åbne og afslutte den, også uden nogensinde at se resten af projektet."
+      },
+      "guest": {
+        "title": "Tag folk udefra med",
+        "body": "En gæst arbejder i det, du deler, og kan ikke oprette egne projekter."
+      }
+    },
+    "steps": {
+      "capture": "Fang",
+      "plan": "Planlæg",
+      "today": "I dag"
+    },
+    "features": {
+      "title": "Alt det, bygningen kommer med.",
+      "sub": "Alle {{count}} funktioner er med i alle planer. Vælg en med farvet kant for at se den.",
+      "capture": "Fang og planlæg",
+      "whole": "Se helheden",
+      "tasks": "Opgaver og projekter",
+      "anywhere": "Overalt og privat"
+    },
+    "ai": {
+      "title": "Hjælp, hvis du beder om den.",
+      "sub": "En assistent i tududi eller den agent, du allerede bruger. Begge er valgfrie.",
+      "assistant": "Den indbyggede assistent",
+      "agent": "Din egen agent",
+      "agentTitle": "Giv Claude eller en anden agent en nøgle til din bygning.",
+      "agentBody": "tududi har sin egen MCP-server med {{tools}} værktøjer til opgaver, projekter, områder, mål, vaner, noter, personer og mere.",
+      "answer1Html": "Start med <strong>Godkend vinduesprøverne</strong>. Den skal være færdig i dag, og tre opgaver i <strong>Åbredden, byggeri</strong> venter på den. Forsinket: <strong>Reviderede tegninger</strong>.",
+      "ask2": "Flyt rundgangen til fredag, og giv krantilladelsen til Nikos.",
+      "answer2Html": "Klaret. <strong>Rundgang på byggepladsen</strong>: nu på fredag. <strong>Krantilladelse</strong>: tildelt Nikos."
+    },
+    "sheet": {
+      "title": "Tag det regneark med, du allerede har.",
+      "body": "Upload det, match kolonnerne, og tjek hver række, før noget gemmes. Var det en fejl, kan du fortryde inden for 7 dage."
+    },
+    "pricing": {
+      "title": "Én pris pr. person. Med alle funktioner.",
+      "team": "Et team",
+      "monthly": "Månedligt",
+      "yearly": "Årligt",
+      "howMany": "Hvor mange personer, dig selv medregnet?"
+    },
+    "ask": {
+      "title": "Før du flytter ind.",
+      "apps": "Andre apps",
+      "data": "Dine data",
+      "trial": "Prøveperiode og brug på arbejdet",
+      "ai": "AI"
+    },
+    "close": "Åbn dørene på mandag."
   }
 }

@@ -85,6 +85,8 @@ npm run frontend:test
 npm run frontend:test -- --watch
 ```
 
+CI runs these on every pull request, in the `frontend-test` job. `frontend/__tests__/setup.ts` mocks `frontend/i18n.ts` for every test, because the real module requests locale files over the network. `react-markdown` and its plugins ship as ES modules that Jest does not transform, so a test that renders `MarkdownRenderer` has to mock them.
+
 ### E2E Tests
 
 E2E runs against PostgreSQL too: the scripts in `e2e/bin` use `DATABASE_URL`, with a `tududi_e2e` database by default, and wipe it before each run.

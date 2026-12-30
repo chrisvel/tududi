@@ -1,3 +1,7 @@
+const plugin = require('tailwindcss/plugin');
+const colors = require('tailwindcss/colors');
+const { photoStyles, themeRamp, themeStyles } = require('./tailwind.palettes');
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: 'class',
@@ -7,6 +11,26 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // Theme-aware ramps, see tailwind.palettes.js.
+      colors: {
+        gray: themeRamp('gray'),
+        blue: themeRamp('blue'),
+        indigo: themeRamp('indigo'),
+      },
+      textColor: {
+        gray: themeRamp('gray-text'),
+        blue: themeRamp('blue-text'),
+      },
+      backgroundColor: {
+        blue: themeRamp('blue-fill'),
+        indigo: themeRamp('indigo-fill'),
+      },
+      // Gradients are artwork (app launcher tiles, project covers) and keep
+      // their own colours in every theme.
+      gradientColorStops: {
+        blue: colors.blue,
+        indigo: colors.indigo,
+      },
       spacing: {
         sidebar: 'var(--sidebar-width, 22rem)',
         rail: '3.5rem',
@@ -38,7 +62,12 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    plugin(({ addBase }) => {
+      addBase(themeStyles());
+      addBase(photoStyles());
+    }),
+  ],
   // theme: {
   //   extend: {
   //     colors: {

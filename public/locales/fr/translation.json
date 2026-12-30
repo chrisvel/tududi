@@ -757,6 +757,7 @@
     "aiProfileLabel": "À propos de vous",
     "aiProfileDescription": "Contexte facultatif transmis à l'IA : votre rôle, votre domaine ou tout ce qui personnalise les résumés et analyses (ex. « Chercheuse axée sur les échéances de financement et les périodes d'examens »).",
     "aiProfilePlaceholder": "ex. Chercheuse. Mon travail tourne autour des échéances de financement, des relectures d'articles et des cycles d'enseignement, pas des sprints ni des déploiements.",
+    "colorMode": "Mode",
     "systemMode": "Système",
     "connected": {
       "loadError": "Impossible de charger les comptes connectés",
@@ -2718,11 +2719,10 @@
     "readOnlyBanner": "Votre essai est terminé : vos données sont en lecture seule. Abonnez-vous pour continuer à utiliser tududi, ou exportez vos données. Le compte sera supprimé le {{date}}.",
     "lockedAi": "L'assistant IA fait partie de l'offre payante.",
     "lockedPublicNotes": "Les liens publics de notes font partie de l'offre payante.",
-    "lockedMembers": "L'ajout de membres fait partie de l'offre payante.",
     "trialEnded": "Votre essai est terminé",
     "onTrial": "Vous profitez de l'essai gratuit",
     "readOnlyUntil": "Vos données sont en lecture seule jusqu'au {{date}}, puis le compte sera supprimé. Abonnez-vous pour continuer à utiliser tududi Cloud.",
-    "trialIncludes": "Votre essai se termine le {{date}}. L'assistant IA, les notes publiques et l'ajout de membres se débloquent avec un abonnement.",
+    "trialIncludes": "Votre essai se termine le {{date}}. L'essai comprend l'assistant IA avec un quota réduit et un membre que vous pouvez ajouter. Les liens publics vers les notes s'ouvrent dès que vous vous abonnez.",
     "backToApp": "Retour à tududi",
     "trialBanner": "Essai gratuit, jours restants : {{count}}",
     "trialLock": {
@@ -2732,7 +2732,8 @@
     "whoFor": "Pour qui ?",
     "justMe": "Juste moi (Pro)",
     "teamOf": "Une équipe de {{seats}} personnes maximum",
-    "perSeat": "{{price}} par personne et par mois, {{seats}} places vous compris"
+    "perSeat": "{{price}} par personne et par mois, {{seats}} places vous compris",
+    "nextPrice": "À partir du {{date}}, le prix par personne passe à {{monthly}} par mois ou {{annual}} par an. Abonnez-vous avant pour garder le prix d'aujourd'hui aussi longtemps que vous restez abonné."
   },
   "demo": {
     "opening": "Ouverture de la démo...",
@@ -2965,7 +2966,23 @@
     },
     "durationMinutes": "{{minutes}} min",
     "durationHours": "{{hours}} h",
-    "durationHoursMinutes": "{{hours}} h {{minutes}}"
+    "durationHoursMinutes": "{{hours}} h {{minutes}}",
+    "firstThings": {
+      "kicker": "Un nouveau départ",
+      "title": "Qu'avez-vous en tête ?",
+      "subtitle": "Écrivez une chose par ligne et appuyez sur Entrée après chacune. Elles vont dans votre plan du jour, vous pourrez les trier plus tard.",
+      "inputLabel": "Quelque chose en tête",
+      "placeholderMore": "Autre chose ?",
+      "hintSyntax": "Essayez « Appeler le dentiste demain #maison » ou « Préparer le budget +Travail ».",
+      "promptWork": "Quelque chose du travail",
+      "promptHome": "Quelque chose à la maison",
+      "promptPutOff": "La chose que vous repoussez toujours",
+      "notToday": "Reste hors d'aujourd'hui : c'est pour un autre jour",
+      "remove": "Retirer",
+      "submit": "Ajouter à aujourd'hui",
+      "adding": "Ajout...",
+      "error": "Impossible de les ajouter. Réessayez."
+    }
   },
   "capture": {
     "add": "Ajouter",

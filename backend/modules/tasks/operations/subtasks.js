@@ -1,9 +1,25 @@
 const { Task, Tag, Project } = require('../../../models');
+const { pruneMovedTask } = require('../../../services/itemShareCleanup');
 const taskRepository = require('../repository');
 const permissionsService = require('../../../services/permissionsService');
 const { logError } = require('../../../services/logService');
 const { serializeTask } = require('../core/serializers');
 const { parsePriority, parseStatus } = require('../core/parsers');
+
+// Reading a parent does not open every subtask under it: one may have been
+// moved somewhere the caller cannot see.
+async function readableSubtasks(userId, subtasks) {
+    const access = await Promise.all(
+        subtasks.map((subtask) =>
+            subtask.user_id === userId
+                ? permissionsService.ACCESS.RW
+                : permissionsService.getAccess(userId, 'task', subtask.uid)
+        )
+    );
+    return subtasks.filter(
+        (_, i) => access[i] !== permissionsService.ACCESS.NONE
+    );
+}
 
 async function getSubtasks(parentTaskId, userId, timezone) {
     const parent = await taskRepository.findById(parentTaskId);
@@ -42,8 +58,9 @@ async function getSubtasks(parentTaskId, userId, timezone) {
         }
     );
 
+    const readable = await readableSubtasks(userId, subtasks);
     const serializedSubtasks = await Promise.all(
-        subtasks.map((subtask) => serializeTask(subtask, timezone))
+        readable.map((subtask) => serializeTask(subtask, timezone))
     );
 
     return { error: null, subtasks: serializedSubtasks };
@@ -77,6 +94,9 @@ async function moveSubtasksWithParent(task, placementBefore, options = {}) {
         where: { parent_task_id: task.id },
         transaction: options.transaction,
     });
+    // The bulk update runs no model hooks, so drop share rows the subtasks
+    // no longer have a parent for here.
+    await pruneMovedTask(task.id, options.transaction);
 }
 
 async function createSubtasks(parentTaskId, subtasks, userId) {
@@ -221,6 +241,7 @@ module.exports = {
     placementOf,
     moveSubtasksWithParent,
     getSubtasks,
+    readableSubtasks,
     createSubtasks,
     updateSubtasks,
 };

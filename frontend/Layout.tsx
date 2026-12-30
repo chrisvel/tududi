@@ -39,6 +39,7 @@ import { KeyboardShortcutsConfig } from './utils/keyboardShortcutsService';
 import PhotoCredit from './components/Shared/PhotoCredit';
 import {
     CONTENT_BACKGROUND_OVERLAY,
+    DARK_PHOTO_OVERLAY,
     contentBackgroundUrl,
     findContentBackground,
 } from './constants/contentBackgrounds';
@@ -426,6 +427,14 @@ const Layout: React.FC<LayoutProps> = ({
     // 64px down, where fixed overlays (modals, toasts, search) expect it.
     // The page background photo sits behind both the top bar and the page,
     // so the bar reads as part of the panel.
+    const onDarkPhoto = !isDarkMode && !!contentBackground?.dark;
+    // Recolors text that sits straight on the photo, see tailwind.palettes.js.
+    const photoTextClass =
+        isDarkMode || !contentBackground
+            ? ''
+            : onDarkPhoto
+              ? 'on-dark-photo'
+              : 'on-light-photo';
     const background = contentBackground ? (
         <>
             <div
@@ -438,7 +447,7 @@ const Layout: React.FC<LayoutProps> = ({
             />
             <div
                 aria-hidden="true"
-                className={`absolute inset-0 ${CONTENT_BACKGROUND_OVERLAY}`}
+                className={`absolute inset-0 ${contentBackground.dark ? DARK_PHOTO_OVERLAY : CONTENT_BACKGROUND_OVERLAY}`}
             />
             <PhotoCredit
                 background={contentBackground}
@@ -475,10 +484,13 @@ const Layout: React.FC<LayoutProps> = ({
                 <div
                     className={`transition-all duration-300 ease-in-out ${mainContentMarginLeft} h-screen flex flex-col sm:p-2 sm:pl-0`}
                 >
-                    <div className="relative flex flex-col flex-1 min-h-0 overflow-hidden bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 pt-[env(safe-area-inset-top)] sm:rounded-2xl sm:shadow-sm sm:pt-0">
+                    <div
+                        className={`relative flex flex-col flex-1 min-h-0 overflow-hidden bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 pt-[env(safe-area-inset-top)] sm:rounded-2xl sm:shadow-sm sm:pt-0 ${photoTextClass}`}
+                    >
                         {background}
                         <Navbar
                             transparent={!!background}
+                            onDarkPhoto={onDarkPhoto}
                             isDarkMode={isDarkMode}
                             toggleDarkMode={toggleDarkMode}
                             currentUser={currentUser}

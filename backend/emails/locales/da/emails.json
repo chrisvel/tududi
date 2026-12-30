@@ -53,7 +53,9 @@
         "afterReadOnly_one": "Derefter bliver din konto skrivebeskyttet i {{count}} dag, så du stadig kan eksportere dine data, og bliver derefter slettet.",
         "afterReadOnly_other": "Derefter bliver din konto skrivebeskyttet i {{count}} dage, så du stadig kan eksportere dine data, og bliver derefter slettet.",
         "afterFree": "Derefter overgår din konto til gratisplanen.",
-        "keep": "Abonnér for at fortsætte med at bruge tududi Cloud, som du gør nu, med AI-assistent og medlemmer:",
+        "team": "Pro er til én person. Med et Team-abonnement kan du tilføje medlemmer, fra 3 pladser og op.",
+        "priceRise": "Fra {{date}} stiger prisen pr. person til {{monthly}} om måneden eller {{annual}} om året. Abonnér inden da for at beholde dagens pris, så længe du er abonnent.",
+        "keep": "Abonnér for at fortsætte med at bruge tududi Cloud, inklusive AI-assistenten:",
         "button": "Abonnér"
     },
     "deletionWarning": {
@@ -82,6 +84,13 @@
         "tip": "Hvis listen er blevet for lang, så start i det små: åbn Plan, vælg tre ting til i dag, og gem resten til senere.",
         "button": "Planlæg i dag",
         "outro": "Vi sender ikke flere af disse, før du har været tilbage."
+    },
+    "nextMorning": {
+        "subject": "To minutter til i dag?",
+        "intro": "I går satte du tududi op. I morges er et godt tidspunkt at give det to minutter.",
+        "tip": "Åbn I dag, og skriv de få ting ned, du vil have gjort, én pr. linje. Det er din plan for dagen, og alt andet kan vente.",
+        "button": "Åbn I dag",
+        "outro": "Det er den eneste e-mail af denne slags, vi sender."
     },
     "securityNotice": {
         "mfaEnabled": {

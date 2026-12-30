@@ -36,6 +36,8 @@ const getCronExpression = (frequency) => {
         task_reminders: '* * * * *',
         habit_reminders: '*/5 * * * *',
         account_lifecycle: '0 3 * * *',
+        // Hourly, so each timezone's morning gets its turn.
+        next_morning_emails: '10 * * * *',
         webhook_deliveries: '* * * * *',
         webhook_summaries: '*/5 * * * *',
     };
@@ -56,6 +58,11 @@ const runJob = async (frequency) => {
             runAccountLifecycle,
         } = require('../../services/trialLifecycleService');
         await runAccountLifecycle();
+    } else if (frequency === 'next_morning_emails') {
+        const {
+            nudgeNextMorning,
+        } = require('../../services/engagementEmailService');
+        await nudgeNextMorning();
     } else if (frequency === 'task_reminders') {
         const { checkTaskReminders } = require('./taskReminderService');
         await checkTaskReminders();
@@ -99,6 +106,7 @@ const createJobEntries = () => {
         'task_reminders',
         'habit_reminders',
         'account_lifecycle',
+        'next_morning_emails',
         'webhook_deliveries',
         'webhook_summaries',
     ];

@@ -844,6 +844,7 @@
     "sidebarNoCollaborators": "Không có cộng tác viên",
     "sidebarSectionDescription": "Hiển thị mục {{name}} trên thanh bên.",
     "sidebarShowItem": "Hiển thị {{name}}",
+    "colorMode": "Chế độ",
     "systemMode": "Hệ thống",
     "telegram": {
       "botName": "Tên bot:"
@@ -2713,11 +2714,10 @@
     "readOnlyBanner": "Thời gian dùng thử đã kết thúc nên dữ liệu của bạn chỉ có thể xem. Hãy đăng ký để tiếp tục dùng tududi hoặc xuất dữ liệu của bạn. Tài khoản sẽ bị xóa vào {{date}}.",
     "lockedAi": "Trợ lý AI thuộc gói trả phí.",
     "lockedPublicNotes": "Liên kết ghi chú công khai thuộc gói trả phí.",
-    "lockedMembers": "Thêm thành viên thuộc gói trả phí.",
     "trialEnded": "Thời gian dùng thử đã kết thúc",
     "onTrial": "Bạn đang dùng thử miễn phí",
     "readOnlyUntil": "Dữ liệu của bạn chỉ có thể xem đến {{date}}, sau đó tài khoản sẽ bị xóa. Hãy đăng ký để tiếp tục dùng tududi Cloud.",
-    "trialIncludes": "Thời gian dùng thử kết thúc vào {{date}}. Trợ lý AI, ghi chú công khai và thêm thành viên sẽ mở khi bạn đăng ký.",
+    "trialIncludes": "Thời gian dùng thử kết thúc vào {{date}}. Bản dùng thử có trợ lý AI với hạn mức thấp hơn và một thành viên bạn có thể thêm. Liên kết ghi chú công khai sẽ mở khi bạn đăng ký.",
     "backToApp": "Quay lại tududi",
     "trialBanner": "Dùng thử miễn phí, số ngày còn lại: {{count}}",
     "trialLock": {
@@ -2727,7 +2727,8 @@
     "whoFor": "Dành cho ai?",
     "justMe": "Chỉ mình tôi (Pro)",
     "teamOf": "Nhóm tối đa {{seats}} người",
-    "perSeat": "{{price}} mỗi người mỗi tháng, {{seats}} chỗ tính cả bạn"
+    "perSeat": "{{price}} mỗi người mỗi tháng, {{seats}} chỗ tính cả bạn",
+    "nextPrice": "Từ {{date}}, giá mỗi người sẽ là {{monthly}} mỗi tháng hoặc {{annual}} mỗi năm. Đăng ký trước ngày đó để giữ giá hôm nay trong suốt thời gian bạn còn đăng ký."
   },
   "demo": {
     "opening": "Đang mở bản demo...",
@@ -2960,7 +2961,23 @@
     },
     "durationMinutes": "{{minutes}} phút",
     "durationHours": "{{hours}} giờ",
-    "durationHoursMinutes": "{{hours}} giờ {{minutes}} phút"
+    "durationHoursMinutes": "{{hours}} giờ {{minutes}} phút",
+    "firstThings": {
+      "kicker": "Một khởi đầu mới",
+      "title": "Bạn đang nghĩ gì?",
+      "subtitle": "Viết mỗi việc một dòng và nhấn Enter sau mỗi việc. Chúng sẽ vào kế hoạch hôm nay của bạn, sắp xếp lại sau cũng được.",
+      "inputLabel": "Điều bạn đang nghĩ",
+      "placeholderMore": "Còn gì nữa không?",
+      "hintSyntax": "Thử \"Gọi nha sĩ ngày mai #nhà\" hoặc \"Lập ngân sách +Công việc\".",
+      "promptWork": "Việc ở chỗ làm",
+      "promptHome": "Việc ở nhà",
+      "promptPutOff": "Việc bạn cứ trì hoãn mãi",
+      "notToday": "Không vào hôm nay: việc này cho ngày khác",
+      "remove": "Xóa",
+      "submit": "Thêm vào hôm nay",
+      "adding": "Đang thêm...",
+      "error": "Không thêm được. Vui lòng thử lại."
+    }
   },
   "capture": {
     "add": "Thêm",

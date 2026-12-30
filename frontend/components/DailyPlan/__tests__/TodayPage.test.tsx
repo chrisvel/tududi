@@ -2,6 +2,11 @@ import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import TodayPage from '../TodayPage';
+import {
+    deleteHabitCompletion,
+    fetchHabitCompletions,
+    logHabitCompletion,
+} from '../../../utils/habitsService';
 import DurationChips from '../DurationChips';
 import {
     fetchDailyPlan,
@@ -95,6 +100,13 @@ jest.mock('../../../utils/tasksService', () => ({
     toggleTaskCompletion: jest.fn(),
 }));
 
+jest.mock('../../../utils/habitsService', () => ({
+    logHabitCompletion: jest.fn(),
+    fetchHabit: jest.fn(),
+    fetchHabitCompletions: jest.fn(),
+    deleteHabitCompletion: jest.fn(),
+}));
+
 jest.mock('../../../utils/dailyPlanService', () => ({
     ...jest.requireActual('../../../utils/dailyPlanService'),
     fetchDailyPlan: jest.fn(),
@@ -147,6 +159,57 @@ describe('TodayPage', () => {
             screen.queryByText('Skip and show everything')
         ).not.toBeInTheDocument();
         await waitFor(() => expect(screen.getByText('4')).toBeInTheDocument());
+    });
+
+    it('asks what is on your mind when the account has no tasks yet', async () => {
+        (fetchDailyPlan as jest.Mock).mockResolvedValue({
+            date: '2026-09-24',
+            has_tasks: false,
+            plan: null,
+        });
+
+        render(<TodayPage />);
+
+        expect(
+            await screen.findByText("What's on your mind?")
+        ).toBeInTheDocument();
+        expect(screen.getByTestId('first-things-input')).toBeInTheDocument();
+        expect(screen.queryByTestId('today-unplanned')).not.toBeInTheDocument();
+        expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
+        expect(screen.queryByText('In inbox')).not.toBeInTheDocument();
+    });
+
+    it('keeps the planning card for an account that has tasks', async () => {
+        (fetchDailyPlan as jest.Mock).mockResolvedValue({
+            date: '2026-09-24',
+            has_tasks: true,
+            plan: null,
+        });
+
+        render(<TodayPage />);
+
+        expect(
+            await screen.findByText("You haven't planned today yet")
+        ).toBeInTheDocument();
+        expect(
+            screen.queryByTestId('today-first-things')
+        ).not.toBeInTheDocument();
+    });
+
+    it('keeps the planning card when the server does not say', async () => {
+        (fetchDailyPlan as jest.Mock).mockResolvedValue({
+            date: '2026-09-24',
+            plan: null,
+        });
+
+        render(<TodayPage />);
+
+        expect(
+            await screen.findByTestId('today-unplanned')
+        ).toBeInTheDocument();
+        expect(
+            screen.queryByTestId('today-first-things')
+        ).not.toBeInTheDocument();
     });
 
     it('offers to connect a calendar when the Calendar feature is on', async () => {
@@ -434,6 +497,55 @@ describe('TodayPage', () => {
             await screen.findByTestId('occurrence-done-h1')
         ).toBeInTheDocument();
         expect(screen.getByText('1 of 1 done')).toBeInTheDocument();
+    });
+
+    it('checks a planned habit on and off from its row', async () => {
+        // A 3x weekly habit checked in on an earlier day of this week.
+        const habit = {
+            uid: 'h1',
+            name: 'Stretch',
+            status: 0,
+            habit_mode: true,
+            habit_frequency_period: 'weekly',
+            habit_target_count: 3,
+            habit_last_completion_at: new Date().toISOString(),
+        };
+        const withCheckIns = (count: number) => ({
+            ...habit,
+            habit_progress: {
+                progress: count,
+                today_check_ins: count,
+                goal: 3,
+                met: false,
+                multiple_per_day: false,
+            },
+        });
+        (fetchDailyPlan as jest.Mock).mockResolvedValue(
+            startedPlan([{ task_uid: 'h1', task: habit }])
+        );
+        (logHabitCompletion as jest.Mock).mockResolvedValue({
+            task: withCheckIns(1),
+        });
+        (fetchHabitCompletions as jest.Mock).mockResolvedValue([
+            { id: 8, skipped: true },
+            { id: 7, skipped: false },
+        ]);
+        (deleteHabitCompletion as jest.Mock).mockResolvedValue({
+            task: withCheckIns(0),
+        });
+
+        render(<TodayPage />);
+
+        fireEvent.click(await screen.findByTitle('Complete habit'));
+        fireEvent.click(await screen.findByTestId('habit-undo-h1'));
+
+        expect(await screen.findByTitle('Complete habit')).toBeInTheDocument();
+        expect(logHabitCompletion).toHaveBeenCalledTimes(1);
+        expect(deleteHabitCompletion).toHaveBeenCalledWith('h1', 7);
+        expect(screen.queryByText('1 of 1 done')).not.toBeInTheDocument();
+        expect(
+            screen.queryByTestId('occurrence-done-h1')
+        ).not.toBeInTheDocument();
     });
 
     it('takes a task off the plan when its due date moves later', async () => {

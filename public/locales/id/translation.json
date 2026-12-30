@@ -844,6 +844,7 @@
     "sidebarNoCollaborators": "Tidak ada kolaborator",
     "sidebarSectionDescription": "Tampilkan bagian {{name}} di bilah sisi.",
     "sidebarShowItem": "Tampilkan {{name}}",
+    "colorMode": "Mode",
     "systemMode": "Sistem",
     "telegram": {
       "botName": "Nama bot:"
@@ -2713,11 +2714,10 @@
     "readOnlyBanner": "Masa uji coba Anda telah berakhir, jadi data Anda hanya bisa dibaca. Berlanggananlah untuk terus menggunakan tududi, atau ekspor data Anda. Akun akan dihapus pada {{date}}.",
     "lockedAi": "Asisten AI termasuk dalam paket berbayar.",
     "lockedPublicNotes": "Tautan catatan publik termasuk dalam paket berbayar.",
-    "lockedMembers": "Menambahkan anggota termasuk dalam paket berbayar.",
     "trialEnded": "Masa uji coba Anda telah berakhir",
     "onTrial": "Anda sedang dalam masa uji coba gratis",
     "readOnlyUntil": "Data Anda hanya bisa dibaca hingga {{date}}, lalu akun akan dihapus. Berlanggananlah untuk terus menggunakan tududi Cloud.",
-    "trialIncludes": "Masa uji coba Anda berakhir pada {{date}}. Asisten AI, catatan publik, dan menambahkan anggota terbuka saat Anda berlangganan.",
+    "trialIncludes": "Masa uji coba Anda berakhir pada {{date}}. Uji coba mencakup asisten AI dengan kuota lebih kecil dan satu anggota yang bisa Anda tambahkan. Tautan catatan publik terbuka setelah Anda berlangganan.",
     "backToApp": "Kembali ke tududi",
     "trialBanner": "Uji coba gratis, sisa hari: {{count}}",
     "trialLock": {
@@ -2727,7 +2727,8 @@
     "whoFor": "Untuk siapa?",
     "justMe": "Hanya saya (Pro)",
     "teamOf": "Tim hingga {{seats}} orang",
-    "perSeat": "{{price}} per orang per bulan, {{seats}} kursi termasuk Anda"
+    "perSeat": "{{price}} per orang per bulan, {{seats}} kursi termasuk Anda",
+    "nextPrice": "Mulai {{date}} harga per orang menjadi {{monthly}} per bulan atau {{annual}} per tahun. Berlangganan sebelum itu untuk mempertahankan harga hari ini selama Anda tetap berlangganan."
   },
   "demo": {
     "opening": "Membuka demo...",
@@ -2960,7 +2961,23 @@
     },
     "durationMinutes": "{{minutes}} mnt",
     "durationHours": "{{hours}} j",
-    "durationHoursMinutes": "{{hours}} j {{minutes}} mnt"
+    "durationHoursMinutes": "{{hours}} j {{minutes}} mnt",
+    "firstThings": {
+      "kicker": "Awal yang baru",
+      "title": "Apa yang sedang kamu pikirkan?",
+      "subtitle": "Tulis satu hal per baris dan tekan Enter setelah masing-masing. Semuanya masuk ke rencana hari ini, dan bisa kamu rapikan nanti.",
+      "inputLabel": "Sesuatu yang kamu pikirkan",
+      "placeholderMore": "Ada lagi?",
+      "hintSyntax": "Coba \"Telepon dokter gigi #rumah\" atau \"Susun anggaran +Kerja\".",
+      "promptWork": "Sesuatu dari pekerjaan",
+      "promptHome": "Sesuatu di rumah",
+      "promptPutOff": "Hal yang terus kamu tunda",
+      "notToday": "Tidak masuk hari ini: ini untuk hari lain",
+      "remove": "Hapus",
+      "submit": "Tambahkan ke hari ini",
+      "adding": "Menambahkan...",
+      "error": "Tidak bisa menambahkan. Coba lagi."
+    }
   },
   "capture": {
     "add": "Tambah",

@@ -5,7 +5,10 @@ import {
     ChartBarIcon,
     LightBulbIcon,
     ChevronRightIcon,
+    SparklesIcon,
 } from '@heroicons/react/24/outline';
+import { useStore } from '../../store/useStore';
+import { useAiAllowed } from '../../hooks/useTrialStatus';
 
 interface SidebarInsightsProps {
     handleNavClick: (path: string, title: string, icon: JSX.Element) => void;
@@ -14,6 +17,13 @@ interface SidebarInsightsProps {
 
 const SidebarInsights: React.FC<SidebarInsightsProps> = ({ handleNavClick, location }) => {
     const { t } = useTranslation();
+    // Daily Brief is an AI page, so only offer it when AI is on for the
+    // user, the same check Today uses.
+    const aiAssistantEnabled = useStore(
+        (state) => state.userSettingsStore.aiAssistantEnabled
+    );
+    const aiAllowed = useAiAllowed();
+    const aiEnabled = aiAssistantEnabled && aiAllowed;
     const [isCollapsed, setIsCollapsed] = useState(() => {
         return localStorage.getItem('insightsSidebarCollapsed') !== 'false';
     });
@@ -26,7 +36,7 @@ const SidebarInsights: React.FC<SidebarInsightsProps> = ({ handleNavClick, locat
 
     const isActive = (path: string) =>
         location.pathname === path
-            ? 'bg-gray-100 dark:bg-[oklch(24%_0.015_250)] text-gray-500 dark:text-[oklch(82%_0.006_95)]'
+            ? 'bg-gray-100 dark:bg-[oklch(24%_0.015_var(--tt-nav-hue))] text-gray-500 dark:text-[oklch(82%_0.006_95)]'
             : 'text-gray-500 dark:text-[oklch(82%_0.006_95)]';
 
     const links = [
@@ -40,6 +50,15 @@ const SidebarInsights: React.FC<SidebarInsightsProps> = ({ handleNavClick, locat
             title: t('sidebar.reports', 'Reports'),
             icon: <ChartBarIcon className="h-4 w-4 flex-shrink-0" />,
         },
+        ...(aiEnabled
+            ? [
+                  {
+                      path: '/insights/daily-brief',
+                      title: t('sidebar.dailyBrief', 'Daily Brief'),
+                      icon: <SparklesIcon className="h-4 w-4 flex-shrink-0" />,
+                  },
+              ]
+            : []),
     ];
 
     return (
@@ -65,7 +84,7 @@ const SidebarInsights: React.FC<SidebarInsightsProps> = ({ handleNavClick, locat
                         {links.map((link) => (
                             <div
                                 key={link.path}
-                                className={`flex items-center gap-[4px] rounded-[8px] px-[10px] py-[4px] max-sm:min-h-[44px] text-[13.5px] max-sm:text-[16px] cursor-pointer hover:bg-gray-100 dark:hover:bg-[oklch(24%_0.015_250)] ${isActive(link.path)}`}
+                                className={`flex items-center gap-[4px] rounded-[8px] px-[10px] py-[4px] max-sm:min-h-[44px] text-[13.5px] max-sm:text-[16px] cursor-pointer hover:bg-gray-100 dark:hover:bg-[oklch(24%_0.015_var(--tt-nav-hue))] ${isActive(link.path)}`}
                                 onClick={() => handleNavClick(link.path, link.title, link.icon)}
                             >
                                 {link.icon}

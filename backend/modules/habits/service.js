@@ -4,6 +4,21 @@ const habitsRepository = require('./repository');
 const habitService = require('./habitService');
 const { PERIODS } = require('./habitEngine');
 const { NotFoundError, ValidationError } = require('../../shared/errors');
+const { dateStringToUTC } = require('../../utils/timezone-utils');
+
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+
+// Date-only YYYY-MM-DD covers that calendar day in the user's timezone.
+// Full ISO timestamps stay instants, matching the web UI's toISOString().
+function parseHabitRangeBound(value, timezone, timeOfDay) {
+    if (value === undefined || value === null || value === '') return null;
+    if (value instanceof Date) return value;
+    const str = String(value).trim();
+    if (DATE_ONLY.test(str)) {
+        return dateStringToUTC(str, timezone, timeOfDay);
+    }
+    return new Date(str);
+}
 
 const TIMES_OF_DAY = ['morning', 'afternoon', 'evening'];
 const POLARITIES = ['build', 'quit'];
@@ -219,10 +234,11 @@ class HabitsService {
 
     async getCompletions(userId, uid, startDate, endDate) {
         const habit = await this.loadHabit(userId, uid);
-        const start = startDate
-            ? new Date(startDate)
-            : new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
-        const end = endDate ? new Date(endDate) : new Date();
+        const { start, end } = await this.resolveDateRange(
+            userId,
+            startDate,
+            endDate
+        );
         const completions = await habitsRepository.findCompletions(
             habit.id,
             start,
@@ -264,12 +280,23 @@ class HabitsService {
 
     async getStats(userId, uid, startDate, endDate) {
         const habit = await this.loadHabit(userId, uid);
-        const start = startDate
-            ? new Date(startDate)
-            : new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
-        const end = endDate ? new Date(endDate) : new Date();
-        const ctx = await habitService.getUserContext(userId);
+        const { start, end, ctx } = await this.resolveDateRange(
+            userId,
+            startDate,
+            endDate
+        );
         return habitService.getHabitStats(habit, ctx, start, end);
+    }
+
+    async resolveDateRange(userId, startDate, endDate) {
+        const ctx = await habitService.getUserContext(userId);
+        const start = startDate
+            ? parseHabitRangeBound(startDate, ctx.timezone, 'start')
+            : new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+        const end = endDate
+            ? parseHabitRangeBound(endDate, ctx.timezone, 'end')
+            : new Date();
+        return { start, end, ctx };
     }
 
     async update(userId, uid, data) {

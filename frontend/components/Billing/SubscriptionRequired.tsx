@@ -121,6 +121,7 @@ const SubscriptionRequired: React.FC = () => {
     };
     const onTrial = status?.reason === 'trial';
     const readOnly = !!status?.read_only;
+    const nextPrice = status?.pricing?.next;
     const formatDate = (value?: string | null) =>
         value ? new Date(value).toLocaleDateString() : '';
 
@@ -141,8 +142,8 @@ const SubscriptionRequired: React.FC = () => {
                 )
               : lockedFeature === 'members'
                 ? t(
-                      'subscription.lockedMembers',
-                      'Adding members is part of the paid plan.'
+                      'billing.membersNeedTeam',
+                      'Pro is for one person. A Team plan lets you add members, from 3 seats up.'
                   )
                 : lockedFeature === 'webhooks'
                   ? t(
@@ -165,7 +166,7 @@ const SubscriptionRequired: React.FC = () => {
         : onTrial
           ? t('subscription.trialIncludes', {
                 defaultValue:
-                    'Your trial ends on {{date}}. The AI assistant, public notes and adding members unlock when you subscribe.',
+                    'Your trial ends on {{date}}. It includes the AI assistant with a smaller allowance and one member you can add. Public note links open once you subscribe.',
                 date: formatDate(status?.trial_ends_at),
             })
           : t(
@@ -337,6 +338,17 @@ const SubscriptionRequired: React.FC = () => {
                                               ),
                                           })}
                                 </p>
+                                {chosen.seats === 1 && teamPlans.length > 0 && (
+                                    <p
+                                        className="text-sm text-gray-500 dark:text-gray-400 mt-1"
+                                        data-testid="subscription-pro-seats"
+                                    >
+                                        {t(
+                                            'billing.membersNeedTeam',
+                                            'Pro is for one person. A Team plan lets you add members, from 3 seats up.'
+                                        )}
+                                    </p>
+                                )}
                                 {chosen.seats > 1 && (
                                     <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
                                         {t('subscription.perSeat', {
@@ -346,6 +358,27 @@ const SubscriptionRequired: React.FC = () => {
                                                 status?.pricing?.monthly
                                             ),
                                             seats: chosen.seats,
+                                        })}
+                                    </p>
+                                )}
+                                {nextPrice && (
+                                    <p
+                                        className="text-sm text-gray-700 dark:text-gray-300 mt-3"
+                                        data-testid="subscription-next-price"
+                                    >
+                                        {t('subscription.nextPrice', {
+                                            defaultValue:
+                                                "From {{date}} the price per person goes to {{monthly}} a month or {{annual}} a year. Subscribe before then to keep today's price for as long as you stay subscribed.",
+                                            date: new Date(
+                                                nextPrice.from
+                                            ).toLocaleDateString(undefined, {
+                                                day: 'numeric',
+                                                month: 'long',
+                                                year: 'numeric',
+                                                timeZone: 'UTC',
+                                            }),
+                                            monthly: money(nextPrice.monthly),
+                                            annual: money(nextPrice.annual),
                                         })}
                                     </p>
                                 )}

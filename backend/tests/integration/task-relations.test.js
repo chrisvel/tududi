@@ -207,6 +207,25 @@ describe('Task relations', () => {
         expect(types).toContain('relation_removed');
     });
 
+    it('does not remove a relation to a task the caller can no longer access', async () => {
+        // A link made while both tasks were shared, after access to the
+        // other task ended.
+        const mine = await makeTask('Mine', outsiderAgent);
+        const theirs = await makeTask('Theirs');
+        const relation = await TaskRelation.create({
+            source_task_id: mine.id,
+            target_task_id: theirs.id,
+            relation_type: 'blocks',
+            created_by_user_id: user.id,
+        });
+
+        const res = await outsiderAgent.delete(
+            `/api/task/${mine.uid}/relations/${relation.uid}`
+        );
+        expect(res.status).toBe(404);
+        expect(await TaskRelation.count()).toBe(1);
+    });
+
     it('removes relations when a task is deleted', async () => {
         const a = await makeTask('A');
         const b = await makeTask('B');

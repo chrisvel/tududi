@@ -278,7 +278,7 @@
  *               recurrence_end_date:
  *                 type: string
  *                 format: date-time
- *                 description: When to stop creating recurring instances
+ *                 description: Last day of the recurrence. An occurrence on this day is included.
  *               today:
  *                 type: boolean
  *                 description: Add task to today's plan

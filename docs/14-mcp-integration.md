@@ -278,7 +278,7 @@ Create a new task.
 | `recurrence_weekdays` | number[] | No | Multiple weekdays for `weekly` recurrence, alternative to `recurrence_weekday` |
 | `recurrence_month_day` | number | No | Day of month for `monthly` recurrence (1-31, or -1 for last day) |
 | `recurrence_week_of_month` | number | No | Week of month for `monthly_weekday` recurrence (1-5, or -1 for last) |
-| `recurrence_end_date` | string | No | Optional end date for the recurrence (ISO 8601); omit for indefinite recurrence |
+| `recurrence_end_date` | string | No | Optional last day of the recurrence, included (ISO 8601); omit for indefinite recurrence |
 | `completion_based` | boolean | No | If true, the next occurrence is scheduled from the completion date instead of the fixed schedule |
 
 **Example:**
@@ -333,7 +333,7 @@ Update an existing task.
 | `recurrence_weekdays` | number[] | No | Multiple weekdays for `weekly` recurrence, alternative to `recurrence_weekday` |
 | `recurrence_month_day` | number | No | Day of month for `monthly` recurrence (1-31, or -1 for last day) |
 | `recurrence_week_of_month` | number | No | Week of month for `monthly_weekday` recurrence (1-5, or -1 for last) |
-| `recurrence_end_date` | string | No | Optional end date for the recurrence (ISO 8601) |
+| `recurrence_end_date` | string | No | Optional last day of the recurrence, included (ISO 8601) |
 | `completion_based` | boolean | No | If true, the next occurrence is scheduled from the completion date instead of the fixed schedule |
 
 Any parameter not in the table above is rejected with an error rather than silently ignored.

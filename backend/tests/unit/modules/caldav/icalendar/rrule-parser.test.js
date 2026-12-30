@@ -105,6 +105,32 @@ describe('RRULE Parser', () => {
             expect(result.recurrence_end_date.getDate()).toBe(31);
         });
 
+        it.each([
+            ['a date', '20300410', 'America/New_York'],
+            ['the end of the day in UTC', '20300410T235959Z', 'UTC'],
+            [
+                'the end of the day west of UTC',
+                '20300411T035959Z',
+                'America/New_York',
+            ],
+            [
+                'the start of the day east of UTC',
+                '20300409T150000Z',
+                'Asia/Tokyo',
+            ],
+            ['a floating time', '20300410T235959', 'Asia/Tokyo'],
+            [
+                'midnight UTC, as Tududi used to send it',
+                '20300410T000000Z',
+                'America/New_York',
+            ],
+        ])('should read the end day from %s', (_label, until, timezone) => {
+            const result = parseRRULE(`FREQ=DAILY;UNTIL=${until}`, timezone);
+            expect(result.recurrence_end_date.toISOString()).toBe(
+                '2030-04-10T00:00:00.000Z'
+            );
+        });
+
         it('should parse weekly with BYDAY and UNTIL', () => {
             const result = parseRRULE(
                 'FREQ=WEEKLY;BYDAY=MO,FR;UNTIL=20270101T000000Z'

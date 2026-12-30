@@ -86,6 +86,7 @@
     "bookmarks": "Favorites",
     "reports": "Reports",
     "productivityAssistant": "Productivity Assistant",
+    "dailyBrief": "Daily Brief",
     "assignedToMe": "Assigned to me",
     "everyone": "Everyone",
     "roadmap": "Roadmap",
@@ -781,6 +782,7 @@
     "aiProfileLabel": "About You",
     "aiProfileDescription": "Optional context fed into the AI prompts: your role, field, or anything that helps personalise the briefs and insights (e.g. \"Academic researcher focused on grant deadlines and grading cycles\").",
     "aiProfilePlaceholder": "e.g. Academic researcher. My work revolves around grant deadlines, paper reviews, and teaching cycles, not sprints or deploys.",
+    "colorMode": "Mode",
     "systemMode": "System",
     "contentBackground": "Background",
     "contentBackgroundDescription": "Show a photo behind the main content area. Photos come from Unsplash and are credited to their photographers.",
@@ -2500,6 +2502,7 @@
         "trialReminder": "Trial ends soon",
         "emptyAccount": "Account still empty",
         "comeBack": "Come back after a quiet spell",
+        "nextMorning": "Next morning, not back yet",
         "deletionWarning": "Account will be deleted"
       }
     },
@@ -2780,7 +2783,8 @@
       "hasNoTags": "has no Tags",
       "hasNoDueDate": "has no Due Date",
       "isAssignedToProject": "is Assigned to Project",
-      "hasNoProject": "has no Project"
+      "hasNoProject": "has no Project",
+      "hasNoArea": "has no Area"
     },
     "saveAsSmartView": "Save as Smart View",
     "viewName": "View Name",
@@ -3063,11 +3067,10 @@
     "readOnlyBanner": "Your trial has ended, so your data is read-only. Subscribe to keep using tududi, or export your data. The account will be deleted on {{date}}.",
     "lockedAi": "The AI assistant is part of the paid plan.",
     "lockedPublicNotes": "Public note links are part of the paid plan.",
-    "lockedMembers": "Adding members is part of the paid plan.",
     "trialEnded": "Your trial has ended",
     "onTrial": "You are on the free trial",
     "readOnlyUntil": "Your data is read-only until {{date}}, then the account is deleted. Subscribe to keep using tududi Cloud.",
-    "trialIncludes": "Your trial ends on {{date}}. The AI assistant, public notes and adding members unlock when you subscribe.",
+    "trialIncludes": "Your trial ends on {{date}}. It includes the AI assistant with a smaller allowance and one member you can add. Public note links open once you subscribe.",
     "backToApp": "Back to tududi",
     "trialBanner_one": "You're on the free trial, {{count}} day left",
     "trialBanner_other": "You're on the free trial, {{count}} days left",
@@ -3081,7 +3084,8 @@
     "whoFor": "Who is it for?",
     "justMe": "Just me (Pro)",
     "teamOf": "A team of up to {{seats}} people",
-    "perSeat": "{{price}} per person a month, {{seats}} seats including you"
+    "perSeat": "{{price}} per person a month, {{seats}} seats including you",
+    "nextPrice": "From {{date}} the price per person goes to {{monthly}} a month or {{annual}} a year. Subscribe before then to keep today's price for as long as you stay subscribed."
   },
   "demo": {
     "opening": "Opening the demo...",
@@ -3345,7 +3349,23 @@
     },
     "durationMinutes": "{{minutes}}m",
     "durationHours": "{{hours}}h",
-    "durationHoursMinutes": "{{hours}}h {{minutes}}m"
+    "durationHoursMinutes": "{{hours}}h {{minutes}}m",
+    "firstThings": {
+      "kicker": "A fresh start",
+      "title": "What's on your mind?",
+      "subtitle": "Write one thing per line and press Enter after each. They go on your plan for today, and you can sort them out later.",
+      "inputLabel": "Something on your mind",
+      "placeholderMore": "Anything else?",
+      "hintSyntax": "Try \"Call the dentist tomorrow #home\" or \"Draft the budget +Work\".",
+      "promptWork": "Something from work",
+      "promptHome": "Something at home",
+      "promptPutOff": "The thing you keep putting off",
+      "notToday": "Stays off today: it is for another day",
+      "remove": "Remove",
+      "submit": "Add to today",
+      "adding": "Adding...",
+      "error": "Could not add these. Try again."
+    }
   },
   "relations": {
     "title": "Relations",
