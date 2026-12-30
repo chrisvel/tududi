@@ -16,13 +16,17 @@ const API_CACHE = 'tududi-api-v1';
 class FakeResponse {
     status: number;
     ok: boolean;
+    body: string;
     constructor(body?: unknown, init: { status?: number } = {}) {
-        void body;
+        this.body = typeof body === 'string' ? body : '';
         this.status = init.status ?? 200;
         this.ok = this.status >= 200 && this.status < 300;
     }
     clone() {
         return this;
+    }
+    async text() {
+        return this.body;
     }
 }
 
@@ -55,10 +59,21 @@ function makeCaches() {
             open,
             delete: async (name: string) => stores.delete(name),
             keys: async () => [...stores.keys()],
+            // Like the browser's caches.match: with no cacheName, every cache
+            // is searched.
             match: async (
                 req: { url: string },
                 opts?: { cacheName?: string }
-            ) => stores.get(opts?.cacheName || '')?.get(req.url),
+            ) => {
+                if (opts?.cacheName) {
+                    return stores.get(opts.cacheName)?.get(req.url);
+                }
+                for (const store of stores.values()) {
+                    const hit = store.get(req.url);
+                    if (hit) return hit;
+                }
+                return undefined;
+            },
         },
     };
 }
@@ -235,6 +250,22 @@ describe('service worker auth responses', () => {
         const left = [...sw.idb.rows.values()].map((row) => row.url);
         expect(left).toEqual([`${ORIGIN}/api/task/flaky`]);
         expect(sw.posted).toEqual([{ type: 'SYNC_COMPLETE' }]);
+    });
+});
+
+describe('service worker translations', () => {
+    it('fetches a locale file from the network even when a stale copy is cached', async () => {
+        const sw = loadWorker(
+            async () => new FakeResponse('fresh', { status: 200 })
+        );
+        const url = `${ORIGIN}/locales/fr/translation.json`;
+        const store = new Map<string, FakeResponse>();
+        store.set(url, new FakeResponse('stale', { status: 200 }));
+        sw.caches.stores.set('tududi-v3', store);
+
+        const response = await sw.get(url);
+
+        expect(await response.text()).toBe('fresh');
     });
 });
 

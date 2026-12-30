@@ -110,7 +110,9 @@ i18nInstance
             queryStringParams: { v: '2' },
             alternateFetch: fetchWithTimeout,
             requestOptions: {
-                cache: 'default',
+                // Revalidate so a copy cached under an older release's
+                // long-lived header is not reused.
+                cache: 'no-cache',
                 credentials: 'same-origin',
                 mode: 'cors',
             },
@@ -119,7 +121,7 @@ i18nInstance
     .then(() => {
         const loadPath = getLocalesPath(`${i18n.language}/translation.json`);
 
-        fetch(loadPath)
+        fetch(loadPath, { cache: 'no-cache' })
             .then((response) => {
                 if (!response.ok) {
                     throw new Error(
@@ -147,6 +149,7 @@ i18nInstance
                             fetch(retryPath, {
                                 headers: { Accept: 'application/json' },
                                 mode: 'cors',
+                                cache: 'no-cache',
                             })
                                 .then((res) => res.json())
                                 .then((data) => {
@@ -200,7 +203,7 @@ i18n.on('languageChanged', (lng) => {
     if (!i18n.hasResourceBundle(lng, 'translation')) {
         const loadPath = getLocalesPath(`${lng}/translation.json`);
 
-        fetch(loadPath)
+        fetch(loadPath, { cache: 'no-cache' })
             .then((response) => response.json())
             .then((data) => {
                 if (data) {

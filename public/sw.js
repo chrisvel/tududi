@@ -142,6 +142,13 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
+    // Translations change between releases, so a cached copy must not hide
+    // keys added in a newer build: network first, cache only when offline.
+    if (url.pathname.startsWith('/locales/')) {
+        event.respondWith(handleLocaleGet(request));
+        return;
+    }
+
     if (request.mode === 'navigate') {
         event.respondWith(
             fetch(request).catch(() =>
@@ -167,6 +174,27 @@ self.addEventListener('fetch', (event) => {
         )
     );
 });
+
+// ─── Locale files: network-first, cache fallback when offline ────────────────
+
+async function handleLocaleGet(request) {
+    try {
+        const response = await fetch(request);
+        if (response.ok) {
+            // Await the write so the worker stays alive until it finishes.
+            // A failed write must not fail the page load, so it is swallowed.
+            try {
+                const cache = await caches.open(CACHE_VERSION);
+                await cache.put(request, response.clone());
+            } catch {
+                // Cache write failed; the network response is still returned.
+            }
+        }
+        return response;
+    } catch {
+        return caches.match(request);
+    }
+}
 
 // ─── API GET: network-first, stale cache fallback ────────────────────────────
 
