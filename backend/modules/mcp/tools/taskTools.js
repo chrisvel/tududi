@@ -46,9 +46,6 @@ const { resolveTagsForTransaction } = require('./tagResolver');
 const relationsService = require('../../tasks/relations/service');
 const dailyPlanService = require('../../daily-plan/service');
 const {
-    fetchTasksCompletedToday,
-} = require('../../tasks/queries/metrics-queries');
-const {
     computeTaskMetrics,
     computeWeeklyCompletions,
 } = require('../../tasks/queries/metrics-computation');
@@ -1520,11 +1517,11 @@ function registerTaskTools(server, context, tools) {
             });
 
             const userTimezone = getSafeTimezone(context.user.timezone);
-            const [completedToday, weeklyCompletions] = await Promise.all([
-                fetchTasksCompletedToday(context.userId, userTimezone),
-                computeWeeklyCompletions(context.userId, userTimezone),
-            ]);
-            const todayCompletions = completedToday.length;
+            const weeklyCompletions = await computeWeeklyCompletions(
+                context.userId,
+                userTimezone
+            );
+            const todayCompletions = weeklyCompletions.at(-1).count;
             const daysSinceSunday = moment.tz(userTimezone).day();
             const weekCompletions = weeklyCompletions
                 .slice(-(daysSinceSunday + 1))

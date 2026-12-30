@@ -2222,6 +2222,30 @@ describe('MCP Tools Integration', () => {
         });
 
         describe('get_task_metrics', () => {
+            it('should include completed subtasks in both daily and weekly counts', async () => {
+                await user.update({ timezone: 'UTC' });
+                const parent = await Task.create({
+                    user_id: user.id,
+                    name: 'Parent',
+                    status: Task.STATUS.NOT_STARTED,
+                });
+                await Task.create({
+                    user_id: user.id,
+                    name: 'Subtask',
+                    parent_task_id: parent.id,
+                    status: Task.STATUS.DONE,
+                    completed_at: new Date(),
+                });
+
+                const response = await callMcpTool(
+                    apiTokenValue,
+                    'get_task_metrics'
+                );
+                const { content } = getToolContent(response);
+                expect(content.completed_today).toBe(1);
+                expect(content.completed_this_week).toBe(1);
+            });
+
             it('should count one-off and weekly completions but exclude skipped occurrences', async () => {
                 await user.update({ timezone: 'UTC' });
                 const now = new Date();
