@@ -3,6 +3,7 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { useTranslation } from 'react-i18next';
 import { ArrowsPointingOutIcon } from '@heroicons/react/24/solid';
+import { isSortableIgnoreTarget } from './sortableList';
 
 interface SortableItemProps {
     id: string;
@@ -12,11 +13,6 @@ interface SortableItemProps {
     testIdPrefix: string;
     children: React.ReactNode;
 }
-
-// Presses on controls inside the item (menus, checkboxes) are not drags.
-const isControl = (target: EventTarget) =>
-    target instanceof Element &&
-    !!target.closest('button, input, select, textarea, [role="menu"]');
 
 // Makes a whole card or row draggable inside a SortableContext. Mouse drags
 // start after a few pixels so plain clicks still reach links and menus.
@@ -79,12 +75,14 @@ const SortableItem: React.FC<SortableItemProps> = ({
     };
 
     const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-        if (e.button === 0 && !isControl(e.target)) press();
+        if (isSortableIgnoreTarget(e.target)) return;
+        if (e.button === 0) press();
         listeners?.onMouseDown?.(e);
     };
 
     const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-        if (!isControl(e.target)) press();
+        if (isSortableIgnoreTarget(e.target)) return;
+        press();
         listeners?.onTouchStart?.(e);
     };
 
