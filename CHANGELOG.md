@@ -5,6 +5,15 @@ Notable changes to tududi. Versions match the git tags and the
 
 ## Unreleased
 
+### Added
+
+- tududi.com serves `/.well-known/security.txt`, which points to private
+  vulnerability reporting on GitHub.
+
+### Security
+
+- Update js-yaml 4.x to 4.3.3 (GHSA-2xrw-5p2q-h55j).
+
 ## 2.1.9
 
 ### Added
