@@ -39,6 +39,7 @@ import CalendarDayView from './Calendar/CalendarDayView';
 import { getApiPath } from '../config/paths';
 import { Link } from 'react-router-dom';
 import { parseDateString } from '../utils/dateUtils';
+import { fromDueParts, toDueParts } from '../utils/dueDateTime';
 import { getStatusString, TaskStatusString } from '../constants/taskStatus';
 import { openTaskPanel } from '../store/taskPanelStore';
 
@@ -243,8 +244,13 @@ const Calendar: React.FC = () => {
             }
 
             if (task.due_date) {
-                const dueDate = parseDateString(task.due_date);
-                if (dueDate) {
+                const dueDate = new Date(
+                    fromDueParts(
+                        task.due_date,
+                        task.due_has_time ? task.due_time : null
+                    )
+                );
+                if (!isNaN(dueDate.getTime())) {
                     taskEvents.push({
                         id: `task-${task.id}`,
                         title: name,
@@ -329,26 +335,28 @@ const Calendar: React.FC = () => {
         const task = allTasks.find((t) => t.id.toString() === taskId);
         if (!task?.uid) return;
 
+        // Without an hour (month view) only the day changes, so the event
+        // keeps the time it had.
         const newDateTime = new Date(newDate);
-        if (newHour !== undefined) {
-            newDateTime.setHours(newHour, 0, 0, 0);
-        } else {
-            if (task.due_date) {
-                const originalTime = parseDateString(task.due_date);
-                newDateTime.setHours(
-                    originalTime ? originalTime.getHours() : 0,
-                    originalTime ? originalTime.getMinutes() : 0,
-                    0,
-                    0
-                );
-            } else {
-                newDateTime.setHours(0, 0, 0, 0);
-            }
-        }
+        const original = events.find((event) => event.id === eventId)?.start;
+        newDateTime.setHours(
+            newHour ?? original?.getHours() ?? 0,
+            newHour === undefined ? (original?.getMinutes() ?? 0) : 0,
+            0,
+            0
+        );
 
         const isDeferEvent = eventId.startsWith('task-defer-');
-        const fieldToUpdate = isDeferEvent ? 'defer_until' : 'due_date';
-        const updatedTask = { ...task, [fieldToUpdate]: newDateTime.toISOString() };
+        const newDue = toDueParts(newDateTime.toISOString());
+        // Sending the date alone would drop the due time.
+        const changes = isDeferEvent
+            ? { defer_until: newDateTime.toISOString() }
+            : { due_date: newDue.date, due_time: newDue.time };
+        const updatedTask = {
+            ...task,
+            ...changes,
+            ...(!isDeferEvent && { due_has_time: newDue.time !== null }),
+        };
 
         setAllTasks((prev) => prev.map((t) => (t.id === task.id ? updatedTask : t)));
         setEvents((prevEvents) =>
@@ -360,7 +368,7 @@ const Calendar: React.FC = () => {
         );
 
         try {
-            await updateTask(task.uid, { [fieldToUpdate]: newDateTime.toISOString() });
+            await updateTask(task.uid, changes);
         } catch (error) {
             console.error('Error updating task:', error);
             await loadTasks();
