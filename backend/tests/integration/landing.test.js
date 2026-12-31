@@ -280,6 +280,24 @@ describe('Landing page', () => {
         expect(res.text).toContain('Sitemap: https://tududi.com/sitemap.xml');
     });
 
+    it('serves a security.txt that has not expired', async () => {
+        const res = await request(app)
+            .get('/.well-known/security.txt')
+            .set('Host', 'tududi.com');
+        expect(res.status).toBe(200);
+        expect(res.headers['content-type']).toMatch(/^text\/plain/);
+        expect(res.text).toContain(
+            'Contact: https://github.com/chrisvel/tududi/security/advisories/new'
+        );
+        expect(res.text).toContain(
+            'Canonical: https://tududi.com/.well-known/security.txt'
+        );
+        const expires = Date.parse(res.text.match(/^Expires: (.+)$/m)[1]);
+        const year = 365 * 24 * 60 * 60 * 1000;
+        expect(expires).toBeGreaterThan(Date.now());
+        expect(expires).toBeLessThan(Date.now() + year);
+    });
+
     it('serves a sitemap of every marketing page with hreflang alternates', async () => {
         const res = await request(app)
             .get('/sitemap.xml')

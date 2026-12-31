@@ -55,6 +55,13 @@ const RENDER_TTL_MS = 6 * 60 * 60 * 1000;
 // constant so the three can never disagree.
 const MCP_TOOL_COUNT = 59;
 
+// Private reporting on GitHub, the same channel SECURITY.md names.
+const SECURITY_CONTACT_URL =
+    'https://github.com/chrisvel/tududi/security/advisories/new';
+const SECURITY_POLICY_URL =
+    'https://github.com/chrisvel/tududi/blob/main/SECURITY.md';
+const SECURITY_TXT_TTL_MS = 180 * 24 * 60 * 60 * 1000;
+
 // The facts the legal pages are written around. Kept here rather than in the
 // templates so a change of host, provider or backup schedule is one edit, and
 // LEGAL_UPDATED moves with it.
@@ -425,6 +432,23 @@ function createLandingRouter(landing) {
     router.get('/robots.txt', (req, res) => {
         res.type('text/plain').send(
             `User-agent: *\nAllow: /\n\nSitemap: ${siteOrigin.replace(/\/$/, '')}/sitemap.xml\n`
+        );
+    });
+
+    // Where to report a vulnerability (RFC 9116). Expires is required there
+    // and should be under a year away, so it moves with the clock instead of
+    // going stale in a static file.
+    router.get('/.well-known/security.txt', (req, res) => {
+        const expires = new Date(Date.now() + SECURITY_TXT_TTL_MS);
+        res.type('text/plain').send(
+            [
+                `Contact: ${SECURITY_CONTACT_URL}`,
+                `Expires: ${expires.toISOString()}`,
+                'Preferred-Languages: en, el',
+                `Canonical: ${siteOrigin.replace(/\/$/, '')}/.well-known/security.txt`,
+                `Policy: ${SECURITY_POLICY_URL}`,
+                '',
+            ].join('\n')
         );
     });
 

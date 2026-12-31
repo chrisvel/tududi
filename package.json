@@ -205,25 +205,25 @@
     "body-parser": "^1.20.9",
     "lodash-es": "^4.18.1",
     "eslint": {
-      "js-yaml": "^4.3.2",
+      "js-yaml": "^4.3.3",
       "@eslint/eslintrc": {
-        "js-yaml": "^4.3.2"
+        "js-yaml": "^4.3.3"
       }
     },
     "postcss-loader": {
-      "js-yaml": "^4.3.2",
+      "js-yaml": "^4.3.3",
       "cosmiconfig": {
-        "js-yaml": "^4.3.2"
+        "js-yaml": "^4.3.3"
       }
     },
     "swagger-jsdoc": {
-      "js-yaml": "^4.3.2",
+      "js-yaml": "^4.3.3",
       "swagger-parser": {
-        "js-yaml": "^4.3.2",
+        "js-yaml": "^4.3.3",
         "@apidevtools/swagger-parser": {
-          "js-yaml": "^4.3.2",
+          "js-yaml": "^4.3.3",
           "@apidevtools/json-schema-ref-parser": {
-            "js-yaml": "^4.3.2"
+            "js-yaml": "^4.3.3"
           }
         }
       }
