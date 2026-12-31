@@ -2222,6 +2222,118 @@ describe('MCP Tools Integration', () => {
         });
 
         describe('get_task_metrics', () => {
+            it('should include completed subtasks in both daily and weekly counts', async () => {
+                await user.update({ timezone: 'UTC' });
+                const parent = await Task.create({
+                    user_id: user.id,
+                    name: 'Parent',
+                    status: Task.STATUS.NOT_STARTED,
+                });
+                await Task.create({
+                    user_id: user.id,
+                    name: 'Subtask',
+                    parent_task_id: parent.id,
+                    status: Task.STATUS.DONE,
+                    completed_at: new Date(),
+                });
+
+                const response = await callMcpTool(
+                    apiTokenValue,
+                    'get_task_metrics'
+                );
+                const { content } = getToolContent(response);
+                expect(content.completed_today).toBe(1);
+                expect(content.completed_this_week).toBe(1);
+            });
+
+            it('should count one-off and weekly completions but exclude skipped occurrences', async () => {
+                await user.update({ timezone: 'UTC' });
+                const now = new Date();
+                const oneOff = await Task.create({
+                    user_id: user.id,
+                    name: 'One-off',
+                    status: Task.STATUS.NOT_STARTED,
+                });
+                const weekly = await Task.create({
+                    user_id: user.id,
+                    name: 'Weekly',
+                    status: Task.STATUS.NOT_STARTED,
+                    recurrence_type: 'weekly',
+                    recurrence_interval: 1,
+                    due_date: now,
+                });
+
+                for (const task of [oneOff, weekly]) {
+                    const response = await callMcpTool(
+                        apiTokenValue,
+                        'complete_task',
+                        {
+                            id: task.id,
+                        }
+                    );
+                    expect(getToolContent(response).isError).toBe(false);
+                }
+
+                await weekly.reload();
+                await RecurringCompletion.create({
+                    task_id: weekly.id,
+                    completed_at: now,
+                    original_due_date: weekly.due_date,
+                    skipped: true,
+                });
+
+                const response = await callMcpTool(
+                    apiTokenValue,
+                    'get_task_metrics'
+                );
+                const { content } = getToolContent(response);
+                expect(content.completed_today).toBe(2);
+                expect(content.completed_this_week).toBe(2);
+            });
+
+            it('should start today and this week at local Sunday midnight in Asia/Dhaka', async () => {
+                await user.update({ timezone: 'Asia/Dhaka' });
+                jest.useFakeTimers({
+                    now: new Date('2024-01-06T18:01:00.000Z'),
+                    doNotFake: [
+                        'nextTick',
+                        'queueMicrotask',
+                        'hrtime',
+                        'performance',
+                        'setImmediate',
+                        'clearImmediate',
+                        'setTimeout',
+                        'clearTimeout',
+                        'setInterval',
+                        'clearInterval',
+                    ],
+                });
+
+                try {
+                    for (const timestamp of [
+                        '2024-01-06T17:59:59.999Z',
+                        '2024-01-06T18:00:00.000Z',
+                    ]) {
+                        await Task.create({
+                            user_id: user.id,
+                            name: `Completed ${timestamp}`,
+                            status: Task.STATUS.DONE,
+                            completed_at: new Date(timestamp),
+                        });
+                    }
+
+                    const response = await callMcpTool(
+                        apiTokenValue,
+                        'get_task_metrics'
+                    );
+                    const { content } = getToolContent(response);
+                    expect(content.completed_today).toBe(1);
+                    expect(content.completed_this_week).toBe(1);
+                } finally {
+                    jest.useRealTimers();
+                }
+            });
+
             it('should return task statistics', async () => {
                 await Task.create({
                     user_id: user.id,
