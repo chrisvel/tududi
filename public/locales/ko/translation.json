@@ -2244,7 +2244,8 @@
       "hasNoTags": "태그 없음",
       "hasNoDueDate": "마감일 없음",
       "isAssignedToProject": "프로젝트에 할당됨",
-      "hasNoProject": "프로젝트 없음"
+      "hasNoProject": "프로젝트 없음",
+      "hasNoArea": "영역 없음"
     }
   },
   "subtasks": {

@@ -2246,7 +2246,8 @@
       "hasNoTags": "Etiket Yok",
       "hasNoDueDate": "Bitiş Tarihi Yok",
       "isAssignedToProject": "Projeye Atanmış",
-      "hasNoProject": "Proje Yok"
+      "hasNoProject": "Proje Yok",
+      "hasNoArea": "Alan Yok"
     }
   },
   "subtasks": {

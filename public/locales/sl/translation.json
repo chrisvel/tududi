@@ -2252,7 +2252,8 @@
       "hasNoTags": "nima oznak",
       "hasNoDueDate": "nima roka",
       "isAssignedToProject": "je dodeljeno projektu",
-      "hasNoProject": "nima projekta"
+      "hasNoProject": "nima projekta",
+      "hasNoArea": "nima področja"
     }
   },
   "subtasks": {

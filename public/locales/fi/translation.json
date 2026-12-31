@@ -2246,7 +2246,8 @@
       "hasNoTags": "ei ole Tunnisteita",
       "hasNoDueDate": "ei ole Eräpäivää",
       "isAssignedToProject": "on Määrätty Projektiin",
-      "hasNoProject": "ei ole Projektia"
+      "hasNoProject": "ei ole Projektia",
+      "hasNoArea": "ei ole Aluetta"
     }
   },
   "subtasks": {

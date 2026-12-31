@@ -2246,7 +2246,8 @@
       "hasNoTags": "heeft geen Tags",
       "hasNoDueDate": "heeft geen Vervaldatum",
       "isAssignedToProject": "is Toegewezen aan Project",
-      "hasNoProject": "heeft geen Project"
+      "hasNoProject": "heeft geen Project",
+      "hasNoArea": "heeft geen Gebied"
     }
   },
   "subtasks": {

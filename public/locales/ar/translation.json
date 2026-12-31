@@ -2258,7 +2258,8 @@
       "hasNoTags": "بلا علامات",
       "hasNoDueDate": "بلا تاريخ استحقاق",
       "isAssignedToProject": "مخصص لمشروع",
-      "hasNoProject": "بلا مشروع"
+      "hasNoProject": "بلا مشروع",
+      "hasNoArea": "بلا منطقة"
     }
   },
   "subtasks": {

@@ -2244,7 +2244,8 @@
       "hasNoTags": "タグなし",
       "hasNoDueDate": "期限なし",
       "isAssignedToProject": "プロジェクトに割り当てられている",
-      "hasNoProject": "プロジェクトなし"
+      "hasNoProject": "プロジェクトなし",
+      "hasNoArea": "エリアなし"
     }
   },
   "subtasks": {

@@ -2244,7 +2244,8 @@
       "hasNoTags": "无标签",
       "hasNoDueDate": "无截止日期",
       "isAssignedToProject": "已分配给项目",
-      "hasNoProject": "无项目"
+      "hasNoProject": "无项目",
+      "hasNoArea": "无区域"
     }
   },
   "subtasks": {
