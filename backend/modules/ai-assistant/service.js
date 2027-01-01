@@ -347,6 +347,29 @@ async function fetchUserContext(userId) {
     return { user, timezone, goals, projects, metrics };
 }
 
+// computeTaskMetrics returns task arrays; *_count fields are added later by
+// buildMetricsResponse for the API. The daily-brief prompt reads metrics
+// directly, so fall back to array length when a count is missing.
+function metricCount(count, list) {
+    if (Number.isFinite(count)) return count;
+    return (list || []).length;
+}
+
+function formatTaskPromptLine(task, extraBits = []) {
+    const project = task.Project?.name
+        ? ` [Project: "${task.Project.name}"]`
+        : '';
+    const due = task.due_date
+        ? ` (due ${moment(task.due_date).format('MMM D')})`
+        : '';
+    const extras = extraBits
+        .filter(Boolean)
+        .map((bit) => ` [${bit}]`)
+        .join('');
+    const priority = PRIORITY_LABELS[task.priority] || 'no priority';
+    return `- "${task.name}"${project}${due}${extras} [${priority}]`;
+}
+
 function buildContextSummary({ user, timezone, goals, projects, metrics }) {
     const now = moment().tz(timezone);
     const dateStr = now.format('dddd, MMMM D, YYYY');
@@ -404,10 +427,16 @@ function buildContextSummary({ user, timezone, goals, projects, metrics }) {
         `- Tasks pending over a month: ${metrics.tasks_pending_over_month}`
     );
     lines.push(`- In progress: ${metrics.tasks_in_progress_count}`);
-    lines.push(`- Planned for today: ${metrics.today_plan_tasks_count}`);
-    lines.push(`- Due today: ${metrics.tasks_due_today_count}`);
+    lines.push(
+        `- Planned for today: ${metricCount(metrics.today_plan_tasks_count, metrics.today_plan_tasks)}`
+    );
+    lines.push(
+        `- Due today: ${metricCount(metrics.tasks_due_today_count, metrics.tasks_due_today)}`
+    );
     lines.push(`- Overdue: ${(metrics.tasks_overdue || []).length}`);
-    lines.push(`- Completed today: ${metrics.tasks_completed_today_count}`);
+    lines.push(
+        `- Completed today: ${metricCount(metrics.tasks_completed_today_count, metrics.tasks_completed_today)}`
+    );
     lines.push('');
 
     // Weekly trend
@@ -446,12 +475,7 @@ function buildContextSummary({ user, timezone, goals, projects, metrics }) {
     if (inProgressTasks.length > 0) {
         lines.push(`## Currently In Progress`);
         inProgressTasks.slice(0, 5).forEach((t) => {
-            const project = t.Project?.name
-                ? ` [Project: "${t.Project.name}"]`
-                : '';
-            lines.push(
-                `- "${t.name}"${project} [${PRIORITY_LABELS[t.priority] || 'no priority'}]`
-            );
+            lines.push(formatTaskPromptLine(t));
         });
         lines.push('');
     }
@@ -461,12 +485,19 @@ function buildContextSummary({ user, timezone, goals, projects, metrics }) {
     if (plannedTasks.length > 0) {
         lines.push(`## Planned for Today`);
         plannedTasks.slice(0, 5).forEach((t) => {
-            const project = t.Project?.name
-                ? ` [Project: "${t.Project.name}"]`
-                : '';
             lines.push(
-                `- "${t.name}"${project} [${STATUS_LABELS[t.status] || t.status}] [${PRIORITY_LABELS[t.priority] || 'no priority'}]`
+                formatTaskPromptLine(t, [STATUS_LABELS[t.status] || t.status])
             );
+        });
+        lines.push('');
+    }
+
+    // Due today (up to 5)
+    const dueTodayTasks = metrics.tasks_due_today || [];
+    if (dueTodayTasks.length > 0) {
+        lines.push(`## Due Today`);
+        dueTodayTasks.slice(0, 5).forEach((t) => {
+            lines.push(formatTaskPromptLine(t));
         });
         lines.push('');
     }
@@ -478,12 +509,7 @@ function buildContextSummary({ user, timezone, goals, projects, metrics }) {
             `## System-Suggested Tasks (top ${Math.min(5, suggestedTasks.length)})`
         );
         suggestedTasks.slice(0, 5).forEach((t) => {
-            const project = t.Project?.name
-                ? ` [Project: "${t.Project.name}"]`
-                : '';
-            lines.push(
-                `- "${t.name}"${project} [${PRIORITY_LABELS[t.priority] || 'no priority'}]`
-            );
+            lines.push(formatTaskPromptLine(t));
         });
         lines.push('');
     }
@@ -1048,6 +1074,7 @@ module.exports = {
     unusableResponseError,
     generateDailyBrief,
     getCachedBrief,
+    buildContextSummary,
     generateTaskInsights,
     getCachedTaskInsights,
     updateTaskInsightsDismissed,
