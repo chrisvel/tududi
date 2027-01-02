@@ -2248,6 +2248,69 @@ describe('MCP Tools Integration', () => {
                 expect(content.overdue_tasks).toBeDefined();
                 expect(content.in_progress_tasks).toBeDefined();
             });
+
+            it('should count recurring completions and respect user timezone bounds', async () => {
+                const { RecurringCompletion } = require('../../../models');
+                const {
+                    getTodayBoundsInUTC,
+                } = require('../../../utils/timezone-utils');
+
+                const originalTz = user.timezone;
+                await user.update({ timezone: 'Asia/Dhaka' });
+                try {
+                    const todayBounds = getTodayBoundsInUTC('Asia/Dhaka');
+                    const justBeforeToday = new Date(
+                        todayBounds.start.getTime() - 60 * 1000
+                    );
+                    const insideToday = new Date(
+                        todayBounds.start.getTime() + 60 * 1000
+                    );
+
+                    // Completed yesterday in Asia/Dhaka: must not count in completed_today
+                    await Task.create({
+                        user_id: user.id,
+                        name: 'Yesterday Local Task',
+                        status: 2,
+                        completed_at: justBeforeToday,
+                    });
+
+                    // Completed today in Asia/Dhaka (one-off)
+                    await Task.create({
+                        user_id: user.id,
+                        name: 'Today Local Task',
+                        status: 2,
+                        completed_at: insideToday,
+                    });
+
+                    // Completed today in Asia/Dhaka (recurring occurrence; task itself stays open)
+                    const recurringTask = await Task.create({
+                        user_id: user.id,
+                        name: 'Weekly Recurring Task',
+                        status: 0,
+                        recurrence_type: 'weekly',
+                    });
+                    await RecurringCompletion.create({
+                        task_id: recurringTask.id,
+                        completed_at: insideToday,
+                        skipped: false,
+                    });
+
+                    const response = await callMcpTool(
+                        apiTokenValue,
+                        'get_task_metrics',
+                        {}
+                    );
+
+                    expect(response.status).toBe(200);
+                    const { content } = getToolContent(response);
+                    expect(content.completed_today).toBe(2);
+                    expect(content.completed_this_week).toBeGreaterThanOrEqual(
+                        3
+                    );
+                } finally {
+                    await user.update({ timezone: originalTz });
+                }
+            });
         });
     });
 

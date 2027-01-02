@@ -36,6 +36,7 @@ const {
     moveSubtasksWithParent,
 } = require('../../tasks/operations/subtasks');
 const {
+    getSafeTimezone,
     processDueDateForStorage,
     processDeferUntilForStorage,
 } = require('../../../utils/timezone-utils');
@@ -49,7 +50,11 @@ const relationsService = require('../../tasks/relations/service');
 const dailyPlanService = require('../../daily-plan/service');
 const {
     computeTaskMetrics,
+    computeWeeklyCompletions,
 } = require('../../tasks/queries/metrics-computation');
+const {
+    fetchTasksCompletedToday,
+} = require('../../tasks/queries/metrics-queries');
 const { filterTasksByParams } = require('../../tasks/queries/query-builders');
 
 const RECURRENCE_TYPES = [
@@ -1519,22 +1524,16 @@ function registerTaskTools(server, context, tools) {
                 status: 1,
             });
 
-            const startOfDay = new Date();
-            startOfDay.setHours(0, 0, 0, 0);
-            const todayCompletions = await taskRepository.count({
-                user_id: context.userId,
-                status: 2,
-                completed_at: { [Op.gte]: startOfDay },
-            });
-
-            const startOfWeek = new Date();
-            startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay());
-            startOfWeek.setHours(0, 0, 0, 0);
-            const weekCompletions = await taskRepository.count({
-                user_id: context.userId,
-                status: 2,
-                completed_at: { [Op.gte]: startOfWeek },
-            });
+            const userTimezone = getSafeTimezone(context.user?.timezone);
+            const [tasksCompletedToday, weeklyCompletions] = await Promise.all([
+                fetchTasksCompletedToday(context.userId, userTimezone),
+                computeWeeklyCompletions(context.userId, userTimezone),
+            ]);
+            const todayCompletions = tasksCompletedToday.length;
+            const weekCompletions = weeklyCompletions.reduce(
+                (sum, day) => sum + day.count,
+                0
+            );
 
             const metrics = {
                 open_tasks: openCount,
